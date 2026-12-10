@@ -1,5 +1,5 @@
 # StreetsEmpire
-**PW5 reconstruction — official reboot.** Current milestone: v0.0H planning draft.
+**PW5 reconstruction — official reboot.** Current milestone: v0.0I planning draft.
 A clean, independently implemented browser-based strategy game modeled on classic PimpWar.com PW5 (July 2001), with original branding and abstract crew/trade mechanics. The old StreetsEmpire project is retired; it is preserved on [archive/legacy-streetsempire](https://github.com/AlmightyTank/StreetsEmpire/tree/archive/legacy-streetsempire). No legacy runtime, tests, build, deployment or CI configuration is part of this new main tree. Prior history remains reachable; external deployments are not modified by this repository change.
 ## Planning specifications
 - [Master specification](docs/pw5-reconstruction/v0.0A-master-specification.md)
@@ -13,4 +13,5 @@ A clean, independently implemented browser-based strategy game modeled on classi
 - [Rounds, rankings and statistics](docs/pw5-reconstruction/v0.0F-rounds-rankings-statistics.md)
 - [Interface and visual identity](docs/pw5-reconstruction/v0.0G-interface-visual-identity.md)
 - [Technical architecture and database](docs/pw5-reconstruction/v0.0H-technical-architecture-database.md)
-Earlier drafts are retained as history; this reboot decision supersedes any suggestion to reuse or audit the legacy application for implementation. Proposed architecture: PHP 8.5, Laravel 13, PostgreSQL 18, Blade and Docker Compose; exact pins and validation deferred to v0.0J. No unsupported formulas presented as original; version-specific evidence and approval required for deviations. Next v0.0I — Security & Anti-Cheat.
+- [Security and anti-cheat](docs/pw5-reconstruction/v0.0I-security-anti-cheat.md)
+Earlier drafts are retained as history; this reboot decision supersedes any suggestion to reuse or audit the legacy application for implementation. Proposed architecture: PHP 8.5, Laravel 13, PostgreSQL 18, Blade and Docker Compose; exact pins and validation deferred to v0.0J. No unsupported formulas presented as original; version-specific evidence and approval required for deviations. Next v0.0J — Repository Foundation.

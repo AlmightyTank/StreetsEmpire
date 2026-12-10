@@ -1,9 +1,10 @@
 # PW5 reconstruction specifications
-Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanics and v0.0C economy draft. See [root README](../../README.md) for the superseding reboot decision. Legacy code is archived, not a dependency; no architecture locked. Historical references and hypotheses remain provisional until passage-level review.
+Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanics and v0.0C economy and v0.0D combat draft. See [root README](../../README.md) for the superseding reboot decision. Legacy code is archived, not a dependency; no architecture locked. Historical references and hypotheses remain provisional until passage-level review.
 - [v0.0A](v0.0A-master-specification.md)
 - [v0.0A.1](v0.0A.1-evidence.md)
 - [v0.0A.2](v0.0A.2-interface.md)
 - [v0.0A.3](v0.0A.3-feature-inventory.md)
 - [v0.0B](v0.0B-gameplay-mechanics.md)
 - [v0.0C](v0.0C-economy-resources-stores.md)
-Next v0.0D.
+- [v0.0D](v0.0D-combat-defense.md)
+Next v0.0E.

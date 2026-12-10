@@ -1,5 +1,5 @@
 # StreetsEmpire
-**PW5 reconstruction — official reboot.** Current milestone: v0.0C planning draft.
+**PW5 reconstruction — official reboot.** Current milestone: v0.0D planning draft.
 A clean, independently implemented browser-based strategy game modeled on classic PimpWar.com PW5 (July 2001), with original branding and abstract crew/trade mechanics. The old StreetsEmpire project is retired; it is preserved on [archive/legacy-streetsempire](https://github.com/AlmightyTank/StreetsEmpire/tree/archive/legacy-streetsempire). No legacy runtime, tests, build, deployment or CI configuration is part of this new main tree. Prior history remains reachable; external deployments are not modified by this repository change.
 ## Planning specifications
 - [Master specification](docs/pw5-reconstruction/v0.0A-master-specification.md)
@@ -8,4 +8,5 @@ A clean, independently implemented browser-based strategy game modeled on classi
 - [Feature inventory](docs/pw5-reconstruction/v0.0A.3-feature-inventory.md)
 - [Gameplay mechanics](docs/pw5-reconstruction/v0.0B-gameplay-mechanics.md)
 - [Economy, resources and stores](docs/pw5-reconstruction/v0.0C-economy-resources-stores.md)
-Earlier drafts are retained as history; this reboot decision supersedes any suggestion to reuse or audit the legacy application for implementation. Architecture is undecided until v0.0H. No unsupported formulas presented as original; version-specific evidence and approval required for deviations. Next v0.0D — Combat & Defense.
+- [Combat and defense](docs/pw5-reconstruction/v0.0D-combat-defense.md)
+Earlier drafts are retained as history; this reboot decision supersedes any suggestion to reuse or audit the legacy application for implementation. Architecture is undecided until v0.0H. No unsupported formulas presented as original; version-specific evidence and approval required for deviations. Next v0.0E — Cities, Travel & Alliances.

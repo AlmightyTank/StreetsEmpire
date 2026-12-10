@@ -1,0 +1,15 @@
+{
+  "edition": "pw5-july-2001",
+  "status": "research-only",
+  "live_activation": false,
+  "source": "docs/pw5-reconstruction/v0.0A.1-evidence.md",
+  "unresolved": [
+    "initial_resources",
+    "income_formula",
+    "production_formula",
+    "combat_resolution",
+    "travel_fares",
+    "complete_valuation",
+    "round_boundaries"
+  ]
+}

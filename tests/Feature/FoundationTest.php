@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+namespace Tests\Feature;
+use Tests\TestCase;
+final class FoundationTest extends TestCase
+{
+    public function test_home_is_read_only_and_closed(): void
+    {
+        $this->get('/')->assertOk()->assertSee('Gameplay, account registration and competitive rounds are not available.')
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->post('/register')->assertNotFound();
+    }
+    public function test_liveness(): void { $this->get('/up')->assertOk(); }
+}

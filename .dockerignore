@@ -1,0 +1,6 @@
+.git
+.env
+.env.*
+vendor
+validation-results
+storage/logs/*

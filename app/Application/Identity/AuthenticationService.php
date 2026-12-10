@@ -38,8 +38,10 @@ final class AuthenticationService
                 DB::delete('delete from account_login_buckets where bucket_key in (select bucket_key from account_login_buckets where window_start < ? order by window_start limit 100)', [$window-Policy::LOGIN_WINDOW]);
                 $ip = $this->bucket($ipBucket,$window);
                 $failures = $this->bucket($accountBucket,$window);
-                if ($ip === null || $failures === null || $ip >= Policy::IP_ATTEMPT_LIMIT || $failures >= Policy::ACCOUNT_FAILURE_LIMIT) { return false; }
+                if ($ip === null || $failures === null || $ip >= Policy::IP_ATTEMPT_LIMIT) { return false; }
+                // Count bounded attempts even if the account is already throttled.
                 $this->setBucket($ipBucket,$window,$ip+1);
+                if ($failures >= Policy::ACCOUNT_FAILURE_LIMIT) { return false; }
                 $account = $key === null ? null : Account::query()->where('login_key',$key)->lockForUpdate()->first();
                 $valid = Policy::verify($password,$account?->password ?? self::DUMMY_HASH);
                 if (!$valid || $account === null || $account->status !== 'active') {

@@ -75,6 +75,19 @@ final class IdentityFoundationTest extends TestCase
         self::assertFalse($s->login('limitplayer','a long local passphrase','127.0.0.3'));
     }
 
+    public function test_throttled_account_still_consumes_ip_attempt_budget(): void
+    {
+        $accounts = new AccountService();
+        $accounts->provisionLocal('BlockedPlayer','a long local passphrase');
+        $accounts->provisionLocal('OtherPlayer','a long local passphrase');
+        $s = new AuthenticationService();
+        for ($i=0;$i<30;$i++) {
+            self::assertFalse($s->login('BlockedPlayer','wrong password','127.0.0.5'));
+        }
+        self::assertFalse($s->login('OtherPlayer','a long local passphrase','127.0.0.5'));
+        self::assertTrue($s->login('OtherPlayer','a long local passphrase','127.0.0.6'));
+    }
+
     public function test_idle_expiry_and_suspension_revoke_authoritative_grants(): void
     {
         $accounts = new AccountService();

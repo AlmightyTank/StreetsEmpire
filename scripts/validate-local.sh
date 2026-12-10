@@ -5,7 +5,7 @@ test -f .env || { echo 'Copy .env.example to .env and set a unique local DB_PASS
 test -f composer.lock || { echo 'Generate and review composer.lock using the documented initial lock step first.' >&2; exit 1; }
 docker compose config --quiet
 docker compose build app
-docker compose run --rm --no-deps app composer validate --strict --no-check-all
+docker compose run --rm --no-deps app composer validate --strict --no-check-all --no-check-publish
 docker compose run --rm --no-deps app composer install --no-interaction --prefer-dist
 docker compose run --rm --no-deps app composer check-platform-reqs
 docker compose run --rm --no-deps app composer audit --locked

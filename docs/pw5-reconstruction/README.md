@@ -33,4 +33,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [RC1 owner approval](v0.0K.6-owner-approval.md)
 - [RC1 owner approval JSON](v0.0K.6-owner-approval.json)
 - [v0.0J development continuation exception](v0.0J-development-exception.md)
-Next: v0.1A closed-admission development; runtime acceptance deferred, required before merge or release; no live activation.
+- [v0.1A account identity](v0.1A-account-identity.md)
+Next: v0.1B ruleset and round lifecycle; runtime acceptance deferred, required before merge or release; no live activation.

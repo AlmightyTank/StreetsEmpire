@@ -12,7 +12,8 @@ final class ReadinessController
         try {
             DB::connection()->getPdo();
             $ready = Schema::hasTable('sessions') && Schema::hasTable('cache')
-                && Schema::hasTable('cache_locks') && Schema::hasTable('jobs') && Schema::hasTable('failed_jobs');
+                && Schema::hasTable('cache_locks') && Schema::hasTable('jobs') && Schema::hasTable('failed_jobs')
+                && Schema::hasTable('accounts') && Schema::hasTable('account_sessions') && Schema::hasTable('account_login_buckets');
         } catch (Throwable) {
             $ready = false;
         }

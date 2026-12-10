@@ -8,7 +8,10 @@ final class FoundationTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('Gameplay, account registration and competitive rounds are not available.')
             ->assertHeader('X-Content-Type-Options', 'nosniff');
-        $this->post('/register')->assertNotFound();
+        foreach (['/register','/login','/logout','/forgot-password','/reset-password','/account','/attack','/rounds'] as $route) {
+            $this->get($route)->assertNotFound();
+            $this->post($route)->assertNotFound();
+        }
     }
     public function test_liveness(): void { $this->get('/up')->assertOk(); }
 }

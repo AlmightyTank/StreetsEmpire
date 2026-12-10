@@ -19,6 +19,7 @@ docker compose run --rm --no-deps app composer check-platform-reqs
 docker compose run --rm --no-deps app composer audit --locked
 docker compose run --rm --no-deps app php -r 'require "vendor/autoload.php"; if (PHP_VERSION !== "8.5.13" || PHP_INT_SIZE !== 8 || Illuminate\Foundation\Application::VERSION !== "13.46.0") {fwrite(STDERR, "Runtime version mismatch\n"); exit(1);} echo "Target PHP and Laravel verified\n";'
 docker compose run --rm --no-deps app php scripts/offline-check.php
+docker compose run --rm --no-deps app php scripts/offline-identity-check.php
 docker compose run --rm --no-deps app php -l artisan
 docker compose run --rm --no-deps app sh -c 'find app bootstrap config database routes tests scripts public -type f -name "*.php" ! -name "*.blade.php" -exec php -l {} +'
 docker compose --profile test up -d --wait test-db
@@ -35,7 +36,7 @@ esac
 curl --fail --silent --show-error --max-time 10 "$base/up" >/dev/null
 ready=$(curl --fail --silent --show-error --max-time 10 "$base/ready")
 printf '%s' "$ready" | docker compose run --rm -T --no-deps app php -r '$r=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR); exit(($r["status"]??null)==="ready" && ($r["gameplay"]??null)==="disabled" ? 0 : 1);'
-for route in /register /login /attack /rounds; do
+for route in /register /login /logout /forgot-password /reset-password /account /attack /rounds; do
     code=$(curl --silent --show-error --max-time 10 -o /dev/null -w '%{http_code}' "$base$route")
     [ "$code" = 404 ] || { echo "Unexpected route status: $route $code" >&2; exit 1; }
 done

@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "milestone": "v0.0K.3",
+  "status": "research-only",
+  "liveActivation": false,
+  "targetEdition": "pw5-july-2001",
+  "retrieved": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/faqs/12775",
+      "edition": "July PW5, 2001-07-11",
+      "locator": "Main Menu: Payout/Happiness; Stores: Corner Store; Strategies; FAQs",
+      "facts": "Two morale values bounded 0–100; crew morale linked to resources and payout; enforcer morale to equipment and beverage stock; resource depletion reported without rates or trigger; stock recommendations not measured flows; reported abrupt morale discontinuity described by author as suspected bug."
+    },
+    {
+      "id": "SRC-002",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/faqs/12603",
+      "edition": "June PW5 revised August 2",
+      "locator": "5.6–5.7; 2.12–2.15",
+      "facts": "Approximate departure region around 70; square-stock recommendation with example 1500 -> 2250000; one point per missing beverage/equipment, full morale if both inventories sufficient. No consumption or update schedule."
+    },
+    {
+      "id": "SRC-003",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/reviews/19377",
+      "edition": "June 23 2001",
+      "locator": "review",
+      "facts": "Corroborates qualitative multiple resource and payout inputs, not coefficients."
+    },
+    {
+      "id": "SRC-006-P5",
+      "url": "https://forums.beyondunreal.com/threads/pimpwar-iv.36447/page-5",
+      "edition": "PW4 March 2001",
+      "locator": "March 7 post 95",
+      "facts": "Enforcer snapshot 253/290/357, morale 100."
+    },
+    {
+      "id": "SRC-006",
+      "url": "https://forums.beyondunreal.com/threads/pimpwar-iv.36447/page-7",
+      "edition": "PW4 March 2001",
+      "locator": "March 11 post 126",
+      "facts": "Enforcer snapshot 127/6394/147, morale 100; crew morale 82 with payout unreported."
+    },
+    {
+      "id": "SRC-012-P7",
+      "url": "https://forums.beyondunreal.com/threads/attn-sbp-pimp-alliance.28947/page-7",
+      "edition": "older edition 2000",
+      "locator": "indexed discussion",
+      "facts": "Reports suspected resource/morale bug; exclude from normative reconstruction."
+    }
+  ],
+  "observations": [
+    {
+      "id": "MOR-OBS-001",
+      "source": "SRC-006-P5",
+      "date": "2001-03-07",
+      "locator": "post 95",
+      "edition": "PW4",
+      "enforcers": 253,
+      "beverages": 290,
+      "equipment": 357,
+      "reportedEnforcerMorale": 100,
+      "absolutePrediction": 100,
+      "ratioPrediction": 100,
+      "eligibleForJulyFit": false
+    },
+    {
+      "id": "MOR-OBS-002",
+      "source": "SRC-006",
+      "date": "2001-03-11",
+      "locator": "post 126",
+      "edition": "PW4",
+      "enforcers": 127,
+      "beverages": 6394,
+      "equipment": 147,
+      "reportedEnforcerMorale": 100,
+      "crew": 274,
+      "reportedCrewMorale": 82,
+      "payout": null,
+      "basicSupplies": 28213,
+      "tradeGoods": 787,
+      "absolutePrediction": 100,
+      "ratioPrediction": 100,
+      "eligibleForJulyFit": false
+    }
+  ],
+  "historicalJulyParameters": {
+    "crewMoraleFunction": null,
+    "enforcerExactFunction": null,
+    "departureThreshold": null,
+    "departureDistribution": null,
+    "basicSupplyRate": null,
+    "tradeGoodRate": null,
+    "beverageRate": null,
+    "consumptionTrigger": null,
+    "updateOrder": null,
+    "medicineTrigger": null,
+    "medicineEffect": null,
+    "medicineRate": null
+  },
+  "syntheticGrid": {
+    "stockModels": [
+      "fixed linear stock target",
+      "June square recommendation comparison only"
+    ],
+    "stockTargetUnitsPerMember": [
+      1,
+      10,
+      100
+    ],
+    "flowHundredthsPerMemberTurn": [
+      0,
+      5,
+      10,
+      25
+    ],
+    "crewMoraleModel": "minimum of independent fair-pay and basic-resource satisfaction scores; no substitution of resources for fair pay",
+    "enforcerModels": [
+      "June static absolute-shortage candidate",
+      "scale-normalized coverage average alternative"
+    ],
+    "retentionThreshold": [
+      60,
+      70,
+      80
+    ],
+    "maxDepartureBasisPointsPerCheckpoint": [
+      0,
+      100,
+      500,
+      1000
+    ],
+    "checkpointPolicy": [
+      "per spent turn",
+      "fixed explicit checkpoint"
+    ],
+    "medicineModel": "generic recovery resource only; optional synthetic capped recovery increments",
+    "medicineRecoveryPoints": [
+      5,
+      10,
+      20
+    ],
+    "defaults": null
+  },
+  "checks": [
+    {
+      "id": "MOR-OBS-001-A",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "MOR-OBS-001-B",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "MOR-OBS-002-A",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "MOR-OBS-002-B",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T01",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T02",
+      "actual": 85,
+      "expected": 85,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T03",
+      "actual": 99,
+      "expected": 99,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T04",
+      "actual": 99,
+      "expected": 99,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T05",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T06",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T07",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T08",
+      "actual": 70,
+      "expected": 70,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T09",
+      "actual": 92,
+      "expected": 92,
+      "result": "pass"
+    },
+    {
+      "id": "HAP-T10",
+      "actual": 92,
+      "expected": 92,
+      "result": "pass"
+    },
+    {
+      "id": "STOCK-T01",
+      "actual": 2250000,
+      "expected": 2250000,
+      "result": "pass"
+    },
+    {
+      "id": "STOCK-T02",
+      "actual": 150000,
+      "expected": 150000,
+      "result": "pass"
+    },
+    {
+      "id": "STOCK-T03",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "STOCK-T04",
+      "actual": 75,
+      "expected": 75,
+      "result": "pass"
+    },
+    {
+      "id": "CREW-T01",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "CREW-T02",
+      "actual": 60,
+      "expected": 60,
+      "result": "pass"
+    },
+    {
+      "id": "CREW-T03",
+      "actual": 80,
+      "expected": 80,
+      "result": "pass"
+    },
+    {
+      "id": "CREW-T04",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T01",
+      "actual": {
+        "stock": 900,
+        "demand": 100,
+        "used": 100,
+        "shortage": 0,
+        "carry": 0
+      },
+      "expected": {
+        "stock": 900,
+        "demand": 100,
+        "used": 100,
+        "shortage": 0,
+        "carry": 0
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T02",
+      "actual": {
+        "stock": 0,
+        "demand": 100,
+        "used": 50,
+        "shortage": 50,
+        "carry": 0
+      },
+      "expected": {
+        "stock": 0,
+        "demand": 100,
+        "used": 50,
+        "shortage": 50,
+        "carry": 0
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T03",
+      "actual": {
+        "stock": 0,
+        "demand": 100,
+        "used": 0,
+        "shortage": 100,
+        "carry": 0
+      },
+      "expected": {
+        "stock": 0,
+        "demand": 100,
+        "used": 0,
+        "shortage": 100,
+        "carry": 0
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T04",
+      "actual": {
+        "stock": 50,
+        "demand": 0,
+        "used": 0,
+        "shortage": 0,
+        "carry": 0
+      },
+      "expected": {
+        "stock": 50,
+        "demand": 0,
+        "used": 0,
+        "shortage": 0,
+        "carry": 0
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T05",
+      "actual": {
+        "stock": 50,
+        "demand": 0,
+        "used": 0,
+        "shortage": 0,
+        "carry": 0
+      },
+      "expected": {
+        "stock": 50,
+        "demand": 0,
+        "used": 0,
+        "shortage": 0,
+        "carry": 0
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T06",
+      "actual": {
+        "stock": 10,
+        "demand": 0,
+        "used": 0,
+        "shortage": 0,
+        "carry": 25
+      },
+      "expected": {
+        "stock": 10,
+        "demand": 0,
+        "used": 0,
+        "shortage": 0,
+        "carry": 25
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T07",
+      "actual": [
+        9,
+        0,
+        1
+      ],
+      "expected": [
+        9,
+        0,
+        1
+      ],
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T08",
+      "actual": {
+        "stock": 9,
+        "demand": 1,
+        "used": 1,
+        "shortage": 0,
+        "carry": 0
+      },
+      "expected": {
+        "stock": 9,
+        "demand": 1,
+        "used": 1,
+        "shortage": 0,
+        "carry": 0
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T09",
+      "actual": {
+        "stock": 0,
+        "demand": 1,
+        "used": 0,
+        "shortage": 1,
+        "carry": 0
+      },
+      "expected": {
+        "stock": 0,
+        "demand": 1,
+        "used": 0,
+        "shortage": 1,
+        "carry": 0
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T10",
+      "actual": {
+        "stock": 1000,
+        "demand": 0,
+        "used": 0,
+        "shortage": 0,
+        "carry": 0
+      },
+      "expected": {
+        "stock": 1000,
+        "demand": 0,
+        "used": 0,
+        "shortage": 0,
+        "carry": 0
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FLOW-T11",
+      "actual": true,
+      "expected": true,
+      "result": "pass"
+    },
+    {
+      "id": "COST-T01",
+      "actual": 35000,
+      "expected": 35000,
+      "result": "pass"
+    },
+    {
+      "id": "COST-T02",
+      "actual": 70000,
+      "expected": 70000,
+      "result": "pass"
+    },
+    {
+      "id": "RET-T01",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "RET-T02",
+      "actual": 5,
+      "expected": 5,
+      "result": "pass"
+    },
+    {
+      "id": "RET-T03",
+      "actual": 10,
+      "expected": 10,
+      "result": "pass"
+    },
+    {
+      "id": "RET-T04",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "RET-T05",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "RET-T06",
+      "actual": true,
+      "expected": true,
+      "result": "pass"
+    },
+    {
+      "id": "RECOVERY-T01",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "RECOVERY-T02",
+      "actual": 70,
+      "expected": 70,
+      "result": "pass"
+    }
+  ]
+}

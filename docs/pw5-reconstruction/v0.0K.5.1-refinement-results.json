@@ -1,0 +1,2887 @@
+{
+  "schemaVersion": 1,
+  "milestone": "v0.0K.5.1",
+  "status": "research-only",
+  "liveActivation": false,
+  "seedCount": 64,
+  "seeds": "1..64",
+  "days": 28,
+  "slots": 56,
+  "playersPerRound": 8,
+  "rounds": 1024,
+  "playerRuns": 8192,
+  "totalActions": 2134016,
+  "totalTurns": 61358080,
+  "totalChecks": 2592768,
+  "screeningTargets": {
+    "shortageActionRateMax": 0.05,
+    "unmetDemandRateMax": 0.01,
+    "meanCrewMoraleMin": 70,
+    "meanEnforcerMoraleMin": 70,
+    "activeCasualMedianRatioMax": 3,
+    "scoutProducerMedianRatioMax": 2,
+    "medianGiniMax": 0.35,
+    "zeroCrewEndRateMax": 0.01
+  },
+  "integrity": {
+    "stateAndCashLedger": true,
+    "populationLedger": true,
+    "stockLedger": true,
+    "demandLedger": true,
+    "turnLedger": true,
+    "affordabilityBoundary": true,
+    "shortageBoundary": true,
+    "deterministicReplay": true,
+    "coverageAndBounds": true
+  },
+  "results": [
+    {
+      "id": "stock-reserve-control",
+      "parameters": {
+        "policy": "stock",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 1905227400,
+        "median": 2120343200,
+        "p90": 4303608100,
+        "max": 4450787500
+      },
+      "cashCents": {
+        "p10": 1757477500,
+        "median": 1910818200,
+        "p90": 4064312300,
+        "max": 4213212500
+      },
+      "medianRoundGini": 0.18133355802579726,
+      "shortageActionRate": 1,
+      "unmetDemandRate": 0.712792254391267,
+      "meanCrewMorale": 0.17722078934740884,
+      "meanEnforcerMorale": 4.487988843570058,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 217541973,
+          "unmet": 78924923,
+          "rate": 0.36280319568490815
+        },
+        "goods": {
+          "demand": 217541973,
+          "unmet": 202206144,
+          "rate": 0.9295040456399648
+        },
+        "beverages": {
+          "demand": 130350244,
+          "unmet": 121906044,
+          "rate": 0.9352191469622412
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4221567900,
+            "median": 4292820700,
+            "p90": 4350947200,
+            "max": 4450787500
+          },
+          "cashCents": {
+            "p10": 3992058900,
+            "median": 4052692900,
+            "p90": 4110192200,
+            "max": 4213212500
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2926,
+          "medianGoodsProduced": 1697
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1866708600,
+            "median": 1919399200,
+            "p90": 1966806700,
+            "max": 2008291200
+          },
+          "cashCents": {
+            "p10": 1728829600,
+            "median": 1780281200,
+            "p90": 1824605300,
+            "max": 1862441200
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2079,
+          "medianGoodsProduced": 6430
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 2982019200,
+            "median": 3030408100,
+            "p90": 3085910900,
+            "max": 3137449600
+          },
+          "cashCents": {
+            "p10": 2780569200,
+            "median": 2828635800,
+            "p90": 2883523000,
+            "max": 2934074600
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2863,
+          "medianGoodsProduced": 3351
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 1968690900,
+            "median": 2020393400,
+            "p90": 2065257300,
+            "max": 2120343200
+          },
+          "cashCents": {
+            "p10": 1765065900,
+            "median": 1812646500,
+            "p90": 1856082300,
+            "max": 1910818200
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 1223,
+          "medianGoodsProduced": 3766
+        }
+      },
+      "activeCasualMedianRatio": 1.4999099185336875,
+      "scoutProducerMedianRatio": 2.2365439664661735,
+      "pairedActiveCasualRatios": {
+        "p10": 1.4864169350994554,
+        "median": 1.501917247046148,
+        "p90": 1.5190086790244317,
+        "max": 1.52774534115344
+      },
+      "medianDailyPartialWorthCents": [
+        20294600,
+        45124200,
+        76100600,
+        112829100,
+        156298700,
+        205120100,
+        258721000,
+        315293900,
+        376955200,
+        441544200,
+        511012300,
+        580796400,
+        653151900,
+        729583700,
+        808047600,
+        889193100,
+        969959200,
+        1054673800,
+        1141311300,
+        1230158300,
+        1319772100,
+        1413837500,
+        1509255400,
+        1610073700,
+        1714449000,
+        1821517700,
+        1929539700,
+        2038213300
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": false,
+        "unmet": false,
+        "crewMorale": false,
+        "enforcerMorale": false,
+        "attendance": true,
+        "strategy": false,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": false
+    },
+    {
+      "id": "projected-session",
+      "parameters": {
+        "policy": "session",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 3156608040,
+        "median": 5092208110,
+        "p90": 8320266150,
+        "max": 8663525480
+      },
+      "cashCents": {
+        "p10": 2788243700,
+        "median": 4665846400,
+        "p90": 7624260400,
+        "max": 7950298100
+      },
+      "medianRoundGini": 0.18825441328236966,
+      "shortageActionRate": 0.040044685700575816,
+      "unmetDemandRate": 0.0004970688284274572,
+      "meanCrewMorale": 94.57982695537429,
+      "meanEnforcerMorale": 81.49664107485604,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 436614438,
+          "unmet": 270004,
+          "rate": 0.0006184037367999269
+        },
+        "goods": {
+          "demand": 436614438,
+          "unmet": 61285,
+          "rate": 0.00014036411686413358
+        },
+        "beverages": {
+          "demand": 162798673,
+          "unmet": 183688,
+          "rate": 0.0011283138653101921
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 8164823500,
+            "median": 8301468090,
+            "p90": 8408727650,
+            "max": 8663525480
+          },
+          "cashCents": {
+            "p10": 7477545000,
+            "median": 7604003200,
+            "p90": 7708474700,
+            "max": 7950298100
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 656,
+          "medianGoodsProduced": 353577
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 4760784590,
+            "median": 4874936340,
+            "p90": 4997768530,
+            "max": 5092208110
+          },
+          "cashCents": {
+            "p10": 4348208500,
+            "median": 4453294200,
+            "p90": 4567735200,
+            "max": 4665846400
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 489,
+          "medianGoodsProduced": 2877233
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 6764302130,
+            "median": 6889913120,
+            "p90": 7001342410,
+            "max": 7154058270
+          },
+          "cashCents": {
+            "p10": 6203090900,
+            "median": 6321030600,
+            "p90": 6430516000,
+            "max": 6572086000
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 952,
+          "medianGoodsProduced": 1787706
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 3093316320,
+            "median": 3169557490,
+            "p90": 3241820240,
+            "max": 3314949840
+          },
+          "cashCents": {
+            "p10": 2727544900,
+            "median": 2797085400,
+            "p90": 2864565600,
+            "max": 2932875600
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 468,
+          "medianGoodsProduced": 805275
+        }
+      },
+      "activeCasualMedianRatio": 2.1737776146158496,
+      "scoutProducerMedianRatio": 1.7028874863215138,
+      "pairedActiveCasualRatios": {
+        "p10": 2.156516230282985,
+        "median": 2.1737555965626063,
+        "p90": 2.192610991752597,
+        "max": 2.211131766700536
+      },
+      "medianDailyPartialWorthCents": [
+        20493470,
+        48316610,
+        87900900,
+        138810510,
+        202689280,
+        278724690,
+        366823360,
+        465926200,
+        578810830,
+        700977910,
+        838937160,
+        988007950,
+        1145656150,
+        1314516840,
+        1496829490,
+        1692950920,
+        1898820370,
+        2116818570,
+        2344151620,
+        2585420090,
+        2836106670,
+        3101148230,
+        3376671360,
+        3664533350,
+        3961464840,
+        4273808620,
+        4597050990,
+        4927841710
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-refill",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 3340161500,
+        "median": 5413628800,
+        "p90": 8828383500,
+        "max": 9170124000
+      },
+      "cashCents": {
+        "p10": 2920831400,
+        "median": 4930483400,
+        "p90": 8076124100,
+        "max": 8402839000
+      },
+      "medianRoundGini": 0.1884912604093903,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 95.626162128119,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 253272335,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 8668652600,
+            "median": 8805359600,
+            "p90": 8938488700,
+            "max": 9170124000
+          },
+          "cashCents": {
+            "p10": 7928716900,
+            "median": 8054351400,
+            "p90": 8176565800,
+            "max": 8402839000
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 826020
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 5049010600,
+            "median": 5164014500,
+            "p90": 5274715800,
+            "max": 5413628800
+          },
+          "cashCents": {
+            "p10": 4583316500,
+            "median": 4694246900,
+            "p90": 4795449400,
+            "max": 4930483400
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3780990
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 7152808200,
+            "median": 7278126200,
+            "p90": 7401077900,
+            "max": 7551335900
+          },
+          "cashCents": {
+            "p10": 6499955600,
+            "median": 6623378400,
+            "p90": 6732908700,
+            "max": 6874306100
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2976930
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 3275280900,
+            "median": 3351378200,
+            "p90": 3427212800,
+            "max": 3504411800
+          },
+          "cashCents": {
+            "p10": 2862588300,
+            "median": 2929644800,
+            "p90": 2999803200,
+            "max": 3069461100
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1219500
+        }
+      },
+      "activeCasualMedianRatio": 2.171681548802818,
+      "scoutProducerMedianRatio": 1.7051384344486251,
+      "pairedActiveCasualRatios": {
+        "p10": 2.15710966521908,
+        "median": 2.17164152038407,
+        "p90": 2.1905637669009552,
+        "max": 2.2002383386311855
+      },
+      "medianDailyPartialWorthCents": [
+        20991000,
+        49951700,
+        90839000,
+        143590200,
+        209376400,
+        288391500,
+        380272000,
+        484156500,
+        601399500,
+        729257500,
+        871261100,
+        1026589000,
+        1193650500,
+        1372808800,
+        1564573600,
+        1769267700,
+        1984067700,
+        2213016800,
+        2453976900,
+        2709812500,
+        2980268700,
+        3260521700,
+        3555931200,
+        3864798300,
+        4182951900,
+        4513533700,
+        4854005500,
+        5213298200
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-low-flow",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 5,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 3458546600,
+        "median": 5612178100,
+        "p90": 9532605700,
+        "max": 9931384800
+      },
+      "cashCents": {
+        "p10": 3038646600,
+        "median": 5128804700,
+        "p90": 8778797300,
+        "max": 9161716900
+      },
+      "medianRoundGini": 0.19691779004922746,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 95.6263270753359,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 219898883,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 219898883,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 127004508,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 9346914700,
+            "median": 9506989400,
+            "p90": 9629531700,
+            "max": 9931384800
+          },
+          "cashCents": {
+            "p10": 8601209300,
+            "median": 8751019500,
+            "p90": 8874253600,
+            "max": 9161716900
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 826020
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 5235041600,
+            "median": 5353680400,
+            "p90": 5466697300,
+            "max": 5612178100
+          },
+          "cashCents": {
+            "p10": 4769353200,
+            "median": 4883683000,
+            "p90": 4987301600,
+            "max": 5128804700
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3790620
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 7420900800,
+            "median": 7550574800,
+            "p90": 7679665400,
+            "max": 7834807800
+          },
+          "cashCents": {
+            "p10": 6769114100,
+            "median": 6894862200,
+            "p90": 7010847500,
+            "max": 7157361300
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2984700
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 3391063800,
+            "median": 3470763300,
+            "p90": 3547896900,
+            "max": 3627507700
+          },
+          "cashCents": {
+            "p10": 2977877400,
+            "median": 3047425600,
+            "p90": 3120452200,
+            "max": 3191793000
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1228020
+        }
+      },
+      "activeCasualMedianRatio": 2.1754796127987177,
+      "scoutProducerMedianRatio": 1.7757857566544315,
+      "pairedActiveCasualRatios": {
+        "p10": 2.1617148835614954,
+        "median": 2.1760568116249495,
+        "p90": 2.1949139593526503,
+        "max": 2.2047316268147816
+      },
+      "medianDailyPartialWorthCents": [
+        21234200,
+        50846900,
+        92963300,
+        147513300,
+        215571400,
+        297270100,
+        392542400,
+        499912500,
+        621340400,
+        753681000,
+        901484500,
+        1061881300,
+        1235273100,
+        1420865900,
+        1619944400,
+        1831360900,
+        2054762100,
+        2292293700,
+        2541674100,
+        2808795900,
+        3089345500,
+        3378764600,
+        3684618700,
+        4004535700,
+        4335016600,
+        4678421000,
+        5031905600,
+        5403426300
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-high-flow",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 25,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 2970746200,
+        "median": 4809728200,
+        "p90": 6514517600,
+        "max": 6706415300
+      },
+      "cashCents": {
+        "p10": 2556389900,
+        "median": 4328184500,
+        "p90": 5816463900,
+        "max": 6017155200
+      },
+      "medianRoundGini": 0.15186075519927214,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 95.61751739443378,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0.00006310581583198708,
+      "resource": {
+        "supplies": {
+          "demand": 1099495294,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 1099495294,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 622719758,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 6350725600,
+            "median": 6446739500,
+            "p90": 6545340000,
+            "max": 6706415300
+          },
+          "cashCents": {
+            "p10": 5609765600,
+            "median": 5700218900,
+            "p90": 5790326500,
+            "max": 5942829300
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 826020
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 4481250200,
+            "median": 4587217900,
+            "p90": 4686327700,
+            "max": 4809728200
+          },
+          "cashCents": {
+            "p10": 4020894300,
+            "median": 4119921700,
+            "p90": 4210844800,
+            "max": 4328184500
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3713820
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 6336101000,
+            "median": 6449629200,
+            "p90": 6557364400,
+            "max": 6692284200
+          },
+          "cashCents": {
+            "p10": 5684944700,
+            "median": 5794976900,
+            "p90": 5888977100,
+            "max": 6017155200
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2916780
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 2917457600,
+            "median": 2979425600,
+            "p90": 3042862200,
+            "max": 3121834400
+          },
+          "cashCents": {
+            "p10": 2504584000,
+            "median": 2562726100,
+            "p90": 2623296500,
+            "max": 2689163200
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1182240
+        }
+      },
+      "activeCasualMedianRatio": 2.1647223545370626,
+      "scoutProducerMedianRatio": 1.4053702354100075,
+      "pairedActiveCasualRatios": {
+        "p10": 2.1500991239587486,
+        "median": 2.164710939871389,
+        "p90": 2.181717852911261,
+        "max": 2.1912272099923995
+      },
+      "medianDailyPartialWorthCents": [
+        20004200,
+        46171200,
+        82914500,
+        130194400,
+        189767800,
+        259542700,
+        342163600,
+        434628200,
+        538864900,
+        652159700,
+        777945900,
+        916294600,
+        1064863100,
+        1223816200,
+        1394684700,
+        1576472600,
+        1769634800,
+        1971864600,
+        2187778200,
+        2414397100,
+        2652450800,
+        2901388400,
+        3163410100,
+        3436824500,
+        3719660000,
+        4011919900,
+        4315774400,
+        4631848900
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-zero-flow",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 0,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 3575758000,
+        "median": 5808985300,
+        "p90": 9844235300,
+        "max": 10255029000
+      },
+      "cashCents": {
+        "p10": 3154130000,
+        "median": 5325481700,
+        "p90": 9090263600,
+        "max": 9485278000
+      },
+      "medianRoundGini": 0.19659550332104989,
+      "shortageActionRate": 0,
+      "unmetDemandRate": null,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 95.03291446737045,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 0,
+          "unmet": 0,
+          "rate": null
+        },
+        "goods": {
+          "demand": 0,
+          "unmet": 0,
+          "rate": null
+        },
+        "beverages": {
+          "demand": 0,
+          "unmet": 0,
+          "rate": null
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 9652352800,
+            "median": 9818283200,
+            "p90": 9945027600,
+            "max": 10255029000
+          },
+          "cashCents": {
+            "p10": 8907122900,
+            "median": 9061711000,
+            "p90": 9186099700,
+            "max": 9485278000
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 826020
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 5420761000,
+            "median": 5544475500,
+            "p90": 5660146700,
+            "max": 5808985300
+          },
+          "cashCents": {
+            "p10": 4955134800,
+            "median": 5074142100,
+            "p90": 5181601300,
+            "max": 5325481700
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3795990
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 7689261000,
+            "median": 7820916300,
+            "p90": 7954246800,
+            "max": 8115315100
+          },
+          "cashCents": {
+            "p10": 7037244800,
+            "median": 7165304200,
+            "p90": 7286157600,
+            "max": 7437725200
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2992650
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 3504960600,
+            "median": 3587045900,
+            "p90": 3666852100,
+            "max": 3749680900
+          },
+          "cashCents": {
+            "p10": 3091581600,
+            "median": 3163791600,
+            "p90": 3238556100,
+            "max": 3313233300
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1230720
+        }
+      },
+      "activeCasualMedianRatio": 2.1803223371075346,
+      "scoutProducerMedianRatio": 1.770822722546073,
+      "pairedActiveCasualRatios": {
+        "p10": 2.166516207770487,
+        "median": 2.1807494679877806,
+        "p90": 2.1988677441190436,
+        "max": 2.2086975620297054
+      },
+      "medianDailyPartialWorthCents": [
+        21490100,
+        51751100,
+        95111000,
+        151360300,
+        221592100,
+        305990200,
+        404298600,
+        515636300,
+        641077300,
+        777623500,
+        930724600,
+        1097010800,
+        1276473000,
+        1468180900,
+        1675126500,
+        1893978100,
+        2126113400,
+        2372093200,
+        2629794200,
+        2905195900,
+        3196038000,
+        3496743800,
+        3814245600,
+        4144100300,
+        4486310500,
+        4843141100,
+        5210022900,
+        5594154300
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": false,
+        "shortage": true,
+        "unmet": false,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": false
+    },
+    {
+      "id": "batch-low-income",
+      "parameters": {
+        "policy": "batch",
+        "income": 500,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 1886815300,
+        "median": 3213573700,
+        "p90": 4385477150,
+        "max": 4552780400
+      },
+      "cashCents": {
+        "p10": 1468910200,
+        "median": 2732672300,
+        "p90": 3632866900,
+        "max": 3779717000
+      },
+      "medianRoundGini": 0.15805524218646805,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 95.62380038387715,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0.000018931744749596122,
+      "resource": {
+        "supplies": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 248195131,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4306393150,
+            "median": 4375524100,
+            "p90": 4443233250,
+            "max": 4552780400
+          },
+          "cashCents": {
+            "p10": 3564061350,
+            "median": 3623141250,
+            "p90": 3685409000,
+            "max": 3779717000
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 826020
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 3009757050,
+            "median": 3074983300,
+            "p90": 3132661550,
+            "max": 3213573700
+          },
+          "cashCents": {
+            "p10": 2549584250,
+            "median": 2608774100,
+            "p90": 2658537050,
+            "max": 2732672300
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3672890
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 3975146250,
+            "median": 4033953300,
+            "p90": 4105758400,
+            "max": 4185199400
+          },
+          "cashCents": {
+            "p10": 3327420550,
+            "median": 3378977650,
+            "p90": 3434078000,
+            "max": 3510029600
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2913720
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 1856825950,
+            "median": 1890720200,
+            "p90": 1930015750,
+            "max": 1977821250
+          },
+          "cashCents": {
+            "p10": 1443452300,
+            "median": 1472255650,
+            "p90": 1504821550,
+            "max": 1543464650
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1183710
+        }
+      },
+      "activeCasualMedianRatio": 2.1335538172173756,
+      "scoutProducerMedianRatio": 1.422942394516419,
+      "pairedActiveCasualRatios": {
+        "p10": 2.120486988382298,
+        "median": 2.1340642609779987,
+        "p90": 2.1502647973154074,
+        "max": 2.1599995182866216
+      },
+      "medianDailyPartialWorthCents": [
+        17624050,
+        38373550,
+        64736600,
+        97717000,
+        138713500,
+        186610000,
+        242669250,
+        305259100,
+        375232300,
+        451329450,
+        536445150,
+        629162800,
+        729072400,
+        836028750,
+        949833200,
+        1070915750,
+        1198511450,
+        1334747800,
+        1478083150,
+        1629196150,
+        1787476950,
+        1953021700,
+        2125662500,
+        2305522650,
+        2493096000,
+        2687857600,
+        2888599400,
+        3098947850
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-high-income",
+      "parameters": {
+        "policy": "batch",
+        "income": 2000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 6236891300,
+        "median": 9778363400,
+        "p90": 17709475500,
+        "max": 18446207700
+      },
+      "cashCents": {
+        "p10": 5814709100,
+        "median": 9293688000,
+        "p90": 16955317800,
+        "max": 17678922700
+      },
+      "medianRoundGini": 0.20651486529686597,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 95.62635706573896,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 256606785,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 17370277600,
+            "median": 17658856100,
+            "p90": 17899233900,
+            "max": 18446207700
+          },
+          "cashCents": {
+            "p10": 16623956700,
+            "median": 16907011000,
+            "p90": 17140083800,
+            "max": 17678922700
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 826020
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 9078972300,
+            "median": 9301106100,
+            "p90": 9524778000,
+            "max": 9778363400
+          },
+          "cashCents": {
+            "p10": 8614162800,
+            "median": 8832685500,
+            "p90": 9046911700,
+            "max": 9293688000
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3854580
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 13496132900,
+            "median": 13747330800,
+            "p90": 13983196200,
+            "max": 14263176500
+          },
+          "cashCents": {
+            "p10": 12841312900,
+            "median": 13089477400,
+            "p90": 13320623800,
+            "max": 13584937700
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3016170
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 6102079400,
+            "median": 6254892700,
+            "p90": 6407934900,
+            "max": 6564948700
+          },
+          "cashCents": {
+            "p10": 5687255000,
+            "median": 5834049400,
+            "p90": 5980481900,
+            "max": 6135107500
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1236810
+        }
+      },
+      "activeCasualMedianRatio": 2.1978523788265782,
+      "scoutProducerMedianRatio": 1.8985759231367116,
+      "pairedActiveCasualRatios": {
+        "p10": 2.1796300891222797,
+        "median": 2.197542808112264,
+        "p90": 2.214500188733577,
+        "max": 2.2276568214295156
+      },
+      "medianDailyPartialWorthCents": [
+        27735200,
+        73504500,
+        142778600,
+        234228000,
+        348894500,
+        487435800,
+        650287800,
+        835006800,
+        1043884400,
+        1272984800,
+        1527489300,
+        1805830200,
+        2107445400,
+        2430456600,
+        2775757600,
+        3144793000,
+        3539563200,
+        3956342000,
+        4397446100,
+        4859999200,
+        5352593500,
+        5861155200,
+        6393150200,
+        6948893100,
+        7529041000,
+        8133458200,
+        8762012100,
+        9416871800
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-extended-low-income",
+      "parameters": {
+        "policy": "batch",
+        "income": 250,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 1149507000,
+        "median": 2088635550,
+        "p90": 2400811700,
+        "max": 2487460850
+      },
+      "cashCents": {
+        "p10": 733110250,
+        "median": 1483002725,
+        "p90": 1748387875,
+        "max": 1815081050
+      },
+      "medianRoundGini": 0.12690997407470903,
+      "shortageActionRate": 0.00013495681381957774,
+      "unmetDemandRate": 5.527210544571187e-7,
+      "meanCrewMorale": 97.64219949616123,
+      "meanEnforcerMorale": 95.60517634357005,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0.001640751211631664,
+      "resource": {
+        "supplies": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 240317893,
+          "unmet": 619,
+          "rate": 0.0000025757549397289363
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 2122329700,
+            "median": 2159370425,
+            "p90": 2204568875,
+            "max": 2260238325
+          },
+          "cashCents": {
+            "p10": 1374829700,
+            "median": 1412812050,
+            "p90": 1448188150,
+            "max": 1492944325
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 825965
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1963501875,
+            "median": 2005702050,
+            "p90": 2039552250,
+            "max": 2089863450
+          },
+          "cashCents": {
+            "p10": 1504941925,
+            "median": 1540673700,
+            "p90": 1569515475,
+            "max": 1612124050
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3523740
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 2363343725,
+            "median": 2396727050,
+            "p90": 2437478750,
+            "max": 2487460850
+          },
+          "cashCents": {
+            "p10": 1717063750,
+            "median": 1742670500,
+            "p90": 1772508400,
+            "max": 1815081050
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2809770
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 1134149600,
+            "median": 1152217275,
+            "p90": 1174687825,
+            "max": 1206336175
+          },
+          "cashCents": {
+            "p10": 722322725,
+            "median": 736001900,
+            "p90": 751534175,
+            "max": 774427575
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1128030
+        }
+      },
+      "activeCasualMedianRatio": 2.0800999099757465,
+      "scoutProducerMedianRatio": 1.0766157540697532,
+      "pairedActiveCasualRatios": {
+        "p10": 2.0664013508983,
+        "median": 2.0797689776903416,
+        "p90": 2.092762694654566,
+        "max": 2.108661684886356
+      },
+      "medianDailyPartialWorthCents": [
+        16141150,
+        32575275,
+        51646550,
+        74255550,
+        101795100,
+        133627025,
+        169761325,
+        210575750,
+        257120475,
+        307803225,
+        363310700,
+        422084200,
+        487305300,
+        556666875,
+        630963425,
+        708762500,
+        791789850,
+        878820600,
+        972503325,
+        1069830700,
+        1172789700,
+        1278655000,
+        1390334100,
+        1506619300,
+        1627255525,
+        1752940600,
+        1884631800,
+        2020907525
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-low-production",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 50,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 3155588900,
+        "median": 4828293600,
+        "p90": 8424795000,
+        "max": 8767183500
+      },
+      "cashCents": {
+        "p10": 2748818100,
+        "median": 4366454200,
+        "p90": 7675842900,
+        "max": 8004214000
+      },
+      "medianRoundGini": 0.1959107428560377,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 95.626162128119,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 252486880,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 8266810900,
+            "median": 8399422700,
+            "p90": 8513812000,
+            "max": 8767183500
+          },
+          "cashCents": {
+            "p10": 7525419400,
+            "median": 7653477100,
+            "p90": 7759089900,
+            "max": 8004214000
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 413010
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 4481310600,
+            "median": 4596720600,
+            "p90": 4706172300,
+            "max": 4828293600
+          },
+          "cashCents": {
+            "p10": 4040254000,
+            "median": 4145267600,
+            "p90": 4248931700,
+            "max": 4366454200
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1882440
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 6708248500,
+            "median": 6830664400,
+            "p90": 6953910700,
+            "max": 7088598700
+          },
+          "cashCents": {
+            "p10": 6071672700,
+            "median": 6190444500,
+            "p90": 6304149100,
+            "max": 6432335400
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1483575
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 3088095400,
+            "median": 3165935200,
+            "p90": 3242267000,
+            "max": 3320514000
+          },
+          "cashCents": {
+            "p10": 2686863100,
+            "median": 2757654800,
+            "p90": 2829050500,
+            "max": 2904310800
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 605625
+        }
+      },
+      "activeCasualMedianRatio": 2.15755028719476,
+      "scoutProducerMedianRatio": 1.8272641369588571,
+      "pairedActiveCasualRatios": {
+        "p10": 2.1417744169045347,
+        "median": 2.1575200403645165,
+        "p90": 2.1755314175340392,
+        "max": 2.1860069599648315
+      },
+      "medianDailyPartialWorthCents": [
+        20542500,
+        48084200,
+        86138900,
+        134262000,
+        194633000,
+        266207600,
+        349145100,
+        442022300,
+        546489000,
+        661935600,
+        788247900,
+        926163800,
+        1075837500,
+        1234144600,
+        1405290800,
+        1586792700,
+        1782547500,
+        1988291700,
+        2201398500,
+        2430844400,
+        2669304300,
+        2918787300,
+        3178778600,
+        3449963200,
+        3731296500,
+        4025731700,
+        4333983000,
+        4651267100
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-high-production",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 200,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 3712444100,
+        "median": 6588132800,
+        "p90": 9469690000,
+        "max": 9853855000
+      },
+      "cashCents": {
+        "p10": 3264638400,
+        "median": 6062696400,
+        "p90": 8704444800,
+        "max": 9075623900
+      },
+      "medianRoundGini": 0.17289095341048888,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 95.62640205134358,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 254091560,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 9291695900,
+            "median": 9441921200,
+            "p90": 9571692300,
+            "max": 9853855000
+          },
+          "cashCents": {
+            "p10": 8535783400,
+            "median": 8680655500,
+            "p90": 8801392100,
+            "max": 9075623900
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1652040
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 6174480300,
+            "median": 6301730900,
+            "p90": 6421596100,
+            "max": 6588132800
+          },
+          "cashCents": {
+            "p10": 5671722700,
+            "median": 5789869500,
+            "p90": 5903583800,
+            "max": 6062696400
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 7590780
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 8055270500,
+            "median": 8172027800,
+            "p90": 8307367200,
+            "max": 8479161200
+          },
+          "cashCents": {
+            "p10": 7371251600,
+            "median": 7483805000,
+            "p90": 7599493700,
+            "max": 7768723400
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 5970720
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 3652200700,
+            "median": 3719230400,
+            "p90": 3796426600,
+            "max": 3890195700
+          },
+          "cashCents": {
+            "p10": 3210531900,
+            "median": 3272404500,
+            "p90": 3343282000,
+            "max": 3426733100
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2454120
+        }
+      },
+      "activeCasualMedianRatio": 2.1972362346790884,
+      "scoutProducerMedianRatio": 1.498305997166588,
+      "pairedActiveCasualRatios": {
+        "p10": 2.1827932535794496,
+        "median": 2.1973948354337693,
+        "p90": 2.2140303048107177,
+        "max": 2.2241115617219336
+      },
+      "medianDailyPartialWorthCents": [
+        21888800,
+        53527800,
+        100582500,
+        162224000,
+        240609500,
+        334415700,
+        444358300,
+        569837300,
+        710697800,
+        864816900,
+        1036585000,
+        1226200900,
+        1429487000,
+        1646986500,
+        1881091600,
+        2133522600,
+        2396451900,
+        2676686500,
+        2975222500,
+        3289509300,
+        3619294500,
+        3961543400,
+        4321808900,
+        4695385400,
+        5085745100,
+        5495358900,
+        5914859900,
+        6353377600
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-low-recruitment",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 25,
+        "enforcerChance": 5,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 1629532800,
+        "median": 2931278900,
+        "p90": 4153004600,
+        "max": 4392690200
+      },
+      "cashCents": {
+        "p10": 1407558800,
+        "median": 2647279100,
+        "p90": 3801575300,
+        "max": 4024661500
+      },
+      "medianRoundGini": 0.1727652464212209,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.68216170825336,
+      "meanEnforcerMorale": 98.54618522072937,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 211375795,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 211375795,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 164377678,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 3995908400,
+            "median": 4132276900,
+            "p90": 4255650200,
+            "max": 4392690200
+          },
+          "cashCents": {
+            "p10": 3654343600,
+            "median": 3779893600,
+            "p90": 3899793000,
+            "max": 4024661500
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 277110
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 2643818000,
+            "median": 2750062300,
+            "p90": 2835483200,
+            "max": 2931278900
+          },
+          "cashCents": {
+            "p10": 2375101700,
+            "median": 2475441700,
+            "p90": 2556294000,
+            "max": 2647279100
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2910430
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 3529967000,
+            "median": 3637666500,
+            "p90": 3760978200,
+            "max": 3894437200
+          },
+          "cashCents": {
+            "p10": 3179766100,
+            "median": 3276917200,
+            "p90": 3397737200,
+            "max": 3524922700
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2123790
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 1581229600,
+            "median": 1642953200,
+            "p90": 1707076800,
+            "max": 1807750200
+          },
+          "cashCents": {
+            "p10": 1365479300,
+            "median": 1419780600,
+            "p90": 1481349200,
+            "max": 1574768200
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 804000
+        }
+      },
+      "activeCasualMedianRatio": 2.2141023250084055,
+      "scoutProducerMedianRatio": 1.5026121044603244,
+      "pairedActiveCasualRatios": {
+        "p10": 2.177943894344432,
+        "median": 2.2125260269080247,
+        "p90": 2.241151103182982,
+        "max": 2.2798234237371298
+      },
+      "medianDailyPartialWorthCents": [
+        10607200,
+        24879800,
+        43622300,
+        69929100,
+        102826200,
+        142758200,
+        189588800,
+        242729300,
+        302702400,
+        368724300,
+        444126200,
+        526987700,
+        614690600,
+        709569100,
+        813890200,
+        922754900,
+        1039548600,
+        1163248300,
+        1295162400,
+        1432261700,
+        1576201700,
+        1727394900,
+        1886204200,
+        2049658700,
+        2219876200,
+        2399457100,
+        2587092800,
+        2782309000
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-high-recruitment",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 75,
+        "enforcerChance": 30,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 4860264300,
+        "median": 7547888600,
+        "p90": 13137225200,
+        "max": 13399177000
+      },
+      "cashCents": {
+        "p10": 4251222600,
+        "median": 6877435200,
+        "p90": 12007375000,
+        "max": 12255076000
+      },
+      "medianRoundGini": 0.19507717235662678,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.63140295105566,
+      "meanEnforcerMorale": 91.24437679942419,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0.00013252221324717287,
+      "resource": {
+        "supplies": {
+          "demand": 634484894,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 634484894,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 381819734,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 12993356400,
+            "median": 13117313700,
+            "p90": 13235654400,
+            "max": 13399177000
+          },
+          "cashCents": {
+            "p10": 11868328700,
+            "median": 11989925200,
+            "p90": 12103281300,
+            "max": 12255076000
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1653690
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 7269397600,
+            "median": 7364087700,
+            "p90": 7455838200,
+            "max": 7547888600
+          },
+          "cashCents": {
+            "p10": 6616234200,
+            "median": 6706918500,
+            "p90": 6794077100,
+            "max": 6877435200
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 4962390
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 10408536200,
+            "median": 10524011400,
+            "p90": 10627809000,
+            "max": 10751264600
+          },
+          "cashCents": {
+            "p10": 9474712600,
+            "median": 9581385600,
+            "p90": 9680406200,
+            "max": 9796959300
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 4195920
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 4798927500,
+            "median": 4868075700,
+            "p90": 4934857000,
+            "max": 5004861900
+          },
+          "cashCents": {
+            "p10": 4195554100,
+            "median": 4258637400,
+            "p90": 4322261200,
+            "max": 4382008300
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1808910
+        }
+      },
+      "activeCasualMedianRatio": 2.161842183349778,
+      "scoutProducerMedianRatio": 1.7812544111879602,
+      "pairedActiveCasualRatios": {
+        "p10": 2.1497072387797087,
+        "median": 2.16078228769658,
+        "p90": 2.170395144506616,
+        "max": 2.1866742079990282
+      },
+      "medianDailyPartialWorthCents": [
+        30415600,
+        72794100,
+        132856100,
+        210404400,
+        306404900,
+        420259900,
+        551194900,
+        700767600,
+        866015500,
+        1049701000,
+        1252684100,
+        1472955800,
+        1709866700,
+        1964956000,
+        2239021200,
+        2528757800,
+        2836497400,
+        3161693400,
+        3505701500,
+        3867084300,
+        4247785900,
+        4645165800,
+        5058916200,
+        5489862200,
+        5942786300,
+        6410581700,
+        6895199800,
+        7403548700
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-proportional-morale",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "proportional",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 3340161500,
+        "median": 5413628800,
+        "p90": 8828383500,
+        "max": 9170124000
+      },
+      "cashCents": {
+        "p10": 2920831400,
+        "median": 4930483400,
+        "p90": 8076124100,
+        "max": 8402839000
+      },
+      "medianRoundGini": 0.1884912604093903,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 98.27542436420346,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 253272335,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 8668652600,
+            "median": 8805359600,
+            "p90": 8938488700,
+            "max": 9170124000
+          },
+          "cashCents": {
+            "p10": 7928716900,
+            "median": 8054351400,
+            "p90": 8176565800,
+            "max": 8402839000
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 826020
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 5049010600,
+            "median": 5164014500,
+            "p90": 5274715800,
+            "max": 5413628800
+          },
+          "cashCents": {
+            "p10": 4583316500,
+            "median": 4694246900,
+            "p90": 4795449400,
+            "max": 4930483400
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3780990
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 7152808200,
+            "median": 7278126200,
+            "p90": 7401077900,
+            "max": 7551335900
+          },
+          "cashCents": {
+            "p10": 6499955600,
+            "median": 6623378400,
+            "p90": 6732908700,
+            "max": 6874306100
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2976930
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 3275280900,
+            "median": 3351378200,
+            "p90": 3427212800,
+            "max": 3504411800
+          },
+          "cashCents": {
+            "p10": 2862588300,
+            "median": 2929644800,
+            "p90": 2999803200,
+            "max": 3069461100
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1219500
+        }
+      },
+      "activeCasualMedianRatio": 2.171681548802818,
+      "scoutProducerMedianRatio": 1.7051384344486251,
+      "pairedActiveCasualRatios": {
+        "p10": 2.15710966521908,
+        "median": 2.17164152038407,
+        "p90": 2.1905637669009552,
+        "max": 2.2002383386311855
+      },
+      "medianDailyPartialWorthCents": [
+        20991000,
+        49951700,
+        90839000,
+        143590200,
+        209376400,
+        288391500,
+        380272000,
+        484156500,
+        601399500,
+        729257500,
+        871261100,
+        1026589000,
+        1193650500,
+        1372808800,
+        1564573600,
+        1769267700,
+        1984067700,
+        2213016800,
+        2453976900,
+        2709812500,
+        2980268700,
+        3260521700,
+        3555931200,
+        3864798300,
+        4182951900,
+        4513533700,
+        4854005500,
+        5213298200
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-quadratic-stock",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": true,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20
+      },
+      "partialWorthCents": {
+        "p10": 3113647690,
+        "median": 5179621210,
+        "p90": 7825351440,
+        "max": 8117450250
+      },
+      "cashCents": {
+        "p10": 2669154300,
+        "median": 4670951900,
+        "p90": 6960830800,
+        "max": 7233201500
+      },
+      "medianRoundGini": 0.17566425243317874,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 96.12573476487523,
+      "meanEnforcerMorale": 95.626162128119,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 439797233,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 439797233,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 252782739,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 7694345960,
+            "median": 7801272410,
+            "p90": 7911423960,
+            "max": 8117450250
+          },
+          "cashCents": {
+            "p10": 6839373800,
+            "median": 6938862700,
+            "p90": 7038934500,
+            "max": 7233201500
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 826020
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 4835412040,
+            "median": 4944886310,
+            "p90": 5043149260,
+            "max": 5179621210
+          },
+          "cashCents": {
+            "p10": 4346984100,
+            "median": 4451880500,
+            "p90": 4542420500,
+            "max": 4670951900
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 3771240
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 6633196910,
+            "median": 6740830290,
+            "p90": 6848528510,
+            "max": 6984602310
+          },
+          "cashCents": {
+            "p10": 5923785900,
+            "median": 6027214600,
+            "p90": 6120170400,
+            "max": 6244958400
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 2969850
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 3056515350,
+            "median": 3122410960,
+            "p90": 3190808400,
+            "max": 3259501410
+          },
+          "cashCents": {
+            "p10": 2617950200,
+            "median": 2680088700,
+            "p90": 2737369300,
+            "max": 2798298400
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 1212870
+        }
+      },
+      "activeCasualMedianRatio": 2.158854288033885,
+      "scoutProducerMedianRatio": 1.577644443356272,
+      "pairedActiveCasualRatios": {
+        "p10": 2.1428437762203636,
+        "median": 2.159487257900469,
+        "p90": 2.174242549311881,
+        "max": 2.1860073026946747
+      },
+      "medianDailyPartialWorthCents": [
+        20802810,
+        48984310,
+        88562400,
+        139494540,
+        202560840,
+        278234950,
+        366632990,
+        466575060,
+        578414460,
+        701562940,
+        837903990,
+        985494290,
+        1145690610,
+        1317214190,
+        1501607340,
+        1697349790,
+        1903460990,
+        2121203900,
+        2353262440,
+        2596177850,
+        2851736640,
+        3122472660,
+        3403738400,
+        3697760740,
+        4005225610,
+        4319697860,
+        4647978610,
+        4987886310
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": true,
+        "strategy": true,
+        "gini": true,
+        "zeroCrew": true
+      },
+      "screenPass": true
+    },
+    {
+      "id": "batch-uncapped-reinvestment",
+      "parameters": {
+        "policy": "batch",
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "quadratic": false,
+        "morale": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": null
+      },
+      "partialWorthCents": {
+        "p10": 7103817800,
+        "median": 9170124000,
+        "p90": 91252249100,
+        "max": 98849959800
+      },
+      "cashCents": {
+        "p10": 2820464400,
+        "median": 8402839000,
+        "p90": 33494956400,
+        "max": 36275130400
+      },
+      "medianRoundGini": 0.4875664396293472,
+      "shortageActionRate": 0,
+      "unmetDemandRate": 0,
+      "meanCrewMorale": 97.64243192178503,
+      "meanEnforcerMorale": 95.63092310460652,
+      "zeroCrewEndRate": 0,
+      "unaffordableReplenishmentRate": 0,
+      "resource": {
+        "supplies": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "goods": {
+          "demand": 439798011,
+          "unmet": 0,
+          "rate": 0
+        },
+        "beverages": {
+          "demand": 14688260884,
+          "unmet": 0,
+          "rate": 0
+        }
+      },
+      "byProfile": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 8668652600,
+            "median": 8805359600,
+            "p90": 8938488700,
+            "max": 9170124000
+          },
+          "cashCents": {
+            "p10": 7928716900,
+            "median": 8054351400,
+            "p90": 8176565800,
+            "max": 8402839000
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 826020
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 85939140200,
+            "median": 90485783600,
+            "p90": 93980440000,
+            "max": 98849959800
+          },
+          "cashCents": {
+            "p10": 31558085500,
+            "median": 33216949100,
+            "p90": 34496111600,
+            "max": 36275130400
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 426360130
+        },
+        "mixed-active": {
+          "partialWorthCents": {
+            "p10": 35615511000,
+            "median": 36640508300,
+            "p90": 37589316900,
+            "max": 38723943900
+          },
+          "cashCents": {
+            "p10": 11442418400,
+            "median": 11758492000,
+            "p90": 12062876900,
+            "max": 12420819500
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 171217830
+        },
+        "mixed-casual": {
+          "partialWorthCents": {
+            "p10": 6937166700,
+            "median": 7145147500,
+            "p90": 7345469100,
+            "max": 7574546600
+          },
+          "cashCents": {
+            "p10": 2758060400,
+            "median": 2835410900,
+            "p90": 2911007000,
+            "max": 2995623400
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 0,
+          "medianGoodsProduced": 23561490
+        }
+      },
+      "activeCasualMedianRatio": 5.128026860187281,
+      "scoutProducerMedianRatio": 0.09731207765105766,
+      "pairedActiveCasualRatios": {
+        "p10": 5.112743909677544,
+        "median": 5.1252177036495485,
+        "p90": 5.138394706221965,
+        "max": 5.151703542120298
+      },
+      "medianDailyPartialWorthCents": [
+        20991000,
+        49951700,
+        90139400,
+        142908700,
+        212285900,
+        302886400,
+        420416100,
+        570585200,
+        763135600,
+        1009782100,
+        1324029400,
+        1727614800,
+        2120757000,
+        2438975800,
+        2764258300,
+        3112979000,
+        3479420000,
+        3864752300,
+        4271995600,
+        4699749400,
+        5149650500,
+        5616421300,
+        6103093400,
+        6609268200,
+        7138778900,
+        7687830200,
+        8257451600,
+        8849424500
+      ],
+      "actions": 133376,
+      "turns": 3834880,
+      "stateChecks": 162048,
+      "screen": {
+        "flowTestApplicable": true,
+        "shortage": true,
+        "unmet": true,
+        "crewMorale": true,
+        "enforcerMorale": true,
+        "attendance": false,
+        "strategy": false,
+        "gini": false,
+        "zeroCrew": true
+      },
+      "screenPass": false
+    }
+  ]
+}

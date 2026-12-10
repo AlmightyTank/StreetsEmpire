@@ -13,4 +13,6 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.0H](v0.0H-technical-architecture-database.md)
 - [v0.0I](v0.0I-security-anti-cheat.md)
 - [v0.0J](v0.0J-repository-foundation.md)
-Next: validate v0.0J locally, then v0.0K.
+- [v0.0K](v0.0K-historical-fidelity-audit.md)
+- [v0.0K requirement matrix](v0.0K-requirement-matrix.md)
+Next: validate v0.0J locally and review audit decisions before v0.1A.

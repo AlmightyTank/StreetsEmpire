@@ -15,4 +15,6 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.0J](v0.0J-repository-foundation.md)
 - [v0.0K](v0.0K-historical-fidelity-audit.md)
 - [v0.0K requirement matrix](v0.0K-requirement-matrix.md)
-Next: validate v0.0J locally and review audit decisions before v0.1A.
+- [v0.0K.1](v0.0K.1-mathematical-reconstruction.md)
+- [v0.0K.1 numerical evidence](v0.0K.1-numerical-evidence.json)
+Next research: v0.0K.2. Validate v0.0J and approve reconstructed rules before gameplay.

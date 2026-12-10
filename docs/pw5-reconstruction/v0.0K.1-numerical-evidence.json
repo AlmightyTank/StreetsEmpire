@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "milestone": "v0.0K.1",
+  "status": "research-only",
+  "liveActivation": false,
+  "targetEdition": "pw5-july-2001",
+  "retrieved": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "date": "2001-07-11",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/faqs/12775",
+      "access": "indexed excerpts",
+      "role": "July guide"
+    },
+    {
+      "id": "SRC-002",
+      "date": "2001-08-02",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/faqs/12603",
+      "access": "indexed excerpts",
+      "role": "June guide revised August 2"
+    },
+    {
+      "id": "SRC-003",
+      "date": "2001-06-23",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/reviews/19377",
+      "access": "indexed excerpts",
+      "role": "ordinary turns corroboration"
+    },
+    {
+      "id": "SRC-012",
+      "date": "2000-11-24/25",
+      "url": "https://forums.beyondunreal.com/threads/attn-sbp-pimp-alliance.28947/",
+      "access": "indexed excerpts; direct find failed",
+      "role": "six sides of three posted fictional game reports; one thread, not independent sources"
+    },
+    {
+      "id": "SRC-013",
+      "date": "2001-04-25",
+      "url": "https://www.linux.com/news/geekz-4life-controversial-online-game-pimpwar/",
+      "access": "indexed article excerpt",
+      "role": "player-authored coefficient claim reported in article"
+    },
+    {
+      "id": "SRC-014",
+      "date": "2022-05-07",
+      "url": "https://www.shroomery.org/forums/showflat.php/Number/27767464",
+      "access": "indexed excerpt",
+      "role": "retrospective range claim; edition uncertain"
+    }
+  ],
+  "equipment": {
+    "meaning": "abstract in-game equipment output counts, not damage, probability or real-world performance",
+    "tierOrder": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "november2000": {
+      "weights": [
+        1,
+        2,
+        10,
+        30
+      ],
+      "scope": "reported equipped items only; six observations, three reports, one thread",
+      "status": "derived from observations"
+    },
+    "april2001": {
+      "weights": [
+        1,
+        2,
+        9,
+        30
+      ],
+      "status": "reported by player in article"
+    },
+    "july2001": {
+      "weights": null,
+      "ordinalOrder": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "numerical coefficients unresolved"
+    },
+    "observations": [
+      {
+        "id": "NUM-001",
+        "source": "SRC-012",
+        "date": "2000-11-24",
+        "locator": "quoted report preceding post 9, side A",
+        "counts": [
+          0,
+          0,
+          0,
+          411
+        ],
+        "observed": 12330,
+        "predictedNov": 12330,
+        "residualNov": 0,
+        "predictedApr": 12330,
+        "residualApr": 0
+      },
+      {
+        "id": "NUM-002",
+        "source": "SRC-012",
+        "date": "2000-11-24",
+        "locator": "quoted report preceding post 9, side B",
+        "counts": [
+          89,
+          0,
+          0,
+          280
+        ],
+        "observed": 8489,
+        "predictedNov": 8489,
+        "residualNov": 0,
+        "predictedApr": 8489,
+        "residualApr": 0
+      },
+      {
+        "id": "NUM-003",
+        "source": "SRC-012",
+        "date": "2000-11-24",
+        "locator": "post 9, side A",
+        "counts": [
+          0,
+          0,
+          0,
+          792
+        ],
+        "observed": 23760,
+        "predictedNov": 23760,
+        "residualNov": 0,
+        "predictedApr": 23760,
+        "residualApr": 0
+      },
+      {
+        "id": "NUM-004",
+        "source": "SRC-012",
+        "date": "2000-11-24",
+        "locator": "post 9, side B",
+        "counts": [
+          4,
+          0,
+          0,
+          280
+        ],
+        "observed": 8404,
+        "predictedNov": 8404,
+        "residualNov": 0,
+        "predictedApr": 8404,
+        "residualApr": 0
+      },
+      {
+        "id": "NUM-005",
+        "source": "SRC-012",
+        "date": "2000-11-25",
+        "locator": "post 11, side A",
+        "counts": [
+          573,
+          5,
+          2,
+          486
+        ],
+        "observed": 15183,
+        "predictedNov": 15183,
+        "residualNov": 0,
+        "predictedApr": 15181,
+        "residualApr": -2
+      },
+      {
+        "id": "NUM-006",
+        "source": "SRC-012",
+        "date": "2000-11-25",
+        "locator": "post 11, side B",
+        "counts": [
+          21,
+          45,
+          55,
+          110
+        ],
+        "observed": 3961,
+        "predictedNov": 3961,
+        "residualNov": 0,
+        "predictedApr": 3906,
+        "residualApr": -55
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "id": "TURN-001/002/003",
+      "edition": "July 2001",
+      "value": {
+        "grant": 2,
+        "seconds": 600,
+        "cap": 200
+      },
+      "status": "documented; boundary phase unresolved",
+      "source": "SRC-001 Main Menu; SRC-003 review"
+    },
+    {
+      "id": "TURN-004/005",
+      "edition": "July 2001",
+      "value": {
+        "grant": 6,
+        "absenceSeconds": 21600
+      },
+      "status": "documented; eligibility/repeat/overflow unresolved",
+      "source": "SRC-001 Main Menu"
+    },
+    {
+      "id": "TURN-006",
+      "edition": "July 2001",
+      "value": 5,
+      "status": "documented; poll cadence unresolved",
+      "source": "SRC-001 Main Menu"
+    },
+    {
+      "id": "MOR-007",
+      "edition": "June 2001",
+      "example": {
+        "crew": 1500,
+        "supplies": 2250000
+      },
+      "status": "player recommendation, not consumption formula",
+      "source": "SRC-002 section 5.6"
+    },
+    {
+      "id": "MOR-008",
+      "edition": "June 2001",
+      "formula": "max(0,100-max(0,E-B)-max(0,E-W))",
+      "status": "static candidate interpretation of shortage rule; timing and clamping unverified",
+      "source": "SRC-002 section 5.7"
+    },
+    {
+      "id": "PVP-010",
+      "edition": "unknown",
+      "candidate": {
+        "lowerRatio": "1/2",
+        "upperRatio": "2"
+      },
+      "status": "retrospective only; not approved",
+      "source": "SRC-014"
+    },
+    {
+      "id": "SE-VALUE-01",
+      "edition": "July 2001",
+      "partialUnitCents": {
+        "crew": 200000,
+        "enforcers": 75000,
+        "vehicles": 300000,
+        "goods": 300,
+        "medicine": 500,
+        "supplies": 10
+      },
+      "status": "partial; cash inclusion inherited; equipment and beer unknown; June source credits July author",
+      "source": "SRC-001 FAQ; SRC-002 section 5.3"
+    },
+    {
+      "id": "STORE-005",
+      "edition": "July 2001",
+      "value": null,
+      "status": "unknown; no June fallback",
+      "source": "SE-ECON-01"
+    },
+    {
+      "id": "ACT-009/011",
+      "edition": "July 2001",
+      "formula": null,
+      "status": "qualitative relationships only",
+      "source": "SRC-001 Main Menu"
+    }
+  ],
+  "tests": [
+    {
+      "id": "NUM-001",
+      "kind": "historical numeric observation",
+      "actual": 12330,
+      "expected": 12330,
+      "result": "pass"
+    },
+    {
+      "id": "NUM-002",
+      "kind": "historical numeric observation",
+      "actual": 8489,
+      "expected": 8489,
+      "result": "pass"
+    },
+    {
+      "id": "NUM-003",
+      "kind": "historical numeric observation",
+      "actual": 23760,
+      "expected": 23760,
+      "result": "pass"
+    },
+    {
+      "id": "NUM-004",
+      "kind": "historical numeric observation",
+      "actual": 8404,
+      "expected": 8404,
+      "result": "pass"
+    },
+    {
+      "id": "NUM-005",
+      "kind": "historical numeric observation",
+      "actual": 15183,
+      "expected": 15183,
+      "result": "pass"
+    },
+    {
+      "id": "NUM-006",
+      "kind": "historical numeric observation",
+      "actual": 3961,
+      "expected": 3961,
+      "result": "pass"
+    },
+    {
+      "id": "NUM-T07",
+      "kind": "derived unique linear fit determinant",
+      "actual": 185,
+      "expected": 185,
+      "result": "pass"
+    },
+    {
+      "id": "NUM-T08",
+      "kind": "April candidate absolute residual total on November data",
+      "actual": 57,
+      "expected": 57,
+      "result": "pass"
+    },
+    {
+      "id": "TURN-T01",
+      "kind": "derived ordinary turn model",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "TURN-T02",
+      "kind": "derived ordinary turn model",
+      "actual": 2,
+      "expected": 2,
+      "result": "pass"
+    },
+    {
+      "id": "TURN-T03",
+      "kind": "derived ordinary turn model",
+      "actual": 200,
+      "expected": 200,
+      "result": "pass"
+    },
+    {
+      "id": "TURN-T04",
+      "kind": "derived ordinary turn model",
+      "actual": 200,
+      "expected": 200,
+      "result": "pass"
+    },
+    {
+      "id": "TURN-T05",
+      "kind": "derived ordinary turn model",
+      "actual": 200,
+      "expected": 200,
+      "result": "pass"
+    },
+    {
+      "id": "TURN-T06",
+      "kind": "derived ordinary turn model",
+      "actual": 200,
+      "expected": 200,
+      "result": "pass"
+    },
+    {
+      "id": "MOR-T01",
+      "kind": "June static hypothesis only",
+      "actual": 85,
+      "expected": 85,
+      "result": "pass"
+    },
+    {
+      "id": "MOR-T02",
+      "kind": "June static hypothesis only",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "MOR-T03",
+      "kind": "June static hypothesis only",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "MOR-T04",
+      "kind": "June static hypothesis only",
+      "actual": 100,
+      "expected": 100,
+      "result": "pass"
+    },
+    {
+      "id": "MOR-T05",
+      "kind": "documented June recommendation",
+      "actual": 2250000,
+      "expected": 2250000,
+      "result": "pass"
+    },
+    {
+      "id": "VALUE-T01",
+      "kind": "partial worth in cents",
+      "actual": 3107500,
+      "expected": 3107500,
+      "result": "pass"
+    },
+    {
+      "id": "TRAVEL-T01",
+      "kind": "derived capacity",
+      "actual": 18,
+      "expected": 18,
+      "result": "pass"
+    },
+    {
+      "id": "STORE-T01",
+      "kind": "July anomalous resale cents",
+      "actual": 79600,
+      "expected": 79600,
+      "result": "pass"
+    },
+    {
+      "id": "STORE-T02",
+      "kind": "July purchase cents",
+      "actual": 250000,
+      "expected": 250000,
+      "result": "pass"
+    }
+  ]
+}

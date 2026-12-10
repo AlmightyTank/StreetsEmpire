@@ -27,4 +27,7 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.0K.5 simulation results](v0.0K.5-simulation-results.json)
 - [v0.0K.5.1](v0.0K.5.1-economic-balance-refinement.md)
 - [v0.0K.5.1 refinement results](v0.0K.5.1-refinement-results.json)
-Next research: v0.0K.6 (approval review; no automatic parameter lock). Validate v0.0J and approve reconstructed rules before gameplay.
+- [v0.0K.6 approval review](v0.0K.6-ruleset-approval.md)
+- [RC1 candidate](v0.0K.6-ruleset-rc1.json)
+- [RC1 review validation](v0.0K.6-review-validation.json)
+Next: explicit owner review and v0.0J acceptance before v0.1A.

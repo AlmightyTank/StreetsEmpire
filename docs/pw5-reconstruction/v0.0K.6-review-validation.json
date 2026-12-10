@@ -1,0 +1,90 @@
+{
+  "revision": "SE-RC1-20261210",
+  "status": "structural-review-only",
+  "checks": [
+    {
+      "id": "RC-T01",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T02",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T03",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T04",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T05",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T06",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T07",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T08",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T09",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T10",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T11",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T12",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T13",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T14",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T15",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T16",
+      "result": "pass"
+    },
+    {
+      "id": "RC-T17",
+      "result": "pass"
+    }
+  ],
+  "sourceScenario": "batch-extended-low-income",
+  "roundsTotal": 3072,
+  "playerRunsTotal": 24576,
+  "metrics": {
+    "shortageActionRate": 0.00013495681381957774,
+    "unmetDemandRate": 5.527210544571187e-7,
+    "meanCrewMorale": 97.64219949616123,
+    "meanEnforcerMorale": 95.60517634357005,
+    "medianPartialWorthCents": 2088635550,
+    "activeCasualRatio": 2.0800999099757465,
+    "scoutProducerRatio": 1.0766157540697532,
+    "gini": 0.12690997407470903
+  },
+  "openGapCount": 15,
+  "ownerApproval": false,
+  "liveActivation": false
+}

@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "revision": "SE-RC1-20261210",
+  "targetEdition": "pw5-july-2001",
+  "kind": "frozen-review-candidate",
+  "live_activation": false,
+  "approval": {
+    "status": "pending",
+    "scope": "implementation proposal only",
+    "owner": null,
+    "date": null
+  },
+  "evidence": [
+    {
+      "path": "docs/pw5-reconstruction/v0.0K-historical-fidelity-audit.md",
+      "gitBlob": "427178089ef9eb821956207ba6ba9849b11f7e3c",
+      "commit": "5dd8f8cf5d8eb085ce769df08fdb49ed51d7866b"
+    },
+    {
+      "path": "docs/pw5-reconstruction/v0.0K-requirement-matrix.md",
+      "gitBlob": "050afcd966060cc447b2831e55e6cc98a233bebb",
+      "commit": "5dd8f8cf5d8eb085ce769df08fdb49ed51d7866b"
+    },
+    {
+      "path": "docs/pw5-reconstruction/v0.0C-economy-resources-stores.md",
+      "gitBlob": "fa46bcdb7ed003a3dda7461408e36111d65435ee",
+      "commit": "5dd8f8cf5d8eb085ce769df08fdb49ed51d7866b"
+    },
+    {
+      "path": "docs/pw5-reconstruction/v0.0K.1-numerical-evidence.json",
+      "gitBlob": "ac1344828495dc4994fb06c97a6591c05223affb",
+      "commit": "5dd8f8cf5d8eb085ce769df08fdb49ed51d7866b"
+    },
+    {
+      "path": "docs/pw5-reconstruction/v0.0K.2-economy-models.json",
+      "gitBlob": "bff61a645743bb834275bdac9c68b07212b79113",
+      "commit": "5dd8f8cf5d8eb085ce769df08fdb49ed51d7866b"
+    },
+    {
+      "path": "docs/pw5-reconstruction/v0.0K.3-morale-models.json",
+      "gitBlob": "40435df0f5626f4532d28ec9f66f541c1fcc6fec",
+      "commit": "5dd8f8cf5d8eb085ce769df08fdb49ed51d7866b"
+    },
+    {
+      "path": "docs/pw5-reconstruction/v0.0K.4-combat-models.json",
+      "gitBlob": "0a4c5ae7ea42c33674c580531bce0ce854e474ec",
+      "commit": "5dd8f8cf5d8eb085ce769df08fdb49ed51d7866b"
+    },
+    {
+      "path": "docs/pw5-reconstruction/v0.0K.5-simulation-results.json",
+      "gitBlob": "cc974a79195d237589c6a446dc535d08ca7d00f6",
+      "commit": "5dd8f8cf5d8eb085ce769df08fdb49ed51d7866b"
+    },
+    {
+      "path": "docs/pw5-reconstruction/v0.0K.5.1-refinement-results.json",
+      "gitBlob": "f769d7bec514d558676262474c7fe7e971351a7b",
+      "commit": "5dd8f8cf5d8eb085ce769df08fdb49ed51d7866b"
+    }
+  ],
+  "historicalReference": {
+    "status": "documented reference, not runtime approval",
+    "source": "SE-FIDELITY-01; SE-ECON-01; SRC-001/SRC-002; see pinned evidence files",
+    "values": {
+      "ordinaryTurnGrant": 2,
+      "ordinaryTurnIntervalSeconds": 600,
+      "ordinaryTurnCap": 200,
+      "inactivityBonusTurns": 6,
+      "inactivityThresholdSeconds": 21600,
+      "pollAwardTurns": 5,
+      "encounterTurnCost": 2,
+      "moraleMin": 0,
+      "moraleMax": 100,
+      "vehicleTransportCapacity": 6,
+      "allianceMembershipCap": 20,
+      "allianceRankRefreshSeconds": 3600,
+      "startingCity": "CITY-001",
+      "skirmishMinimumVehicles": 1,
+      "documentedCounterResetApproxSeconds": [
+        600,
+        1200
+      ],
+      "catalogCents": [
+        {
+          "resource": "RES-005",
+          "buy": 100,
+          "sell": null,
+          "salePermitted": false
+        },
+        {
+          "resource": "RES-008",
+          "buy": 2000,
+          "sell": null,
+          "salePermitted": false
+        },
+        {
+          "resource": "RES-007",
+          "buy": 200,
+          "sell": null,
+          "salePermitted": false
+        },
+        {
+          "resource": "RES-004",
+          "buy": 100000,
+          "sell": null,
+          "salePermitted": false
+        },
+        {
+          "resource": "RES-010",
+          "buy": 25000,
+          "sell": 18800,
+          "salePermitted": true
+        },
+        {
+          "resource": "RES-011",
+          "buy": 125000,
+          "sell": 39800,
+          "salePermitted": true
+        },
+        {
+          "resource": "RES-012",
+          "buy": 250000,
+          "sell": 187500,
+          "salePermitted": true
+        },
+        {
+          "resource": "RES-013",
+          "buy": 550000,
+          "sell": 412500,
+          "salePermitted": true
+        },
+        {
+          "resource": "RES-009",
+          "buy": 500000,
+          "sell": 300000,
+          "salePermitted": true
+        },
+        {
+          "resource": "RES-006",
+          "buy": 1000,
+          "sell": 300,
+          "salePermitted": true
+        }
+      ],
+      "partialValuationUnitCents": {
+        "RES-003": 200000,
+        "RES-004": 75000,
+        "RES-005": 10,
+        "RES-006": 300,
+        "RES-008": 500,
+        "RES-009": 300000
+      },
+      "cashAtFaceValue": true
+    }
+  },
+  "proposedEconomy": {
+    "status": "unapproved reconstruction",
+    "scenario": "batch-extended-low-income",
+    "values": {
+      "incomeCentsPerCrewTurn": 250,
+      "crewRecruitChancePercent": 52,
+      "enforcerRecruitChancePercent": 15,
+      "productionHundredthsPerEnforcerTurn": 100,
+      "referencePayoutPercent": 35,
+      "basicSupplyReservePerCrew": 10,
+      "goodsReservePerCrew": 1,
+      "beverageReservePerEnforcer": 1,
+      "equipmentReservePerEnforcer": 1,
+      "flowHundredthsPerMemberTurn": {
+        "basicSupplies": 10,
+        "tradeGoods": 10,
+        "beverages": 10
+      },
+      "retentionThreshold": 70,
+      "maxTurnoverBasisPointsPerCheckpoint": 500,
+      "turnoverCheckpoint": "synthetic active session; live definition unresolved",
+      "incomeFormula": "preActionCrew * spentTurns * incomeCentsPerCrewTurn",
+      "payoutSplit": "floor(gross * payoutPercent / 100); retained = gross - crewShare",
+      "recruitment": "independent Bernoulli per scouting turn for each voluntary affiliation category",
+      "production": "floor(preActionEnforcers * spentTurns * productionHundredthsPerEnforcerTurn * preActionEnforcerMorale / 10000)",
+      "crewMorale": "minimum of compensation and resource coverage scores; reference payout is simulation-only pending fair-pay policy approval",
+      "enforcerMorale": "clamp(100 - max(0,E-B) - max(0,E-W),0,100)",
+      "consumption": "fractional carry in hundredths; consume min(stock,demand); no shortage debt",
+      "turnover": "bounded voluntary turnover at approved checkpoint; floor(N * maxBP * max(0,threshold-H)/(10000*threshold))",
+      "neutralCityDistrictFactors": "test-only until approved"
+    }
+  },
+  "researchControls": {
+    "status": "not live rules",
+    "initialState": {
+      "cashCents": 500000,
+      "crew": 1,
+      "enforcers": 1,
+      "supplies": 10,
+      "goods": 1,
+      "beverages": 1,
+      "equipment": 1,
+      "turns": 200
+    },
+    "days": 28,
+    "sessionIntervalHours": 12,
+    "actionBatchTurns": 30,
+    "replenishment": "batch",
+    "hireLimitPerSession": 20,
+    "reinvestBudgetBasisPoints": 2000,
+    "seedRange": "1..64",
+    "paidStoreTurnAssumption": 0
+  },
+  "earlierEditionReference": {
+    "equipmentWeightsNovember2000": [
+      1,
+      2,
+      10,
+      30
+    ],
+    "equipmentWeightsApril2001Reported": [
+      1,
+      2,
+      9,
+      30
+    ],
+    "conditionalLossDivisors": [
+      12,
+      4
+    ],
+    "julyAssignment": null,
+    "status": "earlier fictional game report comparison only; no live default"
+  },
+  "gaps": [
+    {
+      "id": "FID-U01",
+      "scope": "round initialization",
+      "status": "open",
+      "fields": {
+        "initialCash": null,
+        "initialCrew": null,
+        "initialEnforcers": null,
+        "initialTurns": null,
+        "initialInventory": null,
+        "roundDuration": null,
+        "registrationWindow": null,
+        "resetPolicy": null
+      }
+    },
+    {
+      "id": "FID-U02",
+      "scope": "turn policy",
+      "status": "open",
+      "fields": {
+        "allocationPhase": null,
+        "inactivityEligibility": null,
+        "bonusOverflow": null,
+        "pollEligibility": null,
+        "pollCadence": null,
+        "initialOverCapPolicy": null
+      }
+    },
+    {
+      "id": "FID-U03",
+      "scope": "income and recruitment",
+      "status": "open",
+      "fields": {
+        "approvedIncomeRate": null,
+        "approvedRecruitmentDistribution": null,
+        "payoutBounds": null,
+        "cityDistrictFactors": null,
+        "actionIncomeEligibility": null,
+        "batchRoundingAndOrder": null
+      }
+    },
+    {
+      "id": "FID-U04",
+      "scope": "upkeep and happiness",
+      "status": "open",
+      "fields": {
+        "approvedProductionRate": null,
+        "approvedMoralePolicy": null,
+        "consumptionClock": null,
+        "retentionCheckpoint": null,
+        "medicineEffect": null,
+        "medicineConsumption": null
+      }
+    },
+    {
+      "id": "FID-U05",
+      "scope": "stores",
+      "status": "open",
+      "fields": {
+        "purchaseTurnCost": null,
+        "saleTurnCost": null,
+        "quantityLimits": null,
+        "shotgunAnomalyCorroboration": null
+      }
+    },
+    {
+      "id": "FID-U06",
+      "scope": "valuation",
+      "status": "open",
+      "fields": {
+        "equipmentValuation": null,
+        "beverageValuation": null,
+        "completeValuation": null,
+        "rankTieRule": null,
+        "rankRefresh": null
+      }
+    },
+    {
+      "id": "FID-U07",
+      "scope": "competition",
+      "status": "open",
+      "fields": {
+        "julyEquipmentWeights": null,
+        "impactFunction": null,
+        "lossConversion": null,
+        "outcomeRule": null,
+        "transferAmounts": null,
+        "eligibilityRange": null,
+        "protectionPolicy": null,
+        "counterWindow": null,
+        "counterLimit": null,
+        "failedEncounterCharge": null,
+        "supportAllocation": null
+      }
+    },
+    {
+      "id": "FID-U08",
+      "scope": "travel",
+      "status": "open",
+      "fields": {
+        "julyRouteGraph": null,
+        "julyFares": null,
+        "excessTransportDisposition": null,
+        "cityModifiers": null,
+        "travelTurnCost": null
+      }
+    },
+    {
+      "id": "FID-U09",
+      "scope": "alliances",
+      "status": "open",
+      "fields": {
+        "duesRate": null,
+        "duesBase": null,
+        "duesOrdering": null,
+        "sharedUnitPrice": null,
+        "poolAllocation": null,
+        "governanceLifecycle": null
+      }
+    },
+    {
+      "id": "FID-U10",
+      "scope": "optional events",
+      "status": "open",
+      "fields": {
+        "eventEligibility": null,
+        "eventProbabilities": null,
+        "eventOutcomes": null,
+        "weeklyBoundary": null
+      }
+    },
+    {
+      "id": "FID-U11",
+      "scope": "account and communications",
+      "status": "open",
+      "fields": {
+        "resetSemantics": null,
+        "reportVisibility": null,
+        "obsoleteNotificationReplacement": null
+      }
+    },
+    {
+      "id": "FID-U12",
+      "scope": "rank presentation",
+      "status": "open",
+      "fields": {
+        "listingScope": null,
+        "movementResetZone": null,
+        "awards": null,
+        "archivePolicy": null
+      }
+    },
+    {
+      "id": "FID-U13",
+      "scope": "UI fidelity",
+      "status": "open",
+      "fields": {
+        "secondaryScreenEvidence": null,
+        "officialRulesText": null
+      }
+    },
+    {
+      "id": "FID-U14",
+      "scope": "product decisions",
+      "status": "open",
+      "fields": {
+        "paidTurnsPolicy": null,
+        "persistentIdentityPolicy": null,
+        "adaptationsApproval": null,
+        "accessibilityPolicy": null,
+        "fairPlayPolicy": null
+      }
+    },
+    {
+      "id": "FID-U15",
+      "scope": "engineering",
+      "status": "open",
+      "fields": {
+        "composerLock": null,
+        "imageDigests": null,
+        "runtimeAcceptance": null,
+        "securityScans": null
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "APP-01",
+      "scope": "documented July reference",
+      "proposal": "Preserve historical constants and exact documented catalog including 398-dollar anomalous resale; keep uncertain conditions open.",
+      "status": "awaiting-explicit-owner-approval",
+      "approvedBy": null,
+      "approvedAt": null
+    },
+    {
+      "id": "APP-02",
+      "scope": "reconstructed core economy",
+      "proposal": "Approve RC1 $2.50 candidate and formulas as provisional implementation targets, not historical facts; require independent implementation tests and fair-pay policy review.",
+      "status": "awaiting-explicit-owner-approval",
+      "approvedBy": null,
+      "approvedAt": null
+    },
+    {
+      "id": "APP-03",
+      "scope": "product adaptations",
+      "proposal": "Independent branding, voluntary abstract crew, abstract competitive actions, no purchased advantage, no historical exploits, persistent login with fresh round state, accessible secure UI and immutable finalized results.",
+      "status": "awaiting-explicit-owner-approval",
+      "approvedBy": null,
+      "approvedAt": null
+    },
+    {
+      "id": "APP-04",
+      "scope": "research-only controls",
+      "proposal": "Keep synthetic 28-day duration, starting vector, replenishment bot, 20 hires/session, 20% reinvestment, 30-turn batching, 12-hour session schedule and RNG outside live rules; no automatic game features or hidden caps.",
+      "status": "awaiting-explicit-owner-approval",
+      "approvedBy": null,
+      "approvedAt": null
+    },
+    {
+      "id": "APP-05",
+      "scope": "defer incomplete mechanics",
+      "proposal": "Fail closed on unresolved required rules; optional features disabled until approved. No historical parity claim or live gameplay authorization.",
+      "status": "awaiting-explicit-owner-approval",
+      "approvedBy": null,
+      "approvedAt": null
+    }
+  ],
+  "releaseGate": {
+    "foundationAccepted": false,
+    "ownerApproval": false,
+    "requiredPoliciesResolved": false,
+    "implementationAcceptance": false,
+    "releaseSecurityAcceptance": false,
+    "liveAllowed": false
+  }
+}

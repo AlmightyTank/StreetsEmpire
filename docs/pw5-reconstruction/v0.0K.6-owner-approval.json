@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "recordId": "SE-RC1-APPROVAL-20261210",
+  "revision": "SE-RC1-20261210",
+  "approvedAtDate": "2026-12-10",
+  "approvedByRole": "project owner",
+  "authorizationSource": "explicit user instruction in project conversation; not a cryptographic signature or independently verified GitHub identity",
+  "statement": "Approve StreetsEmpire SE-RC1-20261210 decisions APP-01 through APP-05 as provisional implementation targets. Record the approval against the frozen revision. Keep unresolved mechanics disabled, require foundation validation, and do not authorize live deployment.",
+  "candidate": {
+    "path": "docs/pw5-reconstruction/v0.0K.6-ruleset-rc1.json",
+    "commit": "c6d2a1030cfacd3561d5251b59fdf7ce5ad60ee2",
+    "gitBlob": "1ad13996f49ccd00ba022d5413a4aa716a9671c3"
+  },
+  "scope": "provisional implementation targets only",
+  "rationale": "Owner explicitly selected the frozen RC1 proposals after research and simulation review; evidence classifications and limitations are preserved.",
+  "decisions": [
+    {
+      "id": "APP-01",
+      "scope": "documented July reference",
+      "proposal": "Preserve historical constants and exact documented catalog including 398-dollar anomalous resale; keep uncertain conditions open.",
+      "status": "approved-provisional-implementation-target"
+    },
+    {
+      "id": "APP-02",
+      "scope": "reconstructed core economy",
+      "proposal": "Approve RC1 $2.50 candidate and formulas as provisional implementation targets, not historical facts; require independent implementation tests and fair-pay policy review.",
+      "status": "approved-provisional-implementation-target"
+    },
+    {
+      "id": "APP-03",
+      "scope": "product adaptations",
+      "proposal": "Independent branding, voluntary abstract crew, abstract competitive actions, no purchased advantage, no historical exploits, persistent login with fresh round state, accessible secure UI and immutable finalized results.",
+      "status": "approved-provisional-implementation-target"
+    },
+    {
+      "id": "APP-04",
+      "scope": "research-only controls",
+      "proposal": "Keep synthetic 28-day duration, starting vector, replenishment bot, 20 hires/session, 20% reinvestment, 30-turn batching, 12-hour session schedule and RNG outside live rules; no automatic game features or hidden caps.",
+      "status": "approved-provisional-implementation-target"
+    },
+    {
+      "id": "APP-05",
+      "scope": "defer incomplete mechanics",
+      "proposal": "Fail closed on unresolved required rules; optional features disabled until approved. No historical parity claim or live gameplay authorization.",
+      "status": "approved-provisional-implementation-target"
+    }
+  ],
+  "constraints": {
+    "unresolvedRequiredPolicies": "fail closed",
+    "optionalUnresolvedFeatures": "disabled until separately approved",
+    "researchControls": "not live mechanics",
+    "historicalParityCertified": false,
+    "productionParameterLock": false,
+    "foundationValidationRequired": true,
+    "implementationValidationRequired": true,
+    "releaseSecurityValidationRequired": true,
+    "liveDeploymentAuthorized": false
+  },
+  "releaseGate": {
+    "provisionalImplementationTargetsApproved": true,
+    "foundationAccepted": false,
+    "requiredPoliciesResolved": false,
+    "implementationAcceptance": false,
+    "releaseSecurityAcceptance": false,
+    "liveAllowed": false
+  },
+  "openGapGroups": [
+    "FID-U01",
+    "FID-U02",
+    "FID-U03",
+    "FID-U04",
+    "FID-U05",
+    "FID-U06",
+    "FID-U07",
+    "FID-U08",
+    "FID-U09",
+    "FID-U10",
+    "FID-U11",
+    "FID-U12",
+    "FID-U13",
+    "FID-U14",
+    "FID-U15"
+  ],
+  "validationObligations": [
+    "Pass SE-FOUNDATION-01 v0.0J local runtime acceptance before starting v0.1A or merging the foundation branch.",
+    "Resolve required rule policies or explicitly approve optional omissions; preserve unknown values as null until resolved.",
+    "Independently test the reconstructed economy, fair compensation policy and actual checkpoint semantics; revalidate balance without research-only controls, including uncapped reinvestment at the selected income rate.",
+    "Use immutable RC1 reference and this separate decision record for future implementation; changes to approved targets require a new versioned review.",
+    "Require implementation, security and explicit release authorization before live activation."
+  ]
+}

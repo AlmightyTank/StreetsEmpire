@@ -30,4 +30,6 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.0K.6 approval review](v0.0K.6-ruleset-approval.md)
 - [RC1 candidate](v0.0K.6-ruleset-rc1.json)
 - [RC1 review validation](v0.0K.6-review-validation.json)
-Next: explicit owner review and v0.0J acceptance before v0.1A.
+- [RC1 owner approval](v0.0K.6-owner-approval.md)
+- [RC1 owner approval JSON](v0.0K.6-owner-approval.json)
+Next: v0.0J acceptance before v0.1A; no live activation.

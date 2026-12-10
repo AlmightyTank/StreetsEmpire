@@ -1,0 +1,1124 @@
+{
+  "schemaVersion": 1,
+  "milestone": "v0.0K.4",
+  "status": "research-only",
+  "liveActivation": false,
+  "targetEdition": "pw5-july-2001",
+  "retrieved": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/faqs/12775",
+      "locator": "July 11 2001, Main Menu / Strategies / Alliances",
+      "edition": "July PW5",
+      "role": "action costs, category distinctions, approximate counter reset, equipment persistence claim, separate alliance pools"
+    },
+    {
+      "id": "SRC-002",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/faqs/12603",
+      "locator": "June FAQ, sections 3.3, 4.4–4.5, 5.9, 9",
+      "edition": "June PW5",
+      "role": "range exists, action cost, report fields and equipment ordering"
+    },
+    {
+      "id": "SRC-012",
+      "url": "https://forums.beyondunreal.com/threads/attn-sbp-pimp-alliance.28947/",
+      "locator": "November 24–25 2000, initial quoted report, posts 9 and 11",
+      "edition": "older 2000",
+      "role": "calibration reports"
+    },
+    {
+      "id": "SRC-012-P10",
+      "url": "https://forums.beyondunreal.com/threads/attn-sbp-pimp-alliance.28947/page-10",
+      "locator": "December 16 2000, post 192",
+      "edition": "older 2000",
+      "role": "comparison report, incomplete reverse loss fields"
+    },
+    {
+      "id": "SRC-012-P11",
+      "url": "https://forums.beyondunreal.com/threads/attn-sbp-pimp-alliance.28947/page-11",
+      "locator": "December 18 2000, post 213, two reports",
+      "edition": "older 2000",
+      "role": "comparison reports and gross/net cash pair"
+    },
+    {
+      "id": "SRC-012-P12",
+      "url": "https://forums.beyondunreal.com/threads/attn-sbp-pimp-alliance.28947/page-12",
+      "locator": "post 229, two reports, December 19 2000 edit",
+      "edition": "older 2000",
+      "role": "comparison reports and gross/net cash pairs"
+    },
+    {
+      "id": "SRC-012-P14",
+      "url": "https://forums.beyondunreal.com/threads/attn-sbp-pimp-alliance.28947/page-14",
+      "locator": "two adjacent reports with 33368 and 32538 starting participants",
+      "edition": "older 2000 thread; exact post date not established here",
+      "role": "comparison reports, one incomplete equipment coverage"
+    },
+    {
+      "id": "SRC-006",
+      "url": "https://forums.beyondunreal.com/threads/pimpwar-iv.36447/page-7",
+      "locator": "March 2001, posts 125 and 137",
+      "edition": "PW4",
+      "role": "recovered March reports, separate forum thread"
+    },
+    {
+      "id": "SRC-013",
+      "url": "https://www.linux.com/news/geekz-4life-controversial-online-game-pimpwar/",
+      "locator": "April 25 2001 article, player coefficient statement",
+      "edition": "earlier than July",
+      "role": "reported third-tier coefficient 9; conflicting with older numeric data"
+    }
+  ],
+  "reports": [
+    {
+      "id": "CB-01",
+      "source": "SRC-012",
+      "locator": "initial quoted report",
+      "group": "calibration",
+      "format": "A",
+      "supportA": 72,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 411,
+          "equipped": [
+            0,
+            0,
+            0,
+            411
+          ],
+          "output": 12330,
+          "impact": 1015,
+          "opponentLoss": 85,
+          "predictedOutput": 12330,
+          "aprilResidual": 0,
+          "predictedLoss": 85,
+          "fixedEightPercentResidual": -29
+        },
+        {
+          "side": "B",
+          "participants": 369,
+          "equipped": [
+            89,
+            0,
+            0,
+            280
+          ],
+          "output": 8489,
+          "impact": 676,
+          "opponentLoss": 56,
+          "predictedOutput": 8489,
+          "aprilResidual": 0,
+          "predictedLoss": 56,
+          "fixedEightPercentResidual": 3
+        }
+      ]
+    },
+    {
+      "id": "CB-02",
+      "source": "SRC-012",
+      "locator": "post 9",
+      "group": "calibration",
+      "format": "A",
+      "supportA": 72,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 792,
+          "equipped": [
+            0,
+            0,
+            0,
+            792
+          ],
+          "output": 23760,
+          "impact": 1930,
+          "opponentLoss": 161,
+          "predictedOutput": 23760,
+          "aprilResidual": 0,
+          "predictedLoss": 161,
+          "fixedEightPercentResidual": -29
+        },
+        {
+          "side": "B",
+          "participants": 284,
+          "equipped": [
+            4,
+            0,
+            0,
+            280
+          ],
+          "output": 8404,
+          "impact": 672,
+          "opponentLoss": 56,
+          "predictedOutput": 8404,
+          "aprilResidual": 0,
+          "predictedLoss": 56,
+          "fixedEightPercentResidual": 0
+        }
+      ]
+    },
+    {
+      "id": "CB-03",
+      "source": "SRC-012",
+      "locator": "post 11",
+      "group": "calibration",
+      "format": "B",
+      "supportA": 72,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 1066,
+          "equipped": [
+            573,
+            5,
+            2,
+            486
+          ],
+          "output": 15183,
+          "impact": 1198,
+          "opponentLoss": 231,
+          "predictedOutput": 15183,
+          "aprilResidual": -2,
+          "predictedLoss": 231,
+          "fixedEightPercentResidual": 17
+        },
+        {
+          "side": "B",
+          "participants": 231,
+          "equipped": [
+            21,
+            45,
+            55,
+            110
+          ],
+          "output": 3961,
+          "impact": 333,
+          "opponentLoss": 83,
+          "predictedOutput": 3961,
+          "aprilResidual": -55,
+          "predictedLoss": 83,
+          "fixedEightPercentResidual": -16
+        }
+      ]
+    },
+    {
+      "id": "CB-04",
+      "source": "SRC-006",
+      "locator": "post 125",
+      "group": "comparison",
+      "format": "A",
+      "supportA": 13,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 550,
+          "equipped": [
+            253,
+            0,
+            0,
+            297
+          ],
+          "output": 9163,
+          "impact": 728,
+          "opponentLoss": 50,
+          "predictedOutput": 9163,
+          "aprilResidual": 0,
+          "predictedLoss": 50,
+          "fixedEightPercentResidual": 5
+        },
+        {
+          "side": "B",
+          "participants": 50,
+          "equipped": [
+            0,
+            0,
+            0,
+            50
+          ],
+          "output": 1500,
+          "impact": 120,
+          "opponentLoss": 10,
+          "predictedOutput": 1500,
+          "aprilResidual": 0,
+          "predictedLoss": 10,
+          "fixedEightPercentResidual": 0
+        }
+      ]
+    },
+    {
+      "id": "CB-05",
+      "source": "SRC-006",
+      "locator": "post 137",
+      "group": "comparison",
+      "format": "A",
+      "supportA": 21,
+      "supportB": 99,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 884,
+          "equipped": [
+            339,
+            0,
+            13,
+            532
+          ],
+          "output": 16429,
+          "impact": 1313,
+          "opponentLoss": 109,
+          "predictedOutput": 16429,
+          "aprilResidual": -13,
+          "predictedLoss": 109,
+          "fixedEightPercentResidual": 1
+        },
+        {
+          "side": "B",
+          "participants": 187,
+          "equipped": [
+            0,
+            0,
+            0,
+            187
+          ],
+          "output": 5610,
+          "impact": 489,
+          "opponentLoss": 41,
+          "predictedOutput": 5610,
+          "aprilResidual": 0,
+          "predictedLoss": 41,
+          "fixedEightPercentResidual": -40
+        }
+      ]
+    },
+    {
+      "id": "CB-06",
+      "source": "SRC-012-P10",
+      "locator": "post 192",
+      "group": "comparison",
+      "format": "A",
+      "supportA": 472,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 118,
+          "equipped": [
+            47,
+            12,
+            2,
+            57
+          ],
+          "output": 1801,
+          "impact": 332,
+          "opponentLoss": 28,
+          "predictedOutput": 1801,
+          "aprilResidual": -2,
+          "predictedLoss": 28,
+          "fixedEightPercentResidual": -188
+        },
+        {
+          "side": "B",
+          "participants": 138,
+          "equipped": [
+            18,
+            40,
+            40,
+            40
+          ],
+          "output": 1698,
+          "impact": null,
+          "opponentLoss": null,
+          "predictedOutput": 1698,
+          "aprilResidual": -40,
+          "predictedLoss": null,
+          "fixedEightPercentResidual": null
+        }
+      ]
+    },
+    {
+      "id": "CB-07",
+      "source": "SRC-012-P11",
+      "locator": "post 213 first",
+      "group": "comparison",
+      "format": "B",
+      "supportA": 18000,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 7368,
+          "equipped": [
+            2893,
+            0,
+            0,
+            4475
+          ],
+          "output": 137143,
+          "impact": 12296,
+          "opponentLoss": 3074,
+          "predictedOutput": 137143,
+          "aprilResidual": 0,
+          "predictedLoss": 3074,
+          "fixedEightPercentResidual": -1325
+        },
+        {
+          "side": "B",
+          "participants": 6059,
+          "equipped": [
+            0,
+            0,
+            0,
+            6059
+          ],
+          "output": 181770,
+          "impact": 14542,
+          "opponentLoss": 3636,
+          "predictedOutput": 181770,
+          "aprilResidual": 0,
+          "predictedLoss": 3636,
+          "fixedEightPercentResidual": 0
+        }
+      ]
+    },
+    {
+      "id": "CB-08",
+      "source": "SRC-012-P11",
+      "locator": "post 213 second",
+      "group": "comparison",
+      "format": "B",
+      "supportA": 14928,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 3732,
+          "equipped": [
+            0,
+            0,
+            0,
+            3732
+          ],
+          "output": 111960,
+          "impact": 10151,
+          "opponentLoss": 2538,
+          "predictedOutput": 111960,
+          "aprilResidual": 0,
+          "predictedLoss": 2538,
+          "fixedEightPercentResidual": -1194
+        },
+        {
+          "side": "B",
+          "participants": 2985,
+          "equipped": [
+            0,
+            0,
+            0,
+            2985
+          ],
+          "output": 89550,
+          "impact": 7164,
+          "opponentLoss": 1791,
+          "predictedOutput": 89550,
+          "aprilResidual": 0,
+          "predictedLoss": 1791,
+          "fixedEightPercentResidual": 0
+        }
+      ]
+    },
+    {
+      "id": "CB-09",
+      "source": "SRC-012-P12",
+      "locator": "post 229 first",
+      "group": "comparison",
+      "format": "B",
+      "supportA": 13940,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 3485,
+          "equipped": [
+            0,
+            0,
+            0,
+            3485
+          ],
+          "output": 104550,
+          "impact": 9479,
+          "opponentLoss": 2370,
+          "predictedOutput": 104550,
+          "aprilResidual": 0,
+          "predictedLoss": 2370,
+          "fixedEightPercentResidual": -1115
+        },
+        {
+          "side": "B",
+          "participants": 2864,
+          "equipped": [
+            0,
+            0,
+            0,
+            2864
+          ],
+          "output": 85920,
+          "impact": 6874,
+          "opponentLoss": 1719,
+          "predictedOutput": 85920,
+          "aprilResidual": 0,
+          "predictedLoss": 1719,
+          "fixedEightPercentResidual": 0
+        }
+      ]
+    },
+    {
+      "id": "CB-10",
+      "source": "SRC-012-P12",
+      "locator": "post 229 second",
+      "group": "comparison",
+      "format": "B",
+      "supportA": 7064,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 1854,
+          "equipped": [
+            0,
+            0,
+            0,
+            1854
+          ],
+          "output": 55620,
+          "impact": 5015,
+          "opponentLoss": 457,
+          "predictedOutput": 55620,
+          "aprilResidual": 0,
+          "predictedLoss": 457,
+          "fixedEightPercentResidual": -565
+        },
+        {
+          "side": "B",
+          "participants": 457,
+          "equipped": [
+            0,
+            0,
+            0,
+            457
+          ],
+          "output": 13710,
+          "impact": 1097,
+          "opponentLoss": 274,
+          "predictedOutput": 13710,
+          "aprilResidual": 0,
+          "predictedLoss": 274,
+          "fixedEightPercentResidual": 0
+        }
+      ]
+    },
+    {
+      "id": "CB-11",
+      "source": "SRC-012-P14",
+      "locator": "33368 participants",
+      "group": "comparison",
+      "format": "A",
+      "supportA": 40800,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 33368,
+          "equipped": [
+            14773,
+            0,
+            0,
+            18595
+          ],
+          "output": 572623,
+          "impact": 61539,
+          "opponentLoss": 4193,
+          "predictedOutput": 572623,
+          "aprilResidual": 0,
+          "predictedLoss": 4193,
+          "fixedEightPercentResidual": -15729
+        },
+        {
+          "side": "B",
+          "participants": 4193,
+          "equipped": [
+            12,
+            0,
+            0,
+            4150
+          ],
+          "output": 124512,
+          "impact": 9960,
+          "opponentLoss": 830,
+          "predictedOutput": 124512,
+          "aprilResidual": 0,
+          "predictedLoss": 830,
+          "fixedEightPercentResidual": 1
+        }
+      ]
+    },
+    {
+      "id": "CB-12",
+      "source": "SRC-012-P14",
+      "locator": "32538 participants",
+      "group": "comparison",
+      "format": "A",
+      "supportA": 40800,
+      "supportB": null,
+      "sides": [
+        {
+          "side": "A",
+          "participants": 32538,
+          "equipped": [
+            13943,
+            0,
+            0,
+            18595
+          ],
+          "output": 571793,
+          "impact": 61506,
+          "opponentLoss": 5126,
+          "predictedOutput": 571793,
+          "aprilResidual": 0,
+          "predictedLoss": 5126,
+          "fixedEightPercentResidual": -15763
+        },
+        {
+          "side": "B",
+          "participants": 12711,
+          "equipped": [
+            0,
+            0,
+            0,
+            12711
+          ],
+          "output": 381330,
+          "impact": 30506,
+          "opponentLoss": 2542,
+          "predictedOutput": 381330,
+          "aprilResidual": 0,
+          "predictedLoss": 2542,
+          "fixedEightPercentResidual": 0
+        }
+      ]
+    }
+  ],
+  "models": {
+    "output": {
+      "weights": [
+        1,
+        2,
+        10,
+        30
+      ],
+      "aprilReportedWeights": [
+        1,
+        2,
+        9,
+        30
+      ],
+      "meaning": "abstract in-game equipment output, not real-world capability"
+    },
+    "loss": {
+      "formatA": 12,
+      "formatB": 4,
+      "rounding": "nearest integer, half up, capped at opposing pre-report participant count",
+      "status": "conditional on recorded impact; report-format grouping only"
+    },
+    "impact": {
+      "historicalModel": null,
+      "fixedEightPercentStatus": "rejected as universal deterministic rule; missing inputs and support semantics"
+    },
+    "july": {
+      "outputWeights": null,
+      "impactFunction": null,
+      "lossDivisors": null,
+      "rounding": null,
+      "assignment": null,
+      "support": null,
+      "winRule": null,
+      "transferAmounts": null,
+      "rangeBounds": null,
+      "protection": null,
+      "counterPhase": null,
+      "counterLimit": null,
+      "failedCharge": null
+    }
+  },
+  "cashObservations": [
+    {
+      "source": "SRC-012-P11",
+      "locator": "post 213",
+      "grossDollars": 4355,
+      "retainedDollars": 4094,
+      "differenceDollars": 261,
+      "illustrativeSixPercentFloor": 261,
+      "status": "arithmetic match only, actual rate and composition unknown"
+    },
+    {
+      "source": "SRC-012-P12",
+      "locator": "post 229 first",
+      "grossDollars": 4791,
+      "retainedDollars": 4504,
+      "differenceDollars": 287,
+      "illustrativeSixPercentFloor": 287,
+      "status": "arithmetic match only, actual rate and composition unknown"
+    },
+    {
+      "source": "SRC-012-P12",
+      "locator": "post 229 second",
+      "grossDollars": 7839,
+      "retainedDollars": 7369,
+      "differenceDollars": 470,
+      "illustrativeSixPercentFloor": 470,
+      "status": "arithmetic match only, actual rate and composition unknown"
+    }
+  ],
+  "summary": {
+    "reports": 12,
+    "outputChecks": 24,
+    "lossChecks": 23,
+    "outputAbsoluteResidual": 0,
+    "lossAbsoluteResidual": 0,
+    "checkCounts": {
+      "calibration output": 6,
+      "calibration loss": 6,
+      "comparison output": 18,
+      "comparison loss": 17,
+      "synthetic invariant": 10,
+      "older cash arithmetic": 3
+    },
+    "totalChecks": 60
+  },
+  "checks": [
+    {
+      "id": "CB-01-A-OUTPUT",
+      "kind": "calibration output",
+      "actual": 12330,
+      "expected": 12330,
+      "result": "pass"
+    },
+    {
+      "id": "CB-01-A-LOSS",
+      "kind": "calibration loss",
+      "actual": 85,
+      "expected": 85,
+      "result": "pass"
+    },
+    {
+      "id": "CB-01-B-OUTPUT",
+      "kind": "calibration output",
+      "actual": 8489,
+      "expected": 8489,
+      "result": "pass"
+    },
+    {
+      "id": "CB-01-B-LOSS",
+      "kind": "calibration loss",
+      "actual": 56,
+      "expected": 56,
+      "result": "pass"
+    },
+    {
+      "id": "CB-02-A-OUTPUT",
+      "kind": "calibration output",
+      "actual": 23760,
+      "expected": 23760,
+      "result": "pass"
+    },
+    {
+      "id": "CB-02-A-LOSS",
+      "kind": "calibration loss",
+      "actual": 161,
+      "expected": 161,
+      "result": "pass"
+    },
+    {
+      "id": "CB-02-B-OUTPUT",
+      "kind": "calibration output",
+      "actual": 8404,
+      "expected": 8404,
+      "result": "pass"
+    },
+    {
+      "id": "CB-02-B-LOSS",
+      "kind": "calibration loss",
+      "actual": 56,
+      "expected": 56,
+      "result": "pass"
+    },
+    {
+      "id": "CB-03-A-OUTPUT",
+      "kind": "calibration output",
+      "actual": 15183,
+      "expected": 15183,
+      "result": "pass"
+    },
+    {
+      "id": "CB-03-A-LOSS",
+      "kind": "calibration loss",
+      "actual": 231,
+      "expected": 231,
+      "result": "pass"
+    },
+    {
+      "id": "CB-03-B-OUTPUT",
+      "kind": "calibration output",
+      "actual": 3961,
+      "expected": 3961,
+      "result": "pass"
+    },
+    {
+      "id": "CB-03-B-LOSS",
+      "kind": "calibration loss",
+      "actual": 83,
+      "expected": 83,
+      "result": "pass"
+    },
+    {
+      "id": "CB-04-A-OUTPUT",
+      "kind": "comparison output",
+      "actual": 9163,
+      "expected": 9163,
+      "result": "pass"
+    },
+    {
+      "id": "CB-04-A-LOSS",
+      "kind": "comparison loss",
+      "actual": 50,
+      "expected": 50,
+      "result": "pass"
+    },
+    {
+      "id": "CB-04-B-OUTPUT",
+      "kind": "comparison output",
+      "actual": 1500,
+      "expected": 1500,
+      "result": "pass"
+    },
+    {
+      "id": "CB-04-B-LOSS",
+      "kind": "comparison loss",
+      "actual": 10,
+      "expected": 10,
+      "result": "pass"
+    },
+    {
+      "id": "CB-05-A-OUTPUT",
+      "kind": "comparison output",
+      "actual": 16429,
+      "expected": 16429,
+      "result": "pass"
+    },
+    {
+      "id": "CB-05-A-LOSS",
+      "kind": "comparison loss",
+      "actual": 109,
+      "expected": 109,
+      "result": "pass"
+    },
+    {
+      "id": "CB-05-B-OUTPUT",
+      "kind": "comparison output",
+      "actual": 5610,
+      "expected": 5610,
+      "result": "pass"
+    },
+    {
+      "id": "CB-05-B-LOSS",
+      "kind": "comparison loss",
+      "actual": 41,
+      "expected": 41,
+      "result": "pass"
+    },
+    {
+      "id": "CB-06-A-OUTPUT",
+      "kind": "comparison output",
+      "actual": 1801,
+      "expected": 1801,
+      "result": "pass"
+    },
+    {
+      "id": "CB-06-A-LOSS",
+      "kind": "comparison loss",
+      "actual": 28,
+      "expected": 28,
+      "result": "pass"
+    },
+    {
+      "id": "CB-06-B-OUTPUT",
+      "kind": "comparison output",
+      "actual": 1698,
+      "expected": 1698,
+      "result": "pass"
+    },
+    {
+      "id": "CB-07-A-OUTPUT",
+      "kind": "comparison output",
+      "actual": 137143,
+      "expected": 137143,
+      "result": "pass"
+    },
+    {
+      "id": "CB-07-A-LOSS",
+      "kind": "comparison loss",
+      "actual": 3074,
+      "expected": 3074,
+      "result": "pass"
+    },
+    {
+      "id": "CB-07-B-OUTPUT",
+      "kind": "comparison output",
+      "actual": 181770,
+      "expected": 181770,
+      "result": "pass"
+    },
+    {
+      "id": "CB-07-B-LOSS",
+      "kind": "comparison loss",
+      "actual": 3636,
+      "expected": 3636,
+      "result": "pass"
+    },
+    {
+      "id": "CB-08-A-OUTPUT",
+      "kind": "comparison output",
+      "actual": 111960,
+      "expected": 111960,
+      "result": "pass"
+    },
+    {
+      "id": "CB-08-A-LOSS",
+      "kind": "comparison loss",
+      "actual": 2538,
+      "expected": 2538,
+      "result": "pass"
+    },
+    {
+      "id": "CB-08-B-OUTPUT",
+      "kind": "comparison output",
+      "actual": 89550,
+      "expected": 89550,
+      "result": "pass"
+    },
+    {
+      "id": "CB-08-B-LOSS",
+      "kind": "comparison loss",
+      "actual": 1791,
+      "expected": 1791,
+      "result": "pass"
+    },
+    {
+      "id": "CB-09-A-OUTPUT",
+      "kind": "comparison output",
+      "actual": 104550,
+      "expected": 104550,
+      "result": "pass"
+    },
+    {
+      "id": "CB-09-A-LOSS",
+      "kind": "comparison loss",
+      "actual": 2370,
+      "expected": 2370,
+      "result": "pass"
+    },
+    {
+      "id": "CB-09-B-OUTPUT",
+      "kind": "comparison output",
+      "actual": 85920,
+      "expected": 85920,
+      "result": "pass"
+    },
+    {
+      "id": "CB-09-B-LOSS",
+      "kind": "comparison loss",
+      "actual": 1719,
+      "expected": 1719,
+      "result": "pass"
+    },
+    {
+      "id": "CB-10-A-OUTPUT",
+      "kind": "comparison output",
+      "actual": 55620,
+      "expected": 55620,
+      "result": "pass"
+    },
+    {
+      "id": "CB-10-A-LOSS",
+      "kind": "comparison loss",
+      "actual": 457,
+      "expected": 457,
+      "result": "pass"
+    },
+    {
+      "id": "CB-10-B-OUTPUT",
+      "kind": "comparison output",
+      "actual": 13710,
+      "expected": 13710,
+      "result": "pass"
+    },
+    {
+      "id": "CB-10-B-LOSS",
+      "kind": "comparison loss",
+      "actual": 274,
+      "expected": 274,
+      "result": "pass"
+    },
+    {
+      "id": "CB-11-A-OUTPUT",
+      "kind": "comparison output",
+      "actual": 572623,
+      "expected": 572623,
+      "result": "pass"
+    },
+    {
+      "id": "CB-11-A-LOSS",
+      "kind": "comparison loss",
+      "actual": 4193,
+      "expected": 4193,
+      "result": "pass"
+    },
+    {
+      "id": "CB-11-B-OUTPUT",
+      "kind": "comparison output",
+      "actual": 124512,
+      "expected": 124512,
+      "result": "pass"
+    },
+    {
+      "id": "CB-11-B-LOSS",
+      "kind": "comparison loss",
+      "actual": 830,
+      "expected": 830,
+      "result": "pass"
+    },
+    {
+      "id": "CB-12-A-OUTPUT",
+      "kind": "comparison output",
+      "actual": 571793,
+      "expected": 571793,
+      "result": "pass"
+    },
+    {
+      "id": "CB-12-A-LOSS",
+      "kind": "comparison loss",
+      "actual": 5126,
+      "expected": 5126,
+      "result": "pass"
+    },
+    {
+      "id": "CB-12-B-OUTPUT",
+      "kind": "comparison output",
+      "actual": 381330,
+      "expected": 381330,
+      "result": "pass"
+    },
+    {
+      "id": "CB-12-B-LOSS",
+      "kind": "comparison loss",
+      "actual": 2542,
+      "expected": 2542,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T01",
+      "kind": "synthetic invariant",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T02",
+      "kind": "synthetic invariant",
+      "actual": 50,
+      "expected": 50,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T03",
+      "kind": "synthetic invariant",
+      "actual": 1,
+      "expected": 1,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T04",
+      "kind": "synthetic invariant",
+      "actual": 1,
+      "expected": 1,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T05",
+      "kind": "synthetic invariant",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T06",
+      "kind": "synthetic invariant",
+      "actual": true,
+      "expected": true,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T07",
+      "kind": "synthetic invariant",
+      "actual": true,
+      "expected": true,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T08",
+      "kind": "synthetic invariant",
+      "actual": 31,
+      "expected": 31,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T09",
+      "kind": "synthetic invariant",
+      "actual": 3000,
+      "expected": 3000,
+      "result": "pass"
+    },
+    {
+      "id": "CB-T10",
+      "kind": "synthetic invariant",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "CASH-1",
+      "kind": "older cash arithmetic",
+      "actual": 261,
+      "expected": 261,
+      "result": "pass"
+    },
+    {
+      "id": "CASH-2",
+      "kind": "older cash arithmetic",
+      "actual": 287,
+      "expected": 287,
+      "result": "pass"
+    },
+    {
+      "id": "CASH-3",
+      "kind": "older cash arithmetic",
+      "actual": 470,
+      "expected": 470,
+      "result": "pass"
+    }
+  ]
+}

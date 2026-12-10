@@ -12,7 +12,7 @@ final class ReadinessController
         try {
             DB::connection()->getPdo();
             $ready = Schema::hasTable('sessions') && Schema::hasTable('cache')
-                && Schema::hasTable('jobs') && Schema::hasTable('failed_jobs');
+                && Schema::hasTable('cache_locks') && Schema::hasTable('jobs') && Schema::hasTable('failed_jobs');
         } catch (Throwable) {
             $ready = false;
         }

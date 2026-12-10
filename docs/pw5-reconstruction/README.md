@@ -23,4 +23,6 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.0K.3 morale models](v0.0K.3-morale-models.json)
 - [v0.0K.4](v0.0K.4-combat-mathematics.md)
 - [v0.0K.4 combat models](v0.0K.4-combat-models.json)
-Next research: v0.0K.5. Validate v0.0J and approve reconstructed rules before gameplay.
+- [v0.0K.5](v0.0K.5-economy-simulation.md)
+- [v0.0K.5 simulation results](v0.0K.5-simulation-results.json)
+Next research: v0.0K.6. Validate v0.0J and approve reconstructed rules before gameplay.

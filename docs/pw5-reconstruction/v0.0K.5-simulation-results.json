@@ -1,0 +1,3196 @@
+{
+  "schemaVersion": 1,
+  "status": "research-only",
+  "liveActivation": false,
+  "days": 28,
+  "seeds": "1..128 per scenario",
+  "playersPerRound": 8,
+  "sessionSlots": 56,
+  "rounds": 2048,
+  "playerRuns": 16384,
+  "turns": 122716160,
+  "actions": 4268032,
+  "initialSmallWorth": 775400,
+  "initialLargeWorth": 28040000,
+  "checks": {
+    "deterministicReplay": true,
+    "cashLedger": true,
+    "turnLedger": true,
+    "nonnegativeStocks": true,
+    "stockCarry": true,
+    "transferConservation": true,
+    "safeIntegerState": true,
+    "metricBounds": true,
+    "scenarioCoverage": true
+  },
+  "results": [
+    {
+      "id": "baseline",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 1911544700,
+        "median": 2180725500,
+        "p90": 4300991600,
+        "max": 4450787500
+      },
+      "cashCents": {
+        "p10": 1770544700,
+        "median": 1986025500,
+        "p90": 4062066000,
+        "max": 4213212500
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 594,
+        "max": 615
+      },
+      "medianRoundGini": 0.17950411518633264,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2159,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        20264800,
+        45332400,
+        76649000,
+        113599800,
+        157111000,
+        205942800,
+        259830800,
+        317357000,
+        379199000,
+        443935100,
+        512028700,
+        582461000,
+        655739100,
+        731754200,
+        810320800,
+        891403500,
+        975471800,
+        1061326600,
+        1150587400,
+        1243171700,
+        1338976300,
+        1438934700,
+        1539468600,
+        1644118000,
+        1751108600,
+        1860703500,
+        1971090900,
+        2082647800
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4221567900,
+            "median": 4291584200,
+            "p90": 4355930600,
+            "max": 4450787500
+          },
+          "cashCents": {
+            "p10": 3984550100,
+            "median": 4051574700,
+            "p90": 4115355600,
+            "max": 4213212500
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1868574700,
+            "median": 1919705400,
+            "p90": 1967609500,
+            "max": 2014249200
+          },
+          "cashCents": {
+            "p10": 1729949600,
+            "median": 1780622500,
+            "p90": 1825204300,
+            "max": 1869399200
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 526,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 499,
+            "median": 510,
+            "p90": 520,
+            "max": 532
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2080
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 2982019200,
+            "median": 3030977800,
+            "p90": 3087661600,
+            "max": 3156553600
+          },
+          "cashCents": {
+            "p10": 2780569200,
+            "median": 2829816300,
+            "p90": 2885410900,
+            "max": 2947203600
+          },
+          "crew": {
+            "p10": 776,
+            "median": 792,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 578,
+            "median": 591,
+            "p90": 606,
+            "max": 615
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2864
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2012487300,
+            "median": 2061297000,
+            "p90": 2103586900,
+            "max": 2180725500
+          },
+          "cashCents": {
+            "p10": 1830612300,
+            "median": 1874608700,
+            "p90": 1913648300,
+            "max": 1986025500
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "low-income",
+      "parameters": {
+        "income": 500,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 939911450,
+        "median": 1169926750,
+        "p90": 2222519050,
+        "max": 2294830450
+      },
+      "cashCents": {
+        "p10": 799330950,
+        "median": 975226750,
+        "p90": 1983035800,
+        "max": 2057255450
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 592,
+        "max": 615
+      },
+      "medianRoundGini": 0.1833310961516586,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2137,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        16960950,
+        35195300,
+        54709200,
+        76387700,
+        100718400,
+        126866900,
+        155517300,
+        186110350,
+        218482400,
+        253197700,
+        289739150,
+        327772900,
+        367990400,
+        409502800,
+        453016300,
+        497284250,
+        542608500,
+        589906250,
+        637929450,
+        687173750,
+        737616850,
+        789553750,
+        841885100,
+        895506500,
+        950224100,
+        1005012700,
+        1061165650,
+        1118553600
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 2182951650,
+            "median": 2216942350,
+            "p90": 2250058000,
+            "max": 2294830450
+          },
+          "cashCents": {
+            "p10": 1945427950,
+            "median": 1978209250,
+            "p90": 2009374200,
+            "max": 2057255450
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 917853100,
+            "median": 944633450,
+            "p90": 968231150,
+            "max": 992104950
+          },
+          "cashCents": {
+            "p10": 779423200,
+            "median": 803987000,
+            "p90": 825772300,
+            "max": 847329950
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 526,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 498,
+            "median": 508,
+            "p90": 518,
+            "max": 529
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2059
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 1492491350,
+            "median": 1517719650,
+            "p90": 1545062150,
+            "max": 1582053350
+          },
+          "cashCents": {
+            "p10": 1291041350,
+            "median": 1315202150,
+            "p90": 1341920650,
+            "max": 1372853350
+          },
+          "crew": {
+            "p10": 776,
+            "median": 792,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 577,
+            "median": 590,
+            "p90": 604,
+            "max": 615
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2848
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 1080593850,
+            "median": 1106286750,
+            "p90": 1128876250,
+            "max": 1169926750
+          },
+          "cashCents": {
+            "p10": 898652050,
+            "median": 920077500,
+            "p90": 939718550,
+            "max": 975226750
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "high-income",
+      "parameters": {
+        "income": 2000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 3849964800,
+        "median": 4202323000,
+        "p90": 8457251400,
+        "max": 8762701600
+      },
+      "cashCents": {
+        "p10": 3694712200,
+        "median": 4007623000,
+        "p90": 8220126400,
+        "max": 8525126600
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 594,
+        "max": 616
+      },
+      "medianRoundGini": 0.17750625200785872,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2172,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        26911700,
+        66739500,
+        122429500,
+        191869900,
+        274441400,
+        369149300,
+        474687800,
+        589250900,
+        712301300,
+        841551700,
+        980483200,
+        1124129900,
+        1272251200,
+        1426322500,
+        1586094900,
+        1750023900,
+        1915926700,
+        2087624200,
+        2258153200,
+        2431581400,
+        2613104400,
+        2796244400,
+        2982021100,
+        3178988700,
+        3380581300,
+        3583106100,
+        3796053300,
+        4019644600
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 8302969400,
+            "median": 8439376400,
+            "p90": 8566275600,
+            "max": 8762701600
+          },
+          "cashCents": {
+            "p10": 8062794400,
+            "median": 8198355600,
+            "p90": 8327100800,
+            "max": 8525126600
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 3774480800,
+            "median": 3876289300,
+            "p90": 3971009600,
+            "max": 4061950200
+          },
+          "cashCents": {
+            "p10": 3635430800,
+            "median": 3738014300,
+            "p90": 3827536400,
+            "max": 3917025200
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 526,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 499,
+            "median": 510,
+            "p90": 521,
+            "max": 532
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2093
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 5964132900,
+            "median": 6062721600,
+            "p90": 6175488700,
+            "max": 6307759800
+          },
+          "cashCents": {
+            "p10": 5762607900,
+            "median": 5861555400,
+            "p90": 5974988700,
+            "max": 6098409800
+          },
+          "crew": {
+            "p10": 776,
+            "median": 792,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 579,
+            "median": 591,
+            "p90": 606,
+            "max": 616
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2874
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 3877012200,
+            "median": 3970333900,
+            "p90": 4051591400,
+            "max": 4202323000
+          },
+          "cashCents": {
+            "p10": 3694532800,
+            "median": 3783860200,
+            "p90": 3862003800,
+            "max": 4007623000
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "low-recruitment",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 25,
+        "enforcerChance": 5,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 879504100,
+        "median": 1094231800,
+        "p90": 2090784000,
+        "max": 2201942800
+      },
+      "cashCents": {
+        "p10": 799175100,
+        "median": 1002856800,
+        "p90": 1978989400,
+        "max": 2086592800
+      },
+      "crew": {
+        "p10": 248,
+        "median": 395,
+        "p90": 525,
+        "max": 560
+      },
+      "enforcers": {
+        "p10": 95,
+        "median": 134,
+        "p90": 441,
+        "max": 456
+      },
+      "medianRoundGini": 0.18761953441519066,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 1300,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        10562400,
+        23494600,
+        38905500,
+        56237700,
+        76593500,
+        99116400,
+        124092600,
+        150833300,
+        179922700,
+        211214000,
+        243713500,
+        278176400,
+        313968200,
+        351103400,
+        390213900,
+        431164200,
+        473801900,
+        517615900,
+        560731300,
+        607717900,
+        654130700,
+        703168500,
+        753841100,
+        804450000,
+        856332500,
+        909886700,
+        963504500,
+        1018242300
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 2019066300,
+            "median": 2076408700,
+            "p90": 2142493900,
+            "max": 2201942800
+          },
+          "cashCents": {
+            "p10": 1910684200,
+            "median": 1963797700,
+            "p90": 2029676400,
+            "max": 2086592800
+          },
+          "crew": {
+            "p10": 503,
+            "median": 520,
+            "p90": 542,
+            "max": 560
+          },
+          "enforcers": {
+            "p10": 103,
+            "median": 113,
+            "p90": 123,
+            "max": 134
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 1301
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 846527100,
+            "median": 889151900,
+            "p90": 926009900,
+            "max": 986519700
+          },
+          "cashCents": {
+            "p10": 767572800,
+            "median": 807451900,
+            "p90": 845343400,
+            "max": 903094700
+          },
+          "crew": {
+            "p10": 239,
+            "median": 251,
+            "p90": 264,
+            "max": 280
+          },
+          "enforcers": {
+            "p10": 404,
+            "median": 411,
+            "p90": 418,
+            "max": 425
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 1299
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 1372979600,
+            "median": 1420901900,
+            "p90": 1472556200,
+            "max": 1521462000
+          },
+          "cashCents": {
+            "p10": 1264103400,
+            "median": 1310421100,
+            "p90": 1360947800,
+            "max": 1409137000
+          },
+          "crew": {
+            "p10": 371,
+            "median": 385,
+            "p90": 399,
+            "max": 424
+          },
+          "enforcers": {
+            "p10": 432,
+            "median": 440,
+            "p90": 448,
+            "max": 456
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 1659
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 960370700,
+            "median": 1004126800,
+            "p90": 1044963300,
+            "max": 1094231800
+          },
+          "cashCents": {
+            "p10": 875310000,
+            "median": 914948900,
+            "p90": 953516400,
+            "max": 1002856800
+          },
+          "crew": {
+            "p10": 389,
+            "median": 407,
+            "p90": 423,
+            "max": 448
+          },
+          "enforcers": {
+            "p10": 89,
+            "median": 95,
+            "p90": 102,
+            "max": 114
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 424
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "high-recruitment",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 75,
+        "enforcerChance": 30,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 2799001800,
+        "median": 3082310500,
+        "p90": 6186160800,
+        "max": 6316706000
+      },
+      "cashCents": {
+        "p10": 2603358900,
+        "median": 2798610500,
+        "p90": 5829735800,
+        "max": 5958231000
+      },
+      "crew": {
+        "p10": 734,
+        "median": 1170,
+        "p90": 1548,
+        "max": 1589
+      },
+      "enforcers": {
+        "p10": 482,
+        "median": 643,
+        "p90": 820,
+        "max": 860
+      },
+      "medianRoundGini": 0.17670468234861894,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2936,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        28873800,
+        64062900,
+        109208600,
+        163757400,
+        227214800,
+        298054500,
+        375992400,
+        459728600,
+        549483400,
+        643474000,
+        743062700,
+        846515600,
+        953655700,
+        1063827500,
+        1177563400,
+        1292761400,
+        1410684000,
+        1533416800,
+        1660163000,
+        1788998300,
+        1926942300,
+        2069445900,
+        2214800600,
+        2364951000,
+        2517864100,
+        2672601400,
+        2830753800,
+        2991973700
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 6112537900,
+            "median": 6171754300,
+            "p90": 6233242400,
+            "max": 6316706000
+          },
+          "cashCents": {
+            "p10": 5758184900,
+            "median": 5817545900,
+            "p90": 5875307500,
+            "max": 5958231000
+          },
+          "crew": {
+            "p10": 1528,
+            "median": 1544,
+            "p90": 1562,
+            "max": 1589
+          },
+          "enforcers": {
+            "p10": 604,
+            "median": 621,
+            "p90": 643,
+            "max": 686
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 4596
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 2769115900,
+            "median": 2807964000,
+            "p90": 2843631600,
+            "max": 2891698900
+          },
+          "cashCents": {
+            "p10": 2574735000,
+            "median": 2611828400,
+            "p90": 2646639200,
+            "max": 2692348900
+          },
+          "crew": {
+            "p10": 724,
+            "median": 736,
+            "p90": 748,
+            "max": 766
+          },
+          "enforcers": {
+            "p10": 642,
+            "median": 654,
+            "p90": 668,
+            "max": 685
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2870
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 4370695800,
+            "median": 4416625200,
+            "p90": 4467967400,
+            "max": 4532384600
+          },
+          "cashCents": {
+            "p10": 4083892900,
+            "median": 4126224900,
+            "p90": 4178317400,
+            "max": 4243984600
+          },
+          "crew": {
+            "p10": 1123,
+            "median": 1140,
+            "p90": 1157,
+            "max": 1171
+          },
+          "enforcers": {
+            "p10": 802,
+            "median": 818,
+            "p90": 836,
+            "max": 860
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 4098
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2935338300,
+            "median": 2974295900,
+            "p90": 3014136400,
+            "max": 3082310500
+          },
+          "cashCents": {
+            "p10": 2662288300,
+            "median": 2697470900,
+            "p90": 2734883700,
+            "max": 2798610500
+          },
+          "crew": {
+            "p10": 1187,
+            "median": 1200,
+            "p90": 1219,
+            "max": 1243
+          },
+          "enforcers": {
+            "p10": 467,
+            "median": 486,
+            "p90": 504,
+            "max": 519
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 1548
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "low-production",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 50,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 1910800900,
+        "median": 2180483900,
+        "p90": 4300991600,
+        "max": 4450787500
+      },
+      "cashCents": {
+        "p10": 1769966900,
+        "median": 1985783900,
+        "p90": 4062066000,
+        "max": 4213212500
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 594,
+        "max": 615
+      },
+      "medianRoundGini": 0.17956579016224514,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2158,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        19864800,
+        44563500,
+        75888500,
+        112806800,
+        156296900,
+        205152200,
+        258856900,
+        316656800,
+        378382900,
+        443185400,
+        511364500,
+        581592100,
+        655009200,
+        730969300,
+        809715000,
+        891174300,
+        975096400,
+        1060549800,
+        1150401400,
+        1243087700,
+        1338933300,
+        1438550200,
+        1539208100,
+        1644075000,
+        1750918200,
+        1860527700,
+        1970914500,
+        2082641800
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4221567900,
+            "median": 4291584200,
+            "p90": 4355930600,
+            "max": 4450787500
+          },
+          "cashCents": {
+            "p10": 3984550100,
+            "median": 4051574700,
+            "p90": 4115355600,
+            "max": 4213212500
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1867916100,
+            "median": 1919106100,
+            "p90": 1966823500,
+            "max": 2013426100
+          },
+          "cashCents": {
+            "p10": 1728981400,
+            "median": 1779762900,
+            "p90": 1824383700,
+            "max": 1868651100
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 526,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 499,
+            "median": 509,
+            "p90": 520,
+            "max": 532
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2078
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 2981747300,
+            "median": 3030795000,
+            "p90": 3087608700,
+            "max": 3156438500
+          },
+          "cashCents": {
+            "p10": 2780297300,
+            "median": 2829580300,
+            "p90": 2885298900,
+            "max": 2947088500
+          },
+          "crew": {
+            "p10": 776,
+            "median": 792,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 578,
+            "median": 591,
+            "p90": 606,
+            "max": 615
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2863
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2012464300,
+            "median": 2061190500,
+            "p90": 2103487200,
+            "max": 2180483900
+          },
+          "cashCents": {
+            "p10": 1830589300,
+            "median": 1874422100,
+            "p90": 1913595300,
+            "max": 1985783900
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "high-production",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 200,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 1912926700,
+        "median": 2182042100,
+        "p90": 4301176800,
+        "max": 4450992600
+      },
+      "cashCents": {
+        "p10": 1772101700,
+        "median": 1987342100,
+        "p90": 4062367100,
+        "max": 4213417600
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 594,
+        "max": 615
+      },
+      "medianRoundGini": 0.17936042950271056,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2159,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        20948500,
+        46869200,
+        78105100,
+        115251400,
+        158718000,
+        207622600,
+        261285600,
+        318672100,
+        380400400,
+        445260800,
+        513568600,
+        584084500,
+        657450000,
+        733502000,
+        811893800,
+        892797200,
+        976654400,
+        1062831000,
+        1151966300,
+        1244424000,
+        1340063700,
+        1440031500,
+        1540750200,
+        1645205400,
+        1752610400,
+        1862219900,
+        1972293400,
+        2084074500
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4221792300,
+            "median": 4291979700,
+            "p90": 4356265800,
+            "max": 4450992600
+          },
+          "cashCents": {
+            "p10": 3984738600,
+            "median": 4052009400,
+            "p90": 4115690800,
+            "max": 4213417600
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1869769200,
+            "median": 1921313200,
+            "p90": 1968936400,
+            "max": 2015557100
+          },
+          "cashCents": {
+            "p10": 1731545700,
+            "median": 1782337900,
+            "p90": 1826682300,
+            "max": 1870707100
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 526,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 499,
+            "median": 510,
+            "p90": 520,
+            "max": 532
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2082
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 2982861400,
+            "median": 3031883300,
+            "p90": 3088492500,
+            "max": 3157322900
+          },
+          "cashCents": {
+            "p10": 2781411400,
+            "median": 2830572500,
+            "p90": 2886205400,
+            "max": 2947972900
+          },
+          "crew": {
+            "p10": 776,
+            "median": 792,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 578,
+            "median": 591,
+            "p90": 606,
+            "max": 615
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2864
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2013873700,
+            "median": 2062728900,
+            "p90": 2104936200,
+            "max": 2182042100
+          },
+          "cashCents": {
+            "p10": 1831998700,
+            "median": 1876028300,
+            "p90": 1914806500,
+            "max": 1987342100
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "stock-only",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 0,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 3357115000,
+        "median": 5694854100,
+        "p90": 9739415600,
+        "max": 10145377500
+      },
+      "cashCents": {
+        "p10": 2993616200,
+        "median": 5216891700,
+        "p90": 8995307300,
+        "max": 9386780800
+      },
+      "crew": {
+        "p10": 1560,
+        "median": 1686,
+        "p90": 3356,
+        "max": 3443
+      },
+      "enforcers": {
+        "p10": 444,
+        "median": 924,
+        "p90": 1770,
+        "max": 1825
+      },
+      "medianRoundGini": 0.20390135733823006,
+      "shortageActionRate": 0,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 22,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        21133800,
+        51104900,
+        93954000,
+        149634200,
+        219221700,
+        301788900,
+        397773900,
+        506341300,
+        630672300,
+        765953200,
+        914962100,
+        1078234600,
+        1253277800,
+        1442291100,
+        1644506200,
+        1859852200,
+        2087221200,
+        2328131500,
+        2583762800,
+        2852839300,
+        3135774200,
+        3431641400,
+        3742102100,
+        4063348900,
+        4397173000,
+        4747939300,
+        5111850000,
+        5488341700
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 9543395000,
+            "median": 9707879700,
+            "p90": 9861303700,
+            "max": 10145377500
+          },
+          "cashCents": {
+            "p10": 8809012400,
+            "median": 8965267500,
+            "p90": 9116340100,
+            "max": 9386780800
+          },
+          "crew": {
+            "p10": 3293,
+            "median": 3349,
+            "p90": 3396,
+            "max": 3443
+          },
+          "enforcers": {
+            "p10": 857,
+            "median": 881,
+            "p90": 899,
+            "max": 924
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 91
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 5313862800,
+            "median": 5442487500,
+            "p90": 5553179800,
+            "max": 5694854100
+          },
+          "cashCents": {
+            "p10": 4854154200,
+            "median": 4975211300,
+            "p90": 5079422300,
+            "max": 5216891700
+          },
+          "crew": {
+            "p10": 1538,
+            "median": 1574,
+            "p90": 1613,
+            "max": 1645
+          },
+          "enforcers": {
+            "p10": 1500,
+            "median": 1528,
+            "p90": 1554,
+            "max": 1582
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 1
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 7552715300,
+            "median": 7681477300,
+            "p90": 7814545700,
+            "max": 7977690700
+          },
+          "cashCents": {
+            "p10": 6905488500,
+            "median": 7031046500,
+            "p90": 7153426400,
+            "max": 7309673500
+          },
+          "crew": {
+            "p10": 2419,
+            "median": 2456,
+            "p90": 2494,
+            "max": 2560
+          },
+          "enforcers": {
+            "p10": 1734,
+            "median": 1765,
+            "p90": 1793,
+            "max": 1825
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 28
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 3286186500,
+            "median": 3371249800,
+            "p90": 3443192500,
+            "max": 3555036100
+          },
+          "cashCents": {
+            "p10": 2930145000,
+            "median": 3008779700,
+            "p90": 3072003600,
+            "max": 3174853600
+          },
+          "crew": {
+            "p10": 1564,
+            "median": 1597,
+            "p90": 1630,
+            "max": 1686
+          },
+          "enforcers": {
+            "p10": 426,
+            "median": 447,
+            "p90": 467,
+            "max": 486
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 17
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "low-upkeep",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 5,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 1920495300,
+        "median": 2181377600,
+        "p90": 4312481140,
+        "max": 4462031650
+      },
+      "cashCents": {
+        "p10": 1778768600,
+        "median": 1986677600,
+        "p90": 4074148200,
+        "max": 4224429200
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 594,
+        "max": 615
+      },
+      "medianRoundGini": 0.1793457903667531,
+      "shortageActionRate": 0.9961612284069098,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2159,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        20428270,
+        46203280,
+        77799710,
+        115030940,
+        158840050,
+        208018200,
+        261877270,
+        319554190,
+        382707170,
+        447540150,
+        516250390,
+        586745510,
+        660154360,
+        736976040,
+        815191810,
+        895978440,
+        979754760,
+        1065113200,
+        1154068650,
+        1246069300,
+        1340881100,
+        1439621000,
+        1540725600,
+        1644761200,
+        1751946800,
+        1861556300,
+        1971716800,
+        2083545900
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4233211850,
+            "median": 4303474120,
+            "p90": 4367498680,
+            "max": 4462031650
+          },
+          "cashCents": {
+            "p10": 3995123500,
+            "median": 4064594400,
+            "p90": 4126725100,
+            "max": 4224429200
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1878748140,
+            "median": 1930987050,
+            "p90": 1975485260,
+            "max": 2021935740
+          },
+          "cashCents": {
+            "p10": 1740121300,
+            "median": 1790168800,
+            "p90": 1833283400,
+            "max": 1877071700
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 527,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 499,
+            "median": 510,
+            "p90": 520,
+            "max": 532
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2080
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 2991358550,
+            "median": 3043741450,
+            "p90": 3098708190,
+            "max": 3169429230
+          },
+          "cashCents": {
+            "p10": 2789068600,
+            "median": 2839683700,
+            "p90": 2894312500,
+            "max": 2960057500
+          },
+          "crew": {
+            "p10": 776,
+            "median": 793,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 578,
+            "median": 591,
+            "p90": 606,
+            "max": 615
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2864
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2013341500,
+            "median": 2062120500,
+            "p90": 2104345300,
+            "max": 2181377600
+          },
+          "cashCents": {
+            "p10": 1831466500,
+            "median": 1875349600,
+            "p90": 1914371500,
+            "max": 1986677600
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "high-upkeep",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 25,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 1910686700,
+        "median": 2180483900,
+        "p90": 4300991600,
+        "max": 4450787500
+      },
+      "cashCents": {
+        "p10": 1769751500,
+        "median": 1985783900,
+        "p90": 4062066000,
+        "max": 4213212500
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 594,
+        "max": 615
+      },
+      "medianRoundGini": 0.17957712831958114,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2158,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        19864800,
+        44457900,
+        75767100,
+        112797800,
+        156161700,
+        205090000,
+        258810500,
+        316609300,
+        378314600,
+        443090200,
+        511197000,
+        581600600,
+        654903000,
+        730857100,
+        809584000,
+        891174300,
+        974937500,
+        1060423200,
+        1150401400,
+        1243087700,
+        1338933300,
+        1438470200,
+        1539208100,
+        1644075000,
+        1750918200,
+        1860527700,
+        1970914500,
+        2082641800
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4221567900,
+            "median": 4291584200,
+            "p90": 4355930600,
+            "max": 4450787500
+          },
+          "cashCents": {
+            "p10": 3984550100,
+            "median": 4051574700,
+            "p90": 4115355600,
+            "max": 4213212500
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1867833700,
+            "median": 1918952900,
+            "p90": 1966753700,
+            "max": 2013401700
+          },
+          "cashCents": {
+            "p10": 1728902800,
+            "median": 1779748200,
+            "p90": 1824249100,
+            "max": 1868626700
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 526,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 499,
+            "median": 509,
+            "p90": 520,
+            "max": 532
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2078
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 2981747300,
+            "median": 3030795000,
+            "p90": 3087608700,
+            "max": 3156438500
+          },
+          "cashCents": {
+            "p10": 2780297300,
+            "median": 2829580300,
+            "p90": 2885298900,
+            "max": 2947088500
+          },
+          "crew": {
+            "p10": 776,
+            "median": 792,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 578,
+            "median": 591,
+            "p90": 606,
+            "max": 615
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2863
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2012464300,
+            "median": 2061190500,
+            "p90": 2103487200,
+            "max": 2180483900
+          },
+          "cashCents": {
+            "p10": 1830589300,
+            "median": 1874422100,
+            "p90": 1913595300,
+            "max": 1985783900
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "proportional-morale",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "proportional",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 2064668000,
+        "median": 2448091200,
+        "p90": 4356911000,
+        "max": 4503309900
+      },
+      "cashCents": {
+        "p10": 1870363600,
+        "median": 2247804500,
+        "p90": 4092186800,
+        "max": 4240278400
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 370,
+        "median": 704,
+        "p90": 1236,
+        "max": 1269
+      },
+      "medianRoundGini": 0.16200747878256544,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 1588,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        19864800,
+        45202800,
+        78687000,
+        119251300,
+        167778000,
+        222927000,
+        283541100,
+        350504900,
+        421724700,
+        498177600,
+        578528000,
+        661884500,
+        748752100,
+        839985100,
+        934680200,
+        1033617900,
+        1132491800,
+        1235438500,
+        1339970600,
+        1446480700,
+        1555676900,
+        1666295200,
+        1778102300,
+        1893023800,
+        2009374500,
+        2127836300,
+        2246183500,
+        2365556800
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4279059300,
+            "median": 4345103000,
+            "p90": 4409253000,
+            "max": 4503309900
+          },
+          "cashCents": {
+            "p10": 4017803400,
+            "median": 4081524400,
+            "p90": 4141827100,
+            "max": 4240278400
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 620,
+            "median": 644,
+            "p90": 670,
+            "max": 704
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2600
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 2292864000,
+            "median": 2345419000,
+            "p90": 2390316600,
+            "max": 2448091200
+          },
+          "cashCents": {
+            "p10": 2099294500,
+            "median": 2150142700,
+            "p90": 2194986200,
+            "max": 2247804500
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 526,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 1044,
+            "median": 1061,
+            "p90": 1079,
+            "max": 1097
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 1525
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 3282129600,
+            "median": 3328611400,
+            "p90": 3386306900,
+            "max": 3445384800
+          },
+          "cashCents": {
+            "p10": 3024635400,
+            "median": 3069070300,
+            "p90": 3126542900,
+            "max": 3181093900
+          },
+          "crew": {
+            "p10": 776,
+            "median": 792,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 1211,
+            "median": 1232,
+            "p90": 1255,
+            "max": 1269
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2222
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2023986700,
+            "median": 2074696900,
+            "p90": 2116554300,
+            "max": 2188574300
+          },
+          "cashCents": {
+            "p10": 1832540200,
+            "median": 1879375700,
+            "p90": 1916737800,
+            "max": 1984513100
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 352,
+            "median": 374,
+            "p90": 393,
+            "max": 412
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 853
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "quadratic-stock",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "quadratic",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 1888929230,
+        "median": 2100001830,
+        "p90": 4177259700,
+        "max": 4329102800
+      },
+      "cashCents": {
+        "p10": 1739516900,
+        "median": 1897998400,
+        "p90": 3926199500,
+        "max": 4080427900
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 593,
+        "max": 615
+      },
+      "medianRoundGini": 0.1775342923914062,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2157,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        20305170,
+        46170730,
+        77080570,
+        113969340,
+        157038460,
+        204232780,
+        257313070,
+        314274460,
+        374980330,
+        439233160,
+        505086370,
+        574542290,
+        646255970,
+        721278910,
+        797742570,
+        877500930,
+        957389950,
+        1039019610,
+        1121975650,
+        1209792370,
+        1299193560,
+        1392345800,
+        1486583330,
+        1585285080,
+        1688284170,
+        1792393810,
+        1898597540,
+        2008153580
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4101144760,
+            "median": 4167442840,
+            "p90": 4230125600,
+            "max": 4329102800
+          },
+          "cashCents": {
+            "p10": 3853025400,
+            "median": 3917298100,
+            "p90": 3977938800,
+            "max": 4080427900
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1848560200,
+            "median": 1898779310,
+            "p90": 1943826380,
+            "max": 1989851170
+          },
+          "cashCents": {
+            "p10": 1707055300,
+            "median": 1754644300,
+            "p90": 1799376700,
+            "max": 1841185800
+          },
+          "crew": {
+            "p10": 499,
+            "median": 514,
+            "p90": 527,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 499,
+            "median": 509,
+            "p90": 520,
+            "max": 532
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2078
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 2915657040,
+            "median": 2965168040,
+            "p90": 3022863080,
+            "max": 3084653440
+          },
+          "cashCents": {
+            "p10": 2707629600,
+            "median": 2756531100,
+            "p90": 2810652800,
+            "max": 2868586100
+          },
+          "crew": {
+            "p10": 776,
+            "median": 793,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 578,
+            "median": 591,
+            "p90": 606,
+            "max": 615
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2861
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 1939754790,
+            "median": 1988124590,
+            "p90": 2026036050,
+            "max": 2100001830
+          },
+          "cashCents": {
+            "p10": 1751430500,
+            "median": 1795365200,
+            "p90": 1831634200,
+            "max": 1897998400
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "high-turnover",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 80,
+        "turnoverBP": 1000,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 1081642100,
+        "median": 1508669200,
+        "p90": 2560971400,
+        "max": 2639714500
+      },
+      "cashCents": {
+        "p10": 1011424500,
+        "median": 1393869200,
+        "p90": 2441925200,
+        "max": 2522964500
+      },
+      "crew": {
+        "p10": 255,
+        "median": 423,
+        "p90": 540,
+        "max": 571
+      },
+      "enforcers": {
+        "p10": 144,
+        "median": 183,
+        "p90": 298,
+        "max": 315
+      },
+      "medianRoundGini": 0.17367509388872365,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2685,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        19177600,
+        41193000,
+        66650700,
+        96148200,
+        129165200,
+        165309400,
+        205456700,
+        248957300,
+        295243700,
+        343809800,
+        395185300,
+        448222300,
+        502718900,
+        559028600,
+        616971000,
+        676051700,
+        734957900,
+        795999800,
+        858151300,
+        920421300,
+        984034300,
+        1048466100,
+        1113749000,
+        1178588700,
+        1244940200,
+        1311324800,
+        1377833600,
+        1444125600
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 2514827900,
+            "median": 2555810400,
+            "p90": 2594397900,
+            "max": 2639714500
+          },
+          "cashCents": {
+            "p10": 2396992300,
+            "median": 2436100700,
+            "p90": 2473893700,
+            "max": 2522964500
+          },
+          "crew": {
+            "p10": 524,
+            "median": 537,
+            "p90": 552,
+            "max": 571
+          },
+          "enforcers": {
+            "p10": 148,
+            "median": 158,
+            "p90": 169,
+            "max": 183
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 3623
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1058055000,
+            "median": 1087958200,
+            "p90": 1116102600,
+            "max": 1143822000
+          },
+          "cashCents": {
+            "p10": 989117700,
+            "median": 1016851300,
+            "p90": 1043516900,
+            "max": 1071847000
+          },
+          "crew": {
+            "p10": 248,
+            "median": 257,
+            "p90": 266,
+            "max": 277
+          },
+          "enforcers": {
+            "p10": 250,
+            "median": 256,
+            "p90": 263,
+            "max": 271
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2586
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 1715421500,
+            "median": 1745134900,
+            "p90": 1777701400,
+            "max": 1822167900
+          },
+          "cashCents": {
+            "p10": 1615067800,
+            "median": 1643504500,
+            "p90": 1675274400,
+            "max": 1715917900
+          },
+          "crew": {
+            "p10": 384,
+            "median": 396,
+            "p90": 407,
+            "max": 423
+          },
+          "enforcers": {
+            "p10": 288,
+            "median": 297,
+            "p90": 306,
+            "max": 315
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 3552
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 1397027000,
+            "median": 1428916000,
+            "p90": 1457656800,
+            "max": 1508669200
+          },
+          "cashCents": {
+            "p10": 1289262400,
+            "median": 1320103100,
+            "p90": 1347943600,
+            "max": 1393869200
+          },
+          "crew": {
+            "p10": 479,
+            "median": 494,
+            "p90": 507,
+            "max": 520
+          },
+          "enforcers": {
+            "p10": 135,
+            "median": 145,
+            "p90": 156,
+            "max": 171
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 1424
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "large-start",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "large",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 2083368500,
+        "median": 2378485100,
+        "p90": 4478779300,
+        "max": 4627088900
+      },
+      "cashCents": {
+        "p10": 1941887500,
+        "median": 2177535100,
+        "p90": 4237768400,
+        "max": 4387938900
+      },
+      "crew": {
+        "p10": 515,
+        "median": 827,
+        "p90": 1083,
+        "max": 1127
+      },
+      "enforcers": {
+        "p10": 266,
+        "median": 358,
+        "p90": 601,
+        "max": 621
+      },
+      "medianRoundGini": 0.1684673920754761,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2369,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        65248200,
+        102729200,
+        146070500,
+        194270500,
+        247765800,
+        305362300,
+        367273900,
+        431942200,
+        500027900,
+        571213900,
+        644152500,
+        718728800,
+        796003500,
+        876605100,
+        958965000,
+        1044500600,
+        1132454200,
+        1222686000,
+        1315537900,
+        1414088000,
+        1514303100,
+        1618162300,
+        1724368500,
+        1833312400,
+        1944176400,
+        2056679200,
+        2170540300,
+        2285651000
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4400108000,
+            "median": 4471083600,
+            "p90": 4535436400,
+            "max": 4627088900
+          },
+          "cashCents": {
+            "p10": 4158863700,
+            "median": 4228543300,
+            "p90": 4291820000,
+            "max": 4387938900
+          },
+          "crew": {
+            "p10": 1059,
+            "median": 1080,
+            "p90": 1101,
+            "max": 1127
+          },
+          "enforcers": {
+            "p10": 306,
+            "median": 321,
+            "p90": 339,
+            "max": 358
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 3116
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 2042215100,
+            "median": 2092472800,
+            "p90": 2140656800,
+            "max": 2185884300
+          },
+          "cashCents": {
+            "p10": 1902865100,
+            "median": 1950294400,
+            "p90": 1996029500,
+            "max": 2039159300
+          },
+          "crew": {
+            "p10": 505,
+            "median": 518,
+            "p90": 532,
+            "max": 549
+          },
+          "enforcers": {
+            "p10": 507,
+            "median": 516,
+            "p90": 528,
+            "max": 538
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2293
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 3156556300,
+            "median": 3204648100,
+            "p90": 3263215500,
+            "max": 3335604900
+          },
+          "cashCents": {
+            "p10": 2951407200,
+            "median": 3000296300,
+            "p90": 3058479900,
+            "max": 3124529900
+          },
+          "crew": {
+            "p10": 781,
+            "median": 798,
+            "p90": 814,
+            "max": 838
+          },
+          "enforcers": {
+            "p10": 587,
+            "median": 598,
+            "p90": 611,
+            "max": 621
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 3070
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2213553500,
+            "median": 2261666500,
+            "p90": 2303761300,
+            "max": 2378485100
+          },
+          "cashCents": {
+            "p10": 2023157400,
+            "median": 2070093500,
+            "p90": 2110234900,
+            "max": 2177535100
+          },
+          "crew": {
+            "p10": 841,
+            "median": 861,
+            "p90": 878,
+            "max": 905
+          },
+          "enforcers": {
+            "p10": 255,
+            "median": 269,
+            "p90": 284,
+            "max": 299
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 1131
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "unlimited-reinvestment",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": null,
+        "start": "small",
+        "shock": false
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 760012000,
+        "median": 1226657700,
+        "p90": 4300991600,
+        "max": 4450787500
+      },
+      "cashCents": {
+        "p10": 231893100,
+        "median": 378291400,
+        "p90": 4062066000,
+        "max": 4213212500
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 8859,
+        "max": 9207
+      },
+      "medianRoundGini": 0.3463650298253107,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 3036,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        20264800,
+        45332400,
+        74993200,
+        107585600,
+        144857200,
+        186165300,
+        235265800,
+        290100400,
+        349081400,
+        412399300,
+        480315200,
+        551638500,
+        626154400,
+        699566900,
+        760164200,
+        810708900,
+        853716700,
+        894400200,
+        933392400,
+        969418900,
+        1003714700,
+        1035906000,
+        1065532500,
+        1094039700,
+        1120370100,
+        1145311700,
+        1167491000,
+        1188697400
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4221567900,
+            "median": 4291584200,
+            "p90": 4355930600,
+            "max": 4450787500
+          },
+          "cashCents": {
+            "p10": 3984550100,
+            "median": 4051574700,
+            "p90": 4115355600,
+            "max": 4213212500
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 745991200,
+            "median": 763286900,
+            "p90": 782202900,
+            "max": 800645300
+          },
+          "cashCents": {
+            "p10": 227275800,
+            "median": 232731900,
+            "p90": 239670000,
+            "max": 247245300
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 526,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 5578,
+            "median": 5713,
+            "p90": 5840,
+            "max": 6003
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 9037
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 1160320600,
+            "median": 1180036100,
+            "p90": 1201886400,
+            "max": 1226657700
+          },
+          "cashCents": {
+            "p10": 351809300,
+            "median": 359643600,
+            "p90": 366464800,
+            "max": 378291400
+          },
+          "crew": {
+            "p10": 776,
+            "median": 792,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 8687,
+            "median": 8829,
+            "p90": 8997,
+            "max": 9207
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 14057
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2012487300,
+            "median": 2061297000,
+            "p90": 2103586900,
+            "max": 2180725500
+          },
+          "cashCents": {
+            "p10": 1830612300,
+            "median": 1874608700,
+            "p90": 1913648300,
+            "max": 1986025500
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 0
+    },
+    {
+      "id": "competition-shock",
+      "parameters": {
+        "income": 1000,
+        "crewChance": 52,
+        "enforcerChance": 15,
+        "production": 100,
+        "payout": 35,
+        "flow": 10,
+        "stockK": 10,
+        "stockModel": "linear",
+        "moraleModel": "absolute",
+        "threshold": 70,
+        "turnoverBP": 500,
+        "reinvestBP": 2000,
+        "hireLimit": 20,
+        "start": "small",
+        "shock": true
+      },
+      "rounds": 128,
+      "playerRuns": 1024,
+      "partialWorthCents": {
+        "p10": 1911544700,
+        "median": 2180725500,
+        "p90": 4301149000,
+        "max": 4449787500
+      },
+      "cashCents": {
+        "p10": 1770544700,
+        "median": 1986025500,
+        "p90": 4062277100,
+        "max": 4212212500
+      },
+      "crew": {
+        "p10": 511,
+        "median": 813,
+        "p90": 1077,
+        "max": 1121
+      },
+      "enforcers": {
+        "p10": 245,
+        "median": 352,
+        "p90": 594,
+        "max": 615
+      },
+      "medianRoundGini": 0.17948084731691297,
+      "shortageActionRate": 1,
+      "zeroCrewAtEndRate": 0,
+      "medianDepartures": 2159,
+      "medianDiscardedTurns": 0,
+      "medianDayPartialWorthCents": [
+        20264800,
+        45332400,
+        76649000,
+        113599800,
+        157111000,
+        205942800,
+        259830800,
+        317357000,
+        379199000,
+        443935100,
+        512028700,
+        582461000,
+        655739100,
+        732016800,
+        810298200,
+        891403500,
+        975471800,
+        1061770200,
+        1150558100,
+        1243171700,
+        1338976300,
+        1438245200,
+        1539468600,
+        1644118000,
+        1751108600,
+        1860703500,
+        1971090900,
+        2082647800
+      ],
+      "strategy": {
+        "scout": {
+          "partialWorthCents": {
+            "p10": 4220943700,
+            "median": 4292201600,
+            "p90": 4355930600,
+            "max": 4449787500
+          },
+          "cashCents": {
+            "p10": 3984550100,
+            "median": 4051363200,
+            "p90": 4115172200,
+            "max": 4212212500
+          },
+          "crew": {
+            "p10": 1053,
+            "median": 1075,
+            "p90": 1096,
+            "max": 1121
+          },
+          "enforcers": {
+            "p10": 302,
+            "median": 315,
+            "p90": 331,
+            "max": 352
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2928
+        },
+        "producer": {
+          "partialWorthCents": {
+            "p10": 1868574700,
+            "median": 1919705400,
+            "p90": 1967609500,
+            "max": 2014249200
+          },
+          "cashCents": {
+            "p10": 1729949600,
+            "median": 1780622500,
+            "p90": 1825204300,
+            "max": 1869399200
+          },
+          "crew": {
+            "p10": 499,
+            "median": 513,
+            "p90": 526,
+            "max": 544
+          },
+          "enforcers": {
+            "p10": 499,
+            "median": 510,
+            "p90": 520,
+            "max": 532
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2080
+        },
+        "mixed": {
+          "partialWorthCents": {
+            "p10": 2982019200,
+            "median": 3031347200,
+            "p90": 3086661600,
+            "max": 3156553600
+          },
+          "cashCents": {
+            "p10": 2780569200,
+            "median": 2829816300,
+            "p90": 2884410900,
+            "max": 2947203600
+          },
+          "crew": {
+            "p10": 776,
+            "median": 792,
+            "p90": 808,
+            "max": 834
+          },
+          "enforcers": {
+            "p10": 578,
+            "median": 591,
+            "p90": 606,
+            "max": 615
+          },
+          "medianTurns": 8120,
+          "medianDepartures": 2864
+        },
+        "casual": {
+          "partialWorthCents": {
+            "p10": 2012487300,
+            "median": 2061297000,
+            "p90": 2103586900,
+            "max": 2180725500
+          },
+          "cashCents": {
+            "p10": 1830612300,
+            "median": 1874608700,
+            "p90": 1913648300,
+            "max": 1986025500
+          },
+          "crew": {
+            "p10": 817,
+            "median": 837,
+            "p90": 855,
+            "max": 882
+          },
+          "enforcers": {
+            "p10": 232,
+            "median": 247,
+            "p90": 262,
+            "max": 277
+          },
+          "medianTurns": 5600,
+          "medianDepartures": 979
+        }
+      },
+      "actions": 266752,
+      "turns": 7669760,
+      "shockCents": 512000000
+    }
+  ]
+}

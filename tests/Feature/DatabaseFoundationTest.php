@@ -13,8 +13,12 @@ final class DatabaseFoundationTest extends TestCase
         self::assertSame('test-db', config('database.connections.pgsql.host'));
         self::assertSame('streetsempire_test', DB::connection()->getDatabaseName());
         self::assertSame('streetsempire_test', DB::selectOne('select current_database() as name')->name);
+        self::assertSame(180007, (int) DB::selectOne("select current_setting('server_version_num') as version")->version);
         $this->artisan('migrate', ['--force'=>true])->assertExitCode(0);
+        $before = DB::table('migrations')->orderBy('id')->get()->toArray();
+        self::assertNotEmpty($before);
         $this->artisan('migrate', ['--force'=>true])->assertExitCode(0);
+        self::assertEquals($before, DB::table('migrations')->orderBy('id')->get()->toArray());
         foreach (['sessions','cache','cache_locks','jobs','failed_jobs'] as $table) {
             self::assertTrue(Schema::hasTable($table));
         }

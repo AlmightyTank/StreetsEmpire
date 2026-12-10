@@ -15,6 +15,7 @@ services:
       retries: 15
   app:
     build: .
+    env_file: .env
     volumes:
       - .:/app
     depends_on:

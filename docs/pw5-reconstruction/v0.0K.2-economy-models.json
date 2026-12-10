@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "milestone": "v0.0K.2",
+  "status": "research-only",
+  "liveActivation": false,
+  "targetEdition": "pw5-july-2001",
+  "retrieved": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/faqs/12775",
+      "edition": "July PW5",
+      "locator": "Main Menu; Stores; FAQ",
+      "facts": "Income depends on crew and turns; payout advice 30–40%; production increases with enforcers; scouting 30, production 15–20 turns recommended; five districts with no obvious difference to author; goods buy $10/sell $3, enforcer $1000."
+    },
+    {
+      "id": "SRC-002",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/faqs/12603",
+      "edition": "June PW5 revised August 2",
+      "locator": "3.1, 3.2, 5.6",
+      "facts": "Scouting gains both crew categories and income; production coexists with income; 12–14 scouting turns advised; payout 1–99%."
+    },
+    {
+      "id": "SRC-003",
+      "url": "https://gamefaqs.gamespot.com/webonly/916664-pimp-war/reviews/19377",
+      "edition": "June 23 2001 review",
+      "locator": "review",
+      "facts": "Variable scouting budget; about ten turns recommended."
+    },
+    {
+      "id": "SRC-015",
+      "url": "https://forums.beyondunreal.com/threads/do-you-have-what-it-takes-to-be-a-pimp.27730/page-10",
+      "edition": "older edition; exact post date unverified",
+      "locator": "indexed report of 250 scouting turns",
+      "facts": "130 reported recruits over 250 turns; other inputs unknown."
+    },
+    {
+      "id": "SRC-012-P2",
+      "url": "https://forums.beyondunreal.com/threads/attn-sbp-pimp-alliance.28947/page-2",
+      "edition": "older edition",
+      "locator": "production anecdote and cash report",
+      "facts": "Production preference at more than 3000 enforcers; 30-turn anecdote lacks paired input/output data; cash output $18641 without matched inputs."
+    },
+    {
+      "id": "SRC-012-P7",
+      "url": "https://forums.beyondunreal.com/threads/attn-sbp-pimp-alliance.28947/page-7",
+      "edition": "older edition",
+      "locator": "cash report",
+      "facts": "Cash output $34584 without matched inputs; qualitative randomness."
+    },
+    {
+      "id": "SRC-016",
+      "url": "https://forums.beyondunreal.com/threads/pimps-in-seattle.31377/page-5",
+      "edition": "January 2001",
+      "locator": "indexed cash report",
+      "facts": "Cash output $6071 without matched inputs."
+    },
+    {
+      "id": "SRC-009",
+      "url": "https://www.shroomery.org/forums/showflat.php/Number/27767799",
+      "edition": "2022 recollection; unspecified version",
+      "locator": "mechanics description",
+      "facts": "Growth described as exponential; no quantitative calibration."
+    }
+  ],
+  "observations": [
+    {
+      "id": "ECO-OBS-001",
+      "source": "SRC-015",
+      "turns": 250,
+      "reportedRecruits": 130,
+      "rate": 0.52,
+      "crewBefore": null,
+      "city": null,
+      "district": null,
+      "payout": null,
+      "eligibleForJulyFit": false
+    },
+    {
+      "id": "ECO-OBS-002",
+      "source": "SRC-012-P2",
+      "reportedCashCents": 1864100,
+      "inputs": null,
+      "eligibleForJulyFit": false
+    },
+    {
+      "id": "ECO-OBS-003",
+      "source": "SRC-012-P7",
+      "reportedCashCents": 3458400,
+      "inputs": null,
+      "eligibleForJulyFit": false
+    },
+    {
+      "id": "ECO-OBS-004",
+      "source": "SRC-016",
+      "reportedCashCents": 607100,
+      "inputs": null,
+      "eligibleForJulyFit": false
+    }
+  ],
+  "historicalJulyRates": {
+    "incomeCentsPerCrewTurn": null,
+    "crewRecruitmentDistribution": null,
+    "enforcerRecruitmentDistribution": null,
+    "goodsPerEnforcerTurn": null,
+    "cityFactors": null,
+    "districtFactors": null,
+    "moraleMultiplier": null,
+    "actionIncomeMultipliers": null,
+    "rounding": null,
+    "duesOrder": null,
+    "batchOrder": null
+  },
+  "syntheticParameterGrid": {
+    "incomeCentsPerCrewTurn": [
+      500,
+      1000,
+      2000
+    ],
+    "crewRecruitChancePercent": [
+      25,
+      52,
+      75
+    ],
+    "enforcerRecruitChancePercent": [
+      5,
+      15,
+      30
+    ],
+    "productionHundredthsPerEnforcerTurn": [
+      50,
+      100,
+      200
+    ],
+    "payoutPercent": [
+      30,
+      35,
+      40
+    ],
+    "moralePercent": [
+      50,
+      75,
+      100
+    ],
+    "defaults": null,
+    "cityDistrictFactors": "neutral for controlled comparisons only",
+    "rounding": "floor crew share; retained remainder; production floor per batch",
+    "dues": "excluded; unresolved"
+  },
+  "tests": [
+    {
+      "id": "INC-T01",
+      "actual": 3000000,
+      "expected": 3000000,
+      "result": "pass"
+    },
+    {
+      "id": "INC-T02",
+      "actual": {
+        "gross": 3000000,
+        "crew": 900000,
+        "retained": 2100000
+      },
+      "expected": {
+        "gross": 3000000,
+        "crew": 900000,
+        "retained": 2100000
+      },
+      "result": "pass"
+    },
+    {
+      "id": "INC-T03",
+      "actual": 1800000,
+      "expected": 1800000,
+      "result": "pass"
+    },
+    {
+      "id": "INC-T04",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "INC-T05",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "INC-T06",
+      "actual": 6000000,
+      "expected": 6000000,
+      "result": "pass"
+    },
+    {
+      "id": "INC-T07",
+      "actual": {
+        "gross": 101,
+        "crew": 30,
+        "retained": 71
+      },
+      "expected": {
+        "gross": 101,
+        "crew": 30,
+        "retained": 71
+      },
+      "result": "pass"
+    },
+    {
+      "id": "INC-T08",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "INC-T09",
+      "actual": 1,
+      "expected": 1,
+      "result": "pass"
+    },
+    {
+      "id": "INC-T10",
+      "actual": 30000,
+      "expected": 30000,
+      "result": "pass"
+    },
+    {
+      "id": "REC-T01",
+      "actual": 0.52,
+      "expected": 0.52,
+      "result": "pass"
+    },
+    {
+      "id": "REC-T02",
+      "actual": 130,
+      "expected": 130,
+      "result": "pass"
+    },
+    {
+      "id": "REC-T03",
+      "actual": 62.4,
+      "expected": 62.4,
+      "result": "pass"
+    },
+    {
+      "id": "REC-T04",
+      "actual": 15.6,
+      "expected": 15.6,
+      "result": "pass"
+    },
+    {
+      "id": "REC-T05",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "REC-T06",
+      "actual": 62.5,
+      "expected": 62.5,
+      "result": "pass"
+    },
+    {
+      "id": "REC-T07",
+      "actual": 250,
+      "expected": 250,
+      "result": "pass"
+    },
+    {
+      "id": "PRO-T01",
+      "actual": 1500,
+      "expected": 1500,
+      "result": "pass"
+    },
+    {
+      "id": "PRO-T02",
+      "actual": 750,
+      "expected": 750,
+      "result": "pass"
+    },
+    {
+      "id": "PRO-T03",
+      "actual": 750,
+      "expected": 750,
+      "result": "pass"
+    },
+    {
+      "id": "PRO-T04",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "PRO-T05",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "PRO-T06",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "PRO-T07",
+      "actual": 0,
+      "expected": 0,
+      "result": "pass"
+    },
+    {
+      "id": "PRO-T08",
+      "actual": 1,
+      "expected": 1,
+      "result": "pass"
+    },
+    {
+      "id": "TRADE-T01",
+      "actual": 450000,
+      "expected": 450000,
+      "result": "pass"
+    },
+    {
+      "id": "TRADE-T02",
+      "actual": 1500000,
+      "expected": 1500000,
+      "result": "pass"
+    },
+    {
+      "id": "TRADE-T03",
+      "actual": 700,
+      "expected": 700,
+      "result": "pass"
+    },
+    {
+      "id": "TRADE-T04",
+      "actual": 334,
+      "expected": 334,
+      "result": "pass"
+    },
+    {
+      "id": "TRADE-T05",
+      "actual": 99900,
+      "expected": 99900,
+      "result": "pass"
+    },
+    {
+      "id": "TRADE-T06",
+      "actual": 100200,
+      "expected": 100200,
+      "result": "pass"
+    },
+    {
+      "id": "SENS-T01",
+      "actual": [
+        1050000,
+        2100000,
+        4200000
+      ],
+      "expected": [
+        1050000,
+        2100000,
+        4200000
+      ],
+      "result": "pass"
+    },
+    {
+      "id": "SENS-T02",
+      "actual": [
+        750,
+        1500,
+        3000
+      ],
+      "expected": [
+        750,
+        1500,
+        3000
+      ],
+      "result": "pass"
+    },
+    {
+      "id": "SENS-T03",
+      "actual": true,
+      "expected": true,
+      "result": "pass"
+    }
+  ]
+}

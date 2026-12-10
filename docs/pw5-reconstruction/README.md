@@ -17,4 +17,6 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.0K requirement matrix](v0.0K-requirement-matrix.md)
 - [v0.0K.1](v0.0K.1-mathematical-reconstruction.md)
 - [v0.0K.1 numerical evidence](v0.0K.1-numerical-evidence.json)
-Next research: v0.0K.2. Validate v0.0J and approve reconstructed rules before gameplay.
+- [v0.0K.2](v0.0K.2-economy-mathematics.md)
+- [v0.0K.2 economy models](v0.0K.2-economy-models.json)
+Next research: v0.0K.3. Validate v0.0J and approve reconstructed rules before gameplay.

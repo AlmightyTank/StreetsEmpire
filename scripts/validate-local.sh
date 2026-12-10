@@ -26,7 +26,12 @@ docker compose --profile test run --rm --no-deps -e DB_HOST=test-db -e DB_DATABA
 # Only inspect the local dev service; no automatic migrations against an arbitrary existing database.
 # Start and migrate the documented fresh development environment before this step.
 base=http://127.0.0.1:8080
-curl --fail --silent --show-error --max-time 10 "$base/" | grep -Fq 'Gameplay, account registration and competitive rounds are not available.'
+# Capture the full response first so a failed or truncated transfer cannot pass grep.
+home=$(curl --fail --silent --show-error --max-time 10 "$base/")
+case "$home" in
+    *'Gameplay, account registration and competitive rounds are not available.'*) ;;
+    *) echo 'Unexpected foundation landing page.' >&2; exit 1 ;;
+esac
 curl --fail --silent --show-error --max-time 10 "$base/up" >/dev/null
 ready=$(curl --fail --silent --show-error --max-time 10 "$base/ready")
 printf '%s' "$ready" | docker compose run --rm -T --no-deps app php -r '$r=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR); exit(($r["status"]??null)==="ready" && ($r["gameplay"]??null)==="disabled" ? 0 : 1);'

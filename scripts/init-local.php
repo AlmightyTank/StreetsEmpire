@@ -5,6 +5,10 @@ declare(strict_types=1);
 $root = dirname(__DIR__);
 $path = $root.'/.env';
 $template = file_get_contents($root.'/.env.example');
+// Git checkouts may use Windows CRLF; normalize only the template, not secrets.
+if ($template !== false) {
+    $template = str_replace("\r\n", "\n", $template);
+}
 if ($template === false || substr_count($template, "APP_KEY=\n") !== 1 || substr_count($template, "DB_PASSWORD=\n") !== 1) {
     fwrite(STDERR, "Invalid development environment template.\n");
     exit(1);

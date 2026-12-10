@@ -32,4 +32,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [RC1 review validation](v0.0K.6-review-validation.json)
 - [RC1 owner approval](v0.0K.6-owner-approval.md)
 - [RC1 owner approval JSON](v0.0K.6-owner-approval.json)
-Next: v0.0J acceptance before v0.1A; no live activation.
+- [v0.0J development continuation exception](v0.0J-development-exception.md)
+Next: v0.1A closed-admission development; runtime acceptance deferred, required before merge or release; no live activation.

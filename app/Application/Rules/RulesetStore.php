@@ -13,6 +13,7 @@ use App\Domain\Empire\RetentionFixture;
 use App\Domain\Store\CatalogFixture;
 use App\Domain\Store\PurchaseFixture;
 use App\Domain\Store\SaleFixture;
+use App\Domain\Competition\EncounterFixture;
 use Illuminate\Support\Facades\DB;
 
 final class RulesetStore
@@ -62,6 +63,25 @@ final class RulesetStore
             throw new \LogicException('Catalog revision unavailable.');
         }
         CatalogFixture::verify($row->canonical_manifest,$row->manifest_hash);
+        return $row->manifest_hash;
+    }
+
+    /** Nonplayable competition overlay, not a round scheduling fixture. */
+    public function importSyntheticEncounter(): int
+    {
+        $this->requireTestDatabase();
+        return DB::transaction(fn()=>$this->persist(EncounterFixture::manifest(),'synthetic'),1);
+    }
+
+    public function verifiedEncounter(int $id): string
+    {
+        $this->requireTestDatabase();
+        $row=DB::table('rulesets')->where('id',$id)->first();
+        if (!$row || $row->kind!=='synthetic' || $row->edition!=='synthetic-only'
+            || $row->revision!==EncounterFixture::REVISION || $row->canonical_manifest!==C::encode(EncounterFixture::manifest())
+            || !hash_equals(EncounterFixture::hash(),$row->manifest_hash)) {
+            throw new \LogicException('Untrusted competition fixture.');
+        }
         return $row->manifest_hash;
     }
 

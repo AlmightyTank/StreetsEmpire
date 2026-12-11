@@ -51,4 +51,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.3E partial net worth and asset valuation](v0.3E-partial-valuation.md)
 - [v0.3F store integration and economic balance](v0.3F-store-integration.md)
 - [v0.4A competition rules and encounter foundation](v0.4A-encounter-foundation.md)
-Next: v0.4B opponent discovery and eligibility; runtime acceptance remains mandatory before merge or release.
+- [v0.4B opponent discovery and eligibility](v0.4B-opponent-discovery.md)
+Next: v0.4C abstract skirmish resolution; runtime acceptance remains mandatory before merge or release.

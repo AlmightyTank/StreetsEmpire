@@ -7,6 +7,7 @@ use App\Application\Identity\AuthenticationService;
 use App\Application\Rules\RulesetStore;
 use App\Domain\Competition\SkirmishFixture;
 use App\Domain\Competition\SkirmishPolicy;
+use App\Domain\Competition\ParticipationPolicy;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
@@ -46,14 +47,18 @@ final class SkirmishService
                 $vehicles=DB::table('empire_inventory')->where('round_id',$round)->where('empire_id',$a->id)->where('resource_id','RES-009')->value('quantity');
                 if ($vehicles===null) { return null; }
                 $record=(array)$enc;
-                foreach (['id','target_empire_id','actor_revision','target_revision','occurred_epoch','turn_cost_reference','turns_charged'] as $k) { $record[$k]=(int)$record[$k]; }
+                foreach (['id','round_id','actor_empire_id','target_empire_id','actor_revision','target_revision','occurred_epoch','turn_cost_reference','turns_charged'] as $k) { $record[$k]=(int)$record[$k]; }
                 try { $out=SkirmishPolicy::settle((int)$a->turns,(int)$vehicles,$actorRevision,$targetRevision,$record,$now,$hash); }
                 catch (\DomainException) { return null; }
+                $stock=fn($participant)=>DB::table('empire_inventory')->where('round_id',$round)->where('empire_id',$participant->id)
+                    ->orderBy('resource_id')->pluck('quantity','resource_id')->map(fn($v)=>(int)$v)->all();
+                $participation=ParticipationPolicy::snapshot($record,$stock($a),$stock($b));
                 $event=DB::table('empire_events')->insertGetId([
                     'round_id'=>$round,'empire_id'=>$a->id,'revision'=>$out['result_revision'],'kind'=>'skirmish_test','occurred_epoch'=>$now,
                     'boundary_before'=>$a->turn_boundary,'boundary_after'=>$a->turn_boundary,'intervals'=>0,'discarded_turns'=>0,
                 ]);
-                DB::table('empire_skirmish_receipts')->insert($out+['round_id'=>$round,'empire_id'=>$a->id,'event_id'=>$event,'resolution_ruleset_id'=>$resolutionId]);
+                DB::table('empire_skirmish_receipts')->insert($out+['round_id'=>$round,'empire_id'=>$a->id,'event_id'=>$event,'resolution_ruleset_id'=>$resolutionId,
+                    'participation_version'=>ParticipationPolicy::VERSION,'participation_payload'=>json_encode($participation,JSON_THROW_ON_ERROR)]);
                 DB::table('empire_asset_deltas')->insert(['round_id'=>$round,'empire_id'=>$a->id,'event_id'=>$event,'asset_id'=>'RES-002','before_amount'=>$out['turn_before'],'after_amount'=>$out['turn_after'],'delta'=>-2]);
                 if (DB::table('empires')->where('round_id',$round)->where('id',$a->id)->where('revision',$actorRevision)
                     ->update(['turns'=>$out['turn_after'],'revision'=>$out['result_revision']])!==1) { throw new \LogicException('Stale skirmish revision.'); }
@@ -70,7 +75,9 @@ final class SkirmishService
     private static function receipt(object $row): array
     {
         $q=(array)$row;
-        foreach (['round_id','empire_id','event_id','encounter_id','target_empire_id','target_revision','requested_revision','result_revision','occurred_epoch','resolution_ruleset_id','turn_cost','turn_before','turn_after'] as $k) { $q[$k]=(int)$q[$k]; }
+        // The actor-facing receipt must not disclose target inventory.
+        unset($q['participation_payload']);
+        foreach (['round_id','empire_id','event_id','encounter_id','target_empire_id','target_revision','requested_revision','result_revision','occurred_epoch','resolution_ruleset_id','turn_cost','turn_before','turn_after','participation_version'] as $k) { $q[$k]=(int)$q[$k]; }
         return $q;
     }
 }

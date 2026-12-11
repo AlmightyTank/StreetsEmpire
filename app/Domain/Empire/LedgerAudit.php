@@ -105,6 +105,7 @@ final class LedgerAudit
                 self::need(!isset($usedEncounters[$enc['id']]) && $enc['occurred_epoch']>=$previousTime,'skirmish encounter identity/time');
                 $out=\App\Domain\Competition\SkirmishPolicy::settle($amounts['RES-002'],$expected['RES-009'],$revision-1,$enc['target_revision'],$enc,$now,$q['resolution_hash']);
                 foreach ($out as $key=>$value) { self::need(($q[$key]??null)===$value,'skirmish outcome receipt'); }
+                if (array_key_exists('participation_version',$q) || array_key_exists('participation',$q) || array_key_exists('target_history',$q)) { \App\Domain\Competition\ParticipationPolicy::verify($q,$expected); }
                 $usedEncounters[$enc['id']]=true;
                 $wanted['RES-002']=[$amounts['RES-002'],$out['turn_after'],-2];
                 $amounts['RES-002']=$out['turn_after'];

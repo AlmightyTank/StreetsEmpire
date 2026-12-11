@@ -56,6 +56,20 @@ final class SkirmishFoundationTest extends TestCase
             self::assertNull($s->settle($round,$q['id'],1,0,$competition,$hash));
             self::assertNull($s->settle($round,$q['id'],1,0,$resolution,str_repeat('0',64)));
             self::assertSame('UNSETTLED',$enc->status($round,$q['id']));
+            // Even a direct insert cannot downgrade a newly created outcome to the legacy format.
+            $before=DB::table('empire_events')->where('round_id',$round)->where('empire_id',$actor)->where('revision',1)->first();
+            try {
+                DB::transaction(fn()=>DB::table('empire_skirmish_receipts')->insert([
+                    'round_id'=>$round,'empire_id'=>$actor,'event_id'=>$before->id,'encounter_id'=>$q['id'],
+                    'target_empire_id'=>$target,'target_revision'=>0,'requested_revision'=>1,'result_revision'=>2,
+                    'occurred_epoch'=>$q['occurred_epoch'],'resolution_ruleset_id'=>$resolution,'resolution_hash'=>$hash,
+                    'outcome'=>'TEST_NO_EFFECT','turn_cost'=>2,'turn_before'=>5,'turn_after'=>3,
+                    'participation_version'=>0,'participation_payload'=>null,
+                ]),1);
+                self::fail('Legacy downgrade accepted.');
+            } catch (\Illuminate\Database\QueryException $e) {
+                self::assertStringContainsString('New synthetic settlement requires participation snapshot',$e->getMessage());
+            }
             self::assertSame(5,(int)DB::table('empires')->where('id',$actor)->value('turns'));
             self::assertSame(0,DB::table('empire_skirmish_receipts')->where('round_id',$round)->count());
             self::assertSame(2,DB::table('empire_events')->where('empire_id',$actor)->count());

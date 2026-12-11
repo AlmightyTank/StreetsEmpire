@@ -5,6 +5,8 @@ namespace App\Application\Empire;
 use App\Domain\Empire\LedgerAudit;
 use App\Domain\Competition\SkirmishFixture;
 use App\Domain\Competition\EncounterFixture;
+use App\Domain\Competition\ParticipationPolicy;
+use App\Domain\Empire\EmpireFixture;
 use App\Domain\Empire\RewardFixture;
 use App\Domain\Empire\RewardPolicy;
 use App\Domain\Empire\ScoutFixture;
@@ -73,12 +75,39 @@ final class LedgerReader
                 || $rule->canonical_manifest!==\App\Domain\Rules\CanonicalJson::encode(SkirmishFixture::manifest()) || $rule->manifest_hash!==$r->resolution_hash
                 || !hash_equals(SkirmishFixture::hash(),$r->resolution_hash)) { throw new \DomainException('Invalid skirmish receipt scope or fixture.'); }
             $skirmishes[(int)$r->event_id]=self::numbers((array)$r,['encounter_id','target_empire_id','target_revision','requested_revision','result_revision','occurred_epoch','turn_cost','turn_before','turn_after'])
-                +['encounter'=>self::numbers((array)$enc,['id','target_empire_id','actor_revision','target_revision','occurred_epoch','turn_cost_reference','turns_charged'])];
+                +['encounter'=>self::numbers((array)$enc,['id','round_id','actor_empire_id','target_empire_id','actor_revision','target_revision','occurred_epoch','turn_cost_reference','turns_charged'])];
+            $q=&$skirmishes[(int)$r->event_id];
+            $q['participation_version']=(int)$r->participation_version;
+            if ($q['participation_version']===ParticipationPolicy::VERSION) {
+                if (!is_string($r->participation_payload)) { throw new \DomainException('Missing participation payload.'); }
+                $q['participation']=json_decode($r->participation_payload,true,32,JSON_THROW_ON_ERROR);
+                $q['target_history']=self::participationHistory((int)$round->id,(int)$enc->target_empire_id,(int)$enc->target_revision);
+            } elseif ($q['participation_version']!==0 || $r->participation_payload!==null) {
+                throw new \DomainException('Invalid participation receipt format.');
+            }
+            unset($q);
         }
         $state=self::numbers((array)$empire,['revision','cash_cents','turns','turn_boundary','payout_percent','crew_morale','enforcer_morale']);
         $revision=DB::table('rulesets')->where('id',$round->ruleset_id)->value('revision');
         $rewards=in_array($revision,[RewardFixture::REVISION,ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true);
         LedgerAudit::verify((int)$round->starts,(int)$round->ends,$state,$stock,$events,$deltas,$receipts,$rewards,$scouts,in_array($revision,[ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$incomes,in_array($revision,[IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$productions,in_array($revision,[ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$consumptions,in_array($revision,[ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$departures,in_array($revision,[RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$purchases,in_array($revision,[PurchaseFixture::REVISION,SaleFixture::REVISION],true),$sales,$revision===SaleFixture::REVISION,$skirmishes);
+    }
+
+    /** Immutable target inventory prefix; never current target stock or recursive ledger verification. */
+    private static function participationHistory(int $round,int $empire,int $revision): array
+    {
+        $events=[];$deltas=[];
+        foreach (DB::table('empire_events')->where('round_id',$round)->where('empire_id',$empire)
+            ->where('revision','<=',$revision)->orderBy('revision')->get(['id','revision','kind']) as $row) {
+            $events[]=['id'=>(int)$row->id,'revision'=>(int)$row->revision,'kind'=>$row->kind];
+        }
+        foreach (DB::table('empire_asset_deltas as d')->join('empire_events as ev',function ($join) {
+            $join->on('d.round_id','=','ev.round_id')->on('d.empire_id','=','ev.empire_id')->on('d.event_id','=','ev.id');
+        })->where('d.round_id',$round)->where('d.empire_id',$empire)->where('ev.revision','<=',$revision)
+            ->whereIn('d.asset_id',array_keys(EmpireFixture::STOCK))->get(['d.event_id','d.asset_id','d.before_amount','d.after_amount','d.delta']) as $row) {
+            $deltas[(int)$row->event_id][$row->asset_id]=[(int)$row->before_amount,(int)$row->after_amount,(int)$row->delta];
+        }
+        return ['events'=>$events,'deltas'=>$deltas];
     }
 
     private static function numbers(array $row,array $keys): array

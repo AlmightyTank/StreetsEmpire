@@ -7,6 +7,7 @@ use App\Domain\Empire\RewardFixture;
 use App\Domain\Empire\RewardPolicy;
 use App\Domain\Empire\ScoutFixture;
 use App\Domain\Empire\IncomeFixture;
+use App\Domain\Empire\ProductionFixture;
 use Illuminate\Support\Facades\DB;
 
 /** Must be called under round/account/empire transaction locks. Synthetic only. */
@@ -16,7 +17,7 @@ final class LedgerReader
     {
         if (DB::transactionLevel()<1 || (int)$empire->round_id!==(int)$round->id) { throw new \LogicException('Ledger scope or transaction mismatch.'); }
         $scope=fn(string $table)=>DB::table($table)->where('round_id',$round->id)->where('empire_id',$empire->id);
-        $stock=[]; $events=[]; $deltas=[]; $receipts=[]; $scouts=[]; $incomes=[];
+        $stock=[]; $events=[]; $deltas=[]; $receipts=[]; $scouts=[]; $incomes=[]; $productions=[];
         foreach ($scope('empire_inventory')->get() as $r) { $stock[$r->resource_id]=(int)$r->quantity; }
         foreach ($scope('empire_events')->orderBy('revision')->get() as $r) {
             $events[]=self::numbers((array)$r,['id','revision','occurred_epoch','boundary_before','boundary_after','intervals','discarded_turns']);
@@ -40,10 +41,13 @@ final class LedgerReader
         foreach ($scope('empire_income_receipts')->get() as $r) {
             $incomes[(int)$r->event_id]=self::numbers((array)$r,['pre_crew','spent_turns','payout_percent','rate_cents','gross_cents','crew_share_cents','retained_cents','cash_before','cash_after']);
         }
+        foreach ($scope('empire_production_receipts')->get() as $r) {
+            $productions[(int)$r->event_id]=self::numbers((array)$r,['requested_revision','result_revision','occurred_epoch','spent_turns','pre_enforcers','pre_morale','rate_hundredths','produced','pre_crew','payout_percent','rate_cents','gross_cents','crew_share_cents','retained_cents','cash_before','cash_after']);
+        }
         $state=self::numbers((array)$empire,['revision','cash_cents','turns','turn_boundary','payout_percent','crew_morale','enforcer_morale']);
         $revision=DB::table('rulesets')->where('id',$round->ruleset_id)->value('revision');
-        $rewards=in_array($revision,[RewardFixture::REVISION,ScoutFixture::REVISION,IncomeFixture::REVISION],true);
-        LedgerAudit::verify((int)$round->starts,(int)$round->ends,$state,$stock,$events,$deltas,$receipts,$rewards,$scouts,in_array($revision,[ScoutFixture::REVISION,IncomeFixture::REVISION],true),$incomes,$revision===IncomeFixture::REVISION);
+        $rewards=in_array($revision,[RewardFixture::REVISION,ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION],true);
+        LedgerAudit::verify((int)$round->starts,(int)$round->ends,$state,$stock,$events,$deltas,$receipts,$rewards,$scouts,in_array($revision,[ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION],true),$incomes,in_array($revision,[IncomeFixture::REVISION,ProductionFixture::REVISION],true),$productions,$revision===ProductionFixture::REVISION);
     }
 
     private static function numbers(array $row,array $keys): array

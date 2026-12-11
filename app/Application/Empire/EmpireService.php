@@ -9,6 +9,7 @@ use App\Domain\Empire\RewardFixture;
 use App\Domain\Empire\ScoutFixture;
 use App\Domain\Empire\IncomeFixture;
 use App\Domain\Empire\ProductionFixture;
+use App\Domain\Empire\ConsumptionFixture;
 use App\Domain\Empire\OrdinaryTurns as T;
 use App\Domain\Rounds\RoundPolicy as P;
 use Illuminate\Support\Facades\DB;
@@ -79,7 +80,7 @@ final class EmpireService
         $r=DB::table('rounds')->where('id',$id)->selectRaw('rounds.*, extract(epoch from starts_at)::bigint as starts, extract(epoch from ends_at)::bigint as ends')->sharedLock()->first();
         if (!$r) { return null; }
         $rule=DB::table('rulesets')->where('id',$r->ruleset_id)->first();
-        if (!$rule || !in_array($rule->revision,[F::REVISION,RewardFixture::REVISION,ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION],true) || $r->ruleset_kind!=='synthetic'
+        if (!$rule || !in_array($rule->revision,[F::REVISION,RewardFixture::REVISION,ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION],true) || $r->ruleset_kind!=='synthetic'
             || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) {
             return null;
         }

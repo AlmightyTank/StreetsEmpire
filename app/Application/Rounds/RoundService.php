@@ -10,13 +10,13 @@ final class RoundService
 {
     public function __construct(private readonly RulesetStore $rules) {}
 
-    public function scheduleSynthetic(int $opens,int $closes,int $starts,int $ends,int $capacity,bool $empireFixture=false,bool $rewardFixture=false,bool $scoutFixture=false,bool $incomeFixture=false,bool $productionFixture=false): int
+    public function scheduleSynthetic(int $opens,int $closes,int $starts,int $ends,int $capacity,bool $empireFixture=false,bool $rewardFixture=false,bool $scoutFixture=false,bool $incomeFixture=false,bool $productionFixture=false,bool $consumptionFixture=false): int
     {
         $this->rules->requireTestDatabase();
         if (!P::validSchedule($opens,$closes,$starts,$ends,$capacity)) {
             throw new \InvalidArgumentException('Invalid UTC schedule.');
         }
-        $id=$this->rules->synthetic($empireFixture,$rewardFixture,$scoutFixture,$incomeFixture,$productionFixture);
+        $id=$this->rules->synthetic($empireFixture,$rewardFixture,$scoutFixture,$incomeFixture,$productionFixture,$consumptionFixture);
         $hash=$this->rules->verifiedSynthetic($id);
         return (int)DB::table('rounds')->insertGetId([
             'ruleset_id'=>$id,'ruleset_kind'=>'synthetic','manifest_hash'=>$hash,'state'=>'SCHEDULED','revision'=>0,

@@ -8,6 +8,7 @@ use App\Domain\Empire\RewardFixture;
 use App\Domain\Empire\ScoutFixture;
 use App\Domain\Empire\IncomeFixture;
 use App\Domain\Empire\ProductionFixture;
+use App\Domain\Empire\ConsumptionFixture;
 use Illuminate\Support\Facades\DB;
 
 final class RulesetStore
@@ -34,11 +35,11 @@ final class RulesetStore
         },1);
     }
 
-    public function synthetic(bool $empireFixture=false,bool $rewardFixture=false,bool $scoutFixture=false,bool $incomeFixture=false,bool $productionFixture=false): int
+    public function synthetic(bool $empireFixture=false,bool $rewardFixture=false,bool $scoutFixture=false,bool $incomeFixture=false,bool $productionFixture=false,bool $consumptionFixture=false): int
     {
         $this->requireTestDatabase();
-        if ((int)$empireFixture+(int)$rewardFixture+(int)$scoutFixture+(int)$incomeFixture+(int)$productionFixture>1) { throw new \InvalidArgumentException('Choose one fixture revision.'); }
-        $manifest=$productionFixture ? ProductionFixture::manifest() : ($incomeFixture ? IncomeFixture::manifest() : ($scoutFixture ? ScoutFixture::manifest() : ($rewardFixture ? RewardFixture::manifest() : ($empireFixture ? EmpireFixture::manifest() : R::synthetic()))));
+        if ((int)$empireFixture+(int)$rewardFixture+(int)$scoutFixture+(int)$incomeFixture+(int)$productionFixture+(int)$consumptionFixture>1) { throw new \InvalidArgumentException('Choose one fixture revision.'); }
+        $manifest=$consumptionFixture ? ConsumptionFixture::manifest() : ($productionFixture ? ProductionFixture::manifest() : ($incomeFixture ? IncomeFixture::manifest() : ($scoutFixture ? ScoutFixture::manifest() : ($rewardFixture ? RewardFixture::manifest() : ($empireFixture ? EmpireFixture::manifest() : R::synthetic())))));
         return DB::transaction(fn()=>$this->persist($manifest,'synthetic'),1);
     }
 
@@ -52,6 +53,7 @@ final class RulesetStore
             ScoutFixture::REVISION=>ScoutFixture::manifest(),
             IncomeFixture::REVISION=>IncomeFixture::manifest(),
             ProductionFixture::REVISION=>ProductionFixture::manifest(),
+            ConsumptionFixture::REVISION=>ConsumptionFixture::manifest(),
             R::synthetic()->revision=>R::synthetic(),
             default=>throw new \LogicException('Unknown synthetic revision.'),
         };

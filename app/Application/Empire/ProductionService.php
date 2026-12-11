@@ -8,6 +8,7 @@ use App\Domain\Empire\CheckedAmount as A;
 use App\Domain\Empire\IncomePolicy;
 use App\Domain\Empire\OrdinaryTurns;
 use App\Domain\Empire\ProductionFixture;
+use App\Domain\Empire\ConsumptionFixture;
 use App\Domain\Empire\ProductionPolicy;
 use App\Domain\Empire\RewardPolicy;
 use App\Domain\Rounds\RoundPolicy;
@@ -25,7 +26,8 @@ final class ProductionService
             $r=DB::table('rounds')->where('id',$round)->selectRaw('rounds.*, extract(epoch from starts_at)::bigint as starts, extract(epoch from ends_at)::bigint as ends')->sharedLock()->first();
             if (!$r || $r->ruleset_kind!=='synthetic') { return null; }
             $rule=DB::table('rulesets')->where('id',$r->ruleset_id)->first();
-            if (!$rule || $rule->revision!==ProductionFixture::REVISION || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
+            if (!$rule || !in_array($rule->revision,[ProductionFixture::REVISION,ConsumptionFixture::REVISION],true) || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
+            $consumptionEnabled=$rule->revision===ConsumptionFixture::REVISION;
             $account=$this->auth->currentAccount();
             if (!$account || !DB::table('round_registrations')->where('round_id',$round)->where('account_id',$account->id)->exists()) { return null; }
             $e=DB::table('empires')->where('round_id',$round)->where('account_id',$account->id)->lockForUpdate()->first();
@@ -33,7 +35,7 @@ final class ProductionService
             LedgerReader::verify($r,$e);
             $scope=fn(string $table)=>DB::table($table)->where('round_id',$round)->where('empire_id',$e->id);
             $prior=$scope('empire_production_receipts')->where('request_id',$request)->first();
-            if ($prior) { return (int)$prior->spent_turns===$turns && (int)$prior->requested_revision===$revision ? (array)$prior : null; }
+            if ($prior) { return (int)$prior->spent_turns===$turns && (int)$prior->requested_revision===$revision ? ConsumptionSettlement::result((array)$prior,$consumptionEnabled) : null; }
             foreach (['empire_reward_receipts','empire_scout_receipts'] as $table) {
                 if ($scope($table)->where('request_id',$request)->exists()) { return null; }
             }
@@ -65,8 +67,9 @@ final class ProductionService
             }
             if ($scope('empire_inventory')->where('resource_id','RES-006')->update(['quantity'=>$out['goods']])!==1) { throw new \LogicException('Production inventory update denied.'); }
             if (DB::table('empires')->where('round_id',$round)->where('id',$e->id)->where('revision',$e->revision)->update(['turns'=>$out['turns'],'cash_cents'=>$income['cash'],'revision'=>$next])!==1) { throw new \LogicException('Stale production revision.'); }
+            if ($consumptionEnabled) { ConsumptionSettlement::apply($round,(int)$e->id,(int)$event,(int)$stock['RES-003'],(int)$stock['RES-004'],$turns,$now); }
             LedgerReader::verify($r,DB::table('empires')->where('round_id',$round)->where('id',$e->id)->first());
-            return (array)$scope('empire_production_receipts')->where('event_id',$event)->first();
+            return ConsumptionSettlement::result((array)$scope('empire_production_receipts')->where('event_id',$event)->first(),$consumptionEnabled);
         },1);
     }
 

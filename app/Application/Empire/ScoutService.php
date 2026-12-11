@@ -10,6 +10,7 @@ use App\Domain\Empire\RewardPolicy;
 use App\Domain\Empire\ScoutFixture;
 use App\Domain\Empire\IncomeFixture;
 use App\Domain\Empire\ProductionFixture;
+use App\Domain\Empire\ConsumptionFixture;
 use App\Domain\Empire\IncomePolicy;
 use App\Domain\Empire\ScoutPolicy;
 use App\Domain\Rounds\RoundPolicy;
@@ -27,8 +28,9 @@ final class ScoutService
             $r=DB::table('rounds')->where('id',$round)->selectRaw('rounds.*, extract(epoch from starts_at)::bigint as starts, extract(epoch from ends_at)::bigint as ends')->sharedLock()->first();
             if (!$r || $r->ruleset_kind!=='synthetic') { return null; }
             $rule=DB::table('rulesets')->where('id',$r->ruleset_id)->first();
-            if (!$rule || !in_array($rule->revision,[ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION],true) || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
-            $incomeEnabled=in_array($rule->revision,[IncomeFixture::REVISION,ProductionFixture::REVISION],true);
+            if (!$rule || !in_array($rule->revision,[ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION],true) || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
+            $consumptionEnabled=$rule->revision===ConsumptionFixture::REVISION;
+            $incomeEnabled=in_array($rule->revision,[IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION],true);
             $account=$this->auth->currentAccount();
             if (!$account || !DB::table('round_registrations')->where('round_id',$round)->where('account_id',$account->id)->exists()) { return null; }
             $e=DB::table('empires')->where('round_id',$round)->where('account_id',$account->id)->lockForUpdate()->first();
@@ -37,7 +39,7 @@ final class ScoutService
             $scope=fn(string $table)=>DB::table($table)->where('round_id',$round)->where('empire_id',$e->id);
             $prior=$scope('empire_scout_receipts')->where('request_id',$request)->first();
             if ($prior) {
-                return $prior->district===$district && (int)$prior->spent_turns===$turns && (int)$prior->requested_revision===$revision ? $this->result($prior,$incomeEnabled) : null;
+                return $prior->district===$district && (int)$prior->spent_turns===$turns && (int)$prior->requested_revision===$revision ? ConsumptionSettlement::result($this->result($prior,$incomeEnabled),$consumptionEnabled) : null;
             }
             if ($scope('empire_reward_receipts')->where('request_id',$request)->exists()) { return null; }
             if ($scope('empire_production_receipts')->where('request_id',$request)->exists()) { return null; }
@@ -87,8 +89,9 @@ final class ScoutService
                 if (in_array($asset,['RES-003','RES-004'],true) && DB::table('empire_inventory')->where('round_id',$round)->where('empire_id',$e->id)->where('resource_id',$asset)->update(['quantity'=>$value])!==1) { throw new \LogicException('Inventory update denied.'); }
             }
             if (DB::table('empires')->where('round_id',$round)->where('id',$e->id)->where('revision',$e->revision)->update(['turns'=>$after['turns'],'cash_cents'=>$income['cash']??$e->cash_cents,'revision'=>$next])!==1) { throw new \LogicException('Stale scouting revision.'); }
+            if ($consumptionEnabled) { ConsumptionSettlement::apply($round,(int)$e->id,(int)$event,$before['RES-003'],$before['RES-004'],$turns,$now); }
             LedgerReader::verify($r,DB::table('empires')->where('round_id',$round)->where('id',$e->id)->first());
-            return $this->result(DB::table('empire_scout_receipts')->where('id',$receipt)->first(),$incomeEnabled);
+            return ConsumptionSettlement::result($this->result(DB::table('empire_scout_receipts')->where('id',$receipt)->first(),$incomeEnabled),$consumptionEnabled);
         },1);
     }
 

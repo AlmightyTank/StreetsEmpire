@@ -42,11 +42,17 @@ final class ConsumptionPolicy
             $flows[$asset]=self::flow($stock[$asset],$asset==='RES-007'?$preEnforcers:$preCrew,$turns,$carry[$asset]);
             $stock[$asset]=$flows[$asset]['stock_after'];
         }
+        return ['flows'=>$flows,'crew_before'=>$crewBefore,'enforcer_before'=>$enforcerBefore]+self::coverageScores($stock,$payout);
+    }
+
+    public static function coverageScores(array $stock,int $payout): array
+    {
+        if (!RewardPolicy::validPayout($payout)) { throw new \DomainException('Invalid payout.'); }
         $crew=$stock['RES-003']; $enforcers=$stock['RES-004'];
         $equipment=EmpireFixture::equipmentTotal($stock);
         $scores=['compensation'=>self::coverage($payout,self::REFERENCE_PAYOUT),'supplies'=>self::coverage($stock['RES-005'],$crew,10),'goods'=>self::coverage($stock['RES-006'],$crew)];
         $crewAfter=min($scores);
         $enforcerAfter=max(0,100-min(100,max(0,$enforcers-$stock['RES-007']))-min(100,max(0,$enforcers-$equipment)));
-        return ['flows'=>$flows,'crew_before'=>$crewBefore,'enforcer_before'=>$enforcerBefore,'crew_after'=>$crewAfter,'enforcer_after'=>$enforcerAfter,'scores'=>$scores];
+        return ['crew_after'=>$crewAfter,'enforcer_after'=>$enforcerAfter,'scores'=>$scores];
     }
 }

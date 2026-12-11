@@ -5,13 +5,14 @@ namespace App\Domain\Empire;
 /** Strict replay of the closed-development empire event formats, not a live resolver. */
 final class LedgerAudit
 {
-    public static function verify(int $start,int $end,array $state,array $stock,array $events,array $deltas,array $receipts,bool $rewards,array $scouts=[],bool $scouting=false,array $incomes=[],bool $incomeEnabled=false,array $productions=[],bool $productionEnabled=false,array $consumptions=[],bool $consumptionEnabled=false): void
+    public static function verify(int $start,int $end,array $state,array $stock,array $events,array $deltas,array $receipts,bool $rewards,array $scouts=[],bool $scouting=false,array $incomes=[],bool $incomeEnabled=false,array $productions=[],bool $productionEnabled=false,array $consumptions=[],bool $consumptionEnabled=false,array $departures=[],bool $retentionEnabled=false): void
     {
         self::need($start>=0 && $start<$end && $end<=OrdinaryTurns::MAX_EPOCH && count($events)>0,'schedule/events');
         $expected=EmpireFixture::STOCK;
         $amounts=['RES-001'=>10000,'RES-002'=>0]+$expected;
         $boundary=$start; $payout=35; $previousTime=$start; $previousKind='';
         $crewMorale=100; $enforcerMorale=100; $carry=['RES-005'=>0,'RES-006'=>0,'RES-007'=>0]; $pending=null;
+        $usedSlots=[]; $lastActivity=null;
         $usedRequests=[]; $usedLogins=[]; $poll=false;
         foreach ($events as $revision=>$event) {
             $id=$event['id']; $kind=$event['kind']; $now=$event['occurred_epoch'];
@@ -72,7 +73,20 @@ final class LedgerAudit
                     $wanted[$asset]=[$amounts[$asset],$flow['stock_after'],-$flow['used']];
                     $amounts[$asset]=$expected[$asset]=$flow['stock_after']; $carry[$asset]=$flow['carry_after'];
                 }
-                $crewMorale=$computed['crew_after']; $enforcerMorale=$computed['enforcer_after']; $pending=null;
+                $crewMorale=$computed['crew_after']; $enforcerMorale=$computed['enforcer_after']; $pending=null; $lastActivity=['id'=>$id,'now'=>$now];
+            } elseif ($kind==='depart') {
+                $q=$departures[$id]??null; unset($departures[$id]);
+                self::need($retentionEnabled && $consumptionEnabled && $receipt===null && $q!==null && $lastActivity!==null && $event['intervals']===0 && $event['discarded_turns']===0 && $event['boundary_after']===$boundary,'departure event');
+                $slot=RetentionPolicy::slot($start,$end,$now);
+                self::need(!isset($usedSlots[$slot]) && $q['checkpoint_slot']===$slot && $q['activity_event_id']===$lastActivity['id'] && RetentionPolicy::slot($start,$end,$lastActivity['now'])===$slot && $q['requested_revision']===$revision-1 && $q['result_revision']===$revision,'departure checkpoint');
+                $usedSlots[$slot]=true;
+                $out=RetentionPolicy::settle($expected,$payout,$crewMorale,$enforcerMorale);
+                self::need($q['payload']===$out,'departure receipt');
+                foreach (['RES-003'=>$out['crew_after'],'RES-004'=>$out['enforcers_after']] as $asset=>$value) {
+                    $wanted[$asset]=[$amounts[$asset],$value,$value-$amounts[$asset]];
+                    $amounts[$asset]=$expected[$asset]=$value;
+                }
+                $crewMorale=$out['crew_morale_after']; $enforcerMorale=$out['enforcer_morale_after'];
             } else {
                 $type=match($kind) {'reward_inactivity'=>'inactivity','reward_poll'=>'poll','payout_preference'=>'payout',default=>throw new \DomainException('Unknown event.')};
                 self::need($rewards && $receipt!==null && $event['intervals']===0 && $event['discarded_turns']===0 && $event['boundary_after']===$boundary,'reward event');
@@ -102,7 +116,7 @@ final class LedgerAudit
             $previousKind=$kind; $previousTime=$now;
         }
         ksort($stock); ksort($expected);
-        self::need($deltas===[] && $receipts===[] && $scouts===[] && $incomes===[] && $productions===[] && $consumptions===[] && $pending===null && $stock===$expected,'orphan ledger/inventory');
+        self::need($deltas===[] && $receipts===[] && $scouts===[] && $incomes===[] && $productions===[] && $consumptions===[] && $departures===[] && $pending===null && $stock===$expected,'orphan ledger/inventory');
         self::need($state['revision']===count($events)-1 && $state['cash_cents']===$amounts['RES-001'] && $state['turns']===$amounts['RES-002'] && $state['turn_boundary']===$boundary && $state['payout_percent']===$payout,'snapshot mismatch');
         self::need($state['city_id']==='CITY-001' && $state['crew_morale']===$crewMorale && $state['enforcer_morale']===$enforcerMorale,'fixture identity');
     }

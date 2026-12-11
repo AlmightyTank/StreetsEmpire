@@ -54,4 +54,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.4B opponent discovery and eligibility](v0.4B-opponent-discovery.md)
 - [v0.4C abstract skirmish resolution](v0.4C-skirmish-resolution.md)
 - [v0.4D equipment and vehicle participation](v0.4D-participation.md)
-Next: v0.4E encounter history and counterattack reference; runtime acceptance remains mandatory before merge or release.
+- [v0.4E counterattack and encounter history](v0.4E-encounter-history.md)
+Next: v0.4F competition integration and acceptance; runtime acceptance remains mandatory before merge or release.

@@ -47,4 +47,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.3A resource catalog and store foundation](v0.3A-resource-catalog.md)
 - [v0.3B resource purchasing](v0.3B-resource-purchasing.md)
 - [v0.3C resource selling](v0.3C-resource-selling.md)
-Next: v0.3D equipment and vehicle inventory; runtime acceptance remains mandatory before merge or release.
+- [v0.3D equipment and vehicle inventory](v0.3D-equipment-vehicle-inventory.md)
+Next: v0.3E net worth and asset valuation; runtime acceptance remains mandatory before merge or release.

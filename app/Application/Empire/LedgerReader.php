@@ -5,6 +5,7 @@ namespace App\Application\Empire;
 use App\Domain\Empire\LedgerAudit;
 use App\Domain\Empire\RewardFixture;
 use App\Domain\Empire\RewardPolicy;
+use App\Domain\Empire\ScoutFixture;
 use Illuminate\Support\Facades\DB;
 
 /** Must be called under round/account/empire transaction locks. Synthetic only. */
@@ -14,7 +15,7 @@ final class LedgerReader
     {
         if (DB::transactionLevel()<1 || (int)$empire->round_id!==(int)$round->id) { throw new \LogicException('Ledger scope or transaction mismatch.'); }
         $scope=fn(string $table)=>DB::table($table)->where('round_id',$round->id)->where('empire_id',$empire->id);
-        $stock=[]; $events=[]; $deltas=[]; $receipts=[];
+        $stock=[]; $events=[]; $deltas=[]; $receipts=[]; $scouts=[];
         foreach ($scope('empire_inventory')->get() as $r) { $stock[$r->resource_id]=(int)$r->quantity; }
         foreach ($scope('empire_events')->orderBy('revision')->get() as $r) {
             $events[]=self::numbers((array)$r,['id','revision','occurred_epoch','boundary_before','boundary_after','intervals','discarded_turns']);
@@ -32,9 +33,13 @@ final class LedgerReader
             }
             $receipts[(int)$r->event_id]=$q;
         }
+        foreach ($scope('empire_scout_receipts')->get() as $r) {
+            $scouts[(int)$r->event_id]=self::numbers((array)$r,['requested_revision','result_revision','occurred_epoch','spent_turns','crew_recruited','enforcers_recruited']);
+        }
         $state=self::numbers((array)$empire,['revision','cash_cents','turns','turn_boundary','payout_percent','crew_morale','enforcer_morale']);
-        $rewards=DB::table('rulesets')->where('id',$round->ruleset_id)->value('revision')===RewardFixture::REVISION;
-        LedgerAudit::verify((int)$round->starts,(int)$round->ends,$state,$stock,$events,$deltas,$receipts,$rewards);
+        $revision=DB::table('rulesets')->where('id',$round->ruleset_id)->value('revision');
+        $rewards=in_array($revision,[RewardFixture::REVISION,ScoutFixture::REVISION],true);
+        LedgerAudit::verify((int)$round->starts,(int)$round->ends,$state,$stock,$events,$deltas,$receipts,$rewards,$scouts,$revision===ScoutFixture::REVISION);
     }
 
     private static function numbers(array $row,array $keys): array

@@ -5,7 +5,7 @@ namespace App\Domain\Empire;
 /** Strict replay of the closed-development empire event formats, not a live resolver. */
 final class LedgerAudit
 {
-    public static function verify(int $start,int $end,array $state,array $stock,array $events,array $deltas,array $receipts,bool $rewards): void
+    public static function verify(int $start,int $end,array $state,array $stock,array $events,array $deltas,array $receipts,bool $rewards,array $scouts=[],bool $scouting=false): void
     {
         self::need($start>=0 && $start<$end && $end<=OrdinaryTurns::MAX_EPOCH && count($events)>0,'schedule/events');
         $expected=EmpireFixture::STOCK;
@@ -26,6 +26,19 @@ final class LedgerAudit
                 self::need($receipt===null && $next['intervals']>0 && $event['intervals']===$next['intervals'] && $event['discarded_turns']===$next['discarded'] && $event['boundary_after']===$next['boundary'],'ordinary event');
                 $wanted['RES-002']=[$amounts['RES-002'],$next['balance'],$next['granted']];
                 $amounts['RES-002']=$next['balance']; $boundary=$next['boundary'];
+            } elseif ($kind==='scout') {
+                self::need($scouting && $receipt===null && $event['intervals']===0 && $event['discarded_turns']===0 && $event['boundary_after']===$boundary,'scout event');
+                $q=$scouts[$id]??null; unset($scouts[$id]);
+                self::need($q!==null && RewardPolicy::validRequest($q['request_id']) && !isset($usedRequests[$q['request_id']]) && $q['result_revision']===$revision && $q['occurred_epoch']===$now && ($q['requested_revision']===$revision-1 || ($q['requested_revision']===$revision-2 && $previousKind==='ordinary_turns')),'scout receipt');
+                $usedRequests[$q['request_id']]=true;
+                $draw=ScoutPolicy::recruit($q['district'],$q['spent_turns'],$q['seed']);
+                $after=ScoutPolicy::settle($amounts['RES-002'],$amounts['RES-003'],$amounts['RES-004'],$q['spent_turns'],$draw);
+                self::need($q['crew_recruited']===$draw['crew'] && $q['enforcers_recruited']===$draw['enforcers'],'scout random replay');
+                foreach (['RES-002'=>'turns','RES-003'=>'crew','RES-004'=>'enforcers'] as $asset=>$key) {
+                    $wanted[$asset]=[$amounts[$asset],$after[$key],$after[$key]-$amounts[$asset]];
+                    $amounts[$asset]=$after[$key];
+                }
+                $expected['RES-003']=$after['crew']; $expected['RES-004']=$after['enforcers'];
             } else {
                 $type=match($kind) {'reward_inactivity'=>'inactivity','reward_poll'=>'poll','payout_preference'=>'payout',default=>throw new \DomainException('Unknown event.')};
                 self::need($rewards && $receipt!==null && $event['intervals']===0 && $event['discarded_turns']===0 && $event['boundary_after']===$boundary,'reward event');
@@ -54,7 +67,7 @@ final class LedgerAudit
             $previousKind=$kind; $previousTime=$now;
         }
         ksort($stock); ksort($expected);
-        self::need($deltas===[] && $receipts===[] && $stock===$expected,'orphan ledger/inventory');
+        self::need($deltas===[] && $receipts===[] && $scouts===[] && $stock===$expected,'orphan ledger/inventory');
         self::need($state['revision']===count($events)-1 && $state['cash_cents']===$amounts['RES-001'] && $state['turns']===$amounts['RES-002'] && $state['turn_boundary']===$boundary && $state['payout_percent']===$payout,'snapshot mismatch');
         self::need($state['city_id']==='CITY-001' && $state['crew_morale']===100 && $state['enforcer_morale']===100,'fixture identity');
     }

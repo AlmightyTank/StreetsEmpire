@@ -19,7 +19,7 @@ final class DatabaseFoundationTest extends TestCase
         self::assertNotEmpty($before);
         $this->artisan('migrate', ['--force'=>true])->assertExitCode(0);
         self::assertEquals($before, DB::table('migrations')->orderBy('id')->get()->toArray());
-        foreach (['sessions','cache','cache_locks','jobs','failed_jobs','accounts','account_sessions','account_login_buckets','rulesets','rule_approvals','rounds','round_registrations','empires','empire_inventory','empire_events','empire_asset_deltas','synthetic_login_events','empire_reward_receipts'] as $table) {
+        foreach (['sessions','cache','cache_locks','jobs','failed_jobs','accounts','account_sessions','account_login_buckets','rulesets','rule_approvals','rounds','round_registrations','empires','empire_inventory','empire_events','empire_asset_deltas','synthetic_login_events','empire_reward_receipts','empire_scout_receipts'] as $table) {
             self::assertTrue(Schema::hasTable($table));
         }
         $this->get('/ready')->assertOk()->assertJson(['status'=>'ready','gameplay'=>'disabled']);

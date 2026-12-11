@@ -5,6 +5,7 @@ use App\Domain\Rules\CanonicalJson as C;
 use App\Domain\Rules\RulesetRevision as R;
 use App\Domain\Empire\EmpireFixture;
 use App\Domain\Empire\RewardFixture;
+use App\Domain\Empire\ScoutFixture;
 use Illuminate\Support\Facades\DB;
 
 final class RulesetStore
@@ -31,11 +32,11 @@ final class RulesetStore
         },1);
     }
 
-    public function synthetic(bool $empireFixture=false,bool $rewardFixture=false): int
+    public function synthetic(bool $empireFixture=false,bool $rewardFixture=false,bool $scoutFixture=false): int
     {
         $this->requireTestDatabase();
-        if ($empireFixture && $rewardFixture) { throw new \InvalidArgumentException('Choose one fixture revision.'); }
-        $manifest=$rewardFixture ? RewardFixture::manifest() : ($empireFixture ? EmpireFixture::manifest() : R::synthetic());
+        if ((int)$empireFixture+(int)$rewardFixture+(int)$scoutFixture>1) { throw new \InvalidArgumentException('Choose one fixture revision.'); }
+        $manifest=$scoutFixture ? ScoutFixture::manifest() : ($rewardFixture ? RewardFixture::manifest() : ($empireFixture ? EmpireFixture::manifest() : R::synthetic()));
         return DB::transaction(fn()=>$this->persist($manifest,'synthetic'),1);
     }
 
@@ -46,6 +47,7 @@ final class RulesetStore
         $manifest=match($row?->revision) {
             EmpireFixture::REVISION=>EmpireFixture::manifest(),
             RewardFixture::REVISION=>RewardFixture::manifest(),
+            ScoutFixture::REVISION=>ScoutFixture::manifest(),
             R::synthetic()->revision=>R::synthetic(),
             default=>throw new \LogicException('Unknown synthetic revision.'),
         };

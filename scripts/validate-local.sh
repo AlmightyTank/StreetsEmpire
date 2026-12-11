@@ -37,6 +37,7 @@ docker compose run --rm --no-deps app php scripts/offline-catalog-check.php
 docker compose run --rm --no-deps app php scripts/offline-purchase-check.php
 docker compose run --rm --no-deps app php scripts/offline-sale-check.php
 docker compose run --rm --no-deps app php scripts/offline-equipment-check.php
+docker compose run --rm --no-deps app php scripts/offline-valuation-check.php
 docker compose run --rm --no-deps app php -l artisan
 docker compose run --rm --no-deps app sh -c 'find app bootstrap config database routes tests scripts public -type f -name "*.php" ! -name "*.blade.php" -exec php -l {} +'
 docker compose --profile test up -d --wait test-db

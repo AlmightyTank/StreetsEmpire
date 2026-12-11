@@ -22,7 +22,7 @@ final class EmpireService
             $r=$this->round($roundId);
             if (!$r || !$this->eligible($roundId,$accountId)) { return null; }
             $existing=DB::table('empires')->where('round_id',$roundId)->where('account_id',$accountId)->lockForUpdate()->first();
-            if ($existing) { return (int)$existing->id; }
+            if ($existing) { LedgerReader::verify($r,$existing); return (int)$existing->id; }
             $now=$this->clock();
             if (!P::actionWindow($r->state,$now,(int)$r->starts,(int)$r->ends)) { return null; }
             $f=F::manifest()->initial;
@@ -38,6 +38,7 @@ final class EmpireService
                 DB::table('empire_inventory')->insert(['round_id'=>$roundId,'empire_id'=>$id,'resource_id'=>$resource,'quantity'=>$quantity]);
                 $this->delta($roundId,$id,$event,$resource,0,$quantity);
             }
+            LedgerReader::verify($r,DB::table('empires')->where('id',$id)->where('round_id',$roundId)->first());
             return $id;
         },1);
     }
@@ -52,6 +53,7 @@ final class EmpireService
             $e=DB::table('empires')->where('round_id',$roundId)->where('account_id',$accountId)->lockForUpdate()->first();
             $now=$this->clock();
             if (!$e || (int)$e->revision!==$expectedRevision || !P::actionWindow($r->state,$now,(int)$r->starts,(int)$r->ends)) { return null; }
+            LedgerReader::verify($r,$e);
             $old=(int)$e->turn_boundary;
             if ($old<(int)$r->starts || $old>=(int)$r->ends || ($old-(int)$r->starts)%T::INTERVAL!==0) {
                 throw new \LogicException('Invalid ordinary boundary.');
@@ -59,11 +61,12 @@ final class EmpireService
             $next=T::reconcile((int)$e->turns,$old,$now);
             if ($next['intervals']===0) { return $next+['revision'=>(int)$e->revision]; }
             $revision=A::add((int)$e->revision,1);
+            $event=$this->event($roundId,(int)$e->id,$revision,'ordinary_turns',$now,$old,$next['boundary'],$next['intervals'],$next['discarded']);
+            $this->delta($roundId,(int)$e->id,$event,'RES-002',(int)$e->turns,$next['balance']);
             $updated=DB::table('empires')->where('round_id',$roundId)->where('id',$e->id)->where('revision',$expectedRevision)
                 ->update(['turns'=>$next['balance'],'turn_boundary'=>$next['boundary'],'revision'=>$revision]);
             if ($updated!==1) { throw new \LogicException('Stale empire revision.'); }
-            $event=$this->event($roundId,(int)$e->id,$revision,'ordinary_turns',$now,$old,$next['boundary'],$next['intervals'],$next['discarded']);
-            $this->delta($roundId,(int)$e->id,$event,'RES-002',(int)$e->turns,$next['balance']);
+            LedgerReader::verify($r,DB::table('empires')->where('round_id',$roundId)->where('id',$e->id)->first());
             return $next+['revision'=>$revision];
         },1);
     }

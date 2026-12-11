@@ -23,6 +23,7 @@ docker compose run --rm --no-deps app php scripts/offline-identity-check.php
 docker compose run --rm --no-deps app php scripts/offline-round-check.php
 docker compose run --rm --no-deps app php scripts/offline-empire-check.php
 docker compose run --rm --no-deps app php scripts/offline-reward-check.php
+docker compose run --rm --no-deps app php scripts/offline-core-check.php
 docker compose run --rm --no-deps app php -l artisan
 docker compose run --rm --no-deps app sh -c 'find app bootstrap config database routes tests scripts public -type f -name "*.php" ! -name "*.blade.php" -exec php -l {} +'
 docker compose --profile test up -d --wait test-db

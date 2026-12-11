@@ -1,0 +1,66 @@
+<?php
+declare(strict_types=1);
+namespace App\Domain\Empire;
+
+/** Strict replay of the closed-development empire event formats, not a live resolver. */
+final class LedgerAudit
+{
+    public static function verify(int $start,int $end,array $state,array $stock,array $events,array $deltas,array $receipts,bool $rewards): void
+    {
+        self::need($start>=0 && $start<$end && $end<=OrdinaryTurns::MAX_EPOCH && count($events)>0,'schedule/events');
+        $expected=EmpireFixture::STOCK;
+        $amounts=['RES-001'=>10000,'RES-002'=>0]+$expected;
+        $boundary=$start; $payout=35; $previousTime=$start; $previousKind='';
+        $usedRequests=[]; $usedLogins=[]; $poll=false;
+        foreach ($events as $revision=>$event) {
+            $id=$event['id']; $kind=$event['kind']; $now=$event['occurred_epoch'];
+            self::need($event['revision']===$revision && $now>=$previousTime && $now<$end && $event['boundary_before']===$boundary,'event order/time');
+            $changes=$deltas[$id]??[]; $receipt=$receipts[$id]??null;
+            unset($deltas[$id],$receipts[$id]);
+            $wanted=[];
+            if ($revision===0) {
+                self::need($kind==='initialize' && $receipt===null && $event['intervals']===0 && $event['discarded_turns']===0 && $event['boundary_after']===$boundary,'initial event');
+                foreach ($amounts as $asset=>$quantity) { $wanted[$asset]=[0,$quantity,$quantity]; }
+            } elseif ($kind==='ordinary_turns') {
+                $next=OrdinaryTurns::reconcile($amounts['RES-002'],$boundary,$now);
+                self::need($receipt===null && $next['intervals']>0 && $event['intervals']===$next['intervals'] && $event['discarded_turns']===$next['discarded'] && $event['boundary_after']===$next['boundary'],'ordinary event');
+                $wanted['RES-002']=[$amounts['RES-002'],$next['balance'],$next['granted']];
+                $amounts['RES-002']=$next['balance']; $boundary=$next['boundary'];
+            } else {
+                $type=match($kind) {'reward_inactivity'=>'inactivity','reward_poll'=>'poll','payout_preference'=>'payout',default=>throw new \DomainException('Unknown event.')};
+                self::need($rewards && $receipt!==null && $event['intervals']===0 && $event['discarded_turns']===0 && $event['boundary_after']===$boundary,'reward event');
+                $request=$receipt['request_id']; $base=$receipt['requested_revision'];
+                self::need(RewardPolicy::validRequest($request) && !isset($usedRequests[$request]) && $receipt['kind']===$type && $receipt['result_revision']===$revision && $receipt['occurred_epoch']===$now && ($base===$revision-1 || ($base===$revision-2 && $previousKind==='ordinary_turns')),'receipt identity');
+                $usedRequests[$request]=true;
+                self::need($receipt['turn_before']===$amounts['RES-002'] && $receipt['payout_before']===$payout,'receipt before');
+                if ($type==='payout') {
+                    self::need($receipt['login_event_id']===null && $receipt['eligible_epoch']===$now && RewardPolicy::validPayout($receipt['payout_after']) && $receipt['payload']===(string)$receipt['payout_after'],'payout receipt');
+                    $payout=$receipt['payout_after']; $g=['nominal'=>0,'granted'=>0,'discarded'=>0,'balance'=>$amounts['RES-002']];
+                } else {
+                    if ($type==='poll') {
+                        self::need(!$poll && $receipt['login_event_id']===null && $receipt['eligible_epoch']===$now && RewardPolicy::validChoice($receipt['payload']),'poll receipt'); $poll=true;
+                    } else {
+                        $login=$receipt['login_event_id'];
+                        self::need(is_int($login) && $login>0 && !isset($usedLogins[$login]) && $receipt['payload']==='' && $receipt['eligible_epoch']>=$start && $receipt['eligible_epoch']<=$now,'inactivity receipt'); $usedLogins[$login]=true;
+                    }
+                    $g=RewardPolicy::grant($amounts['RES-002'],$type);
+                    $wanted['RES-002']=[$amounts['RES-002'],$g['balance'],$g['granted']];
+                    $amounts['RES-002']=$g['balance'];
+                }
+                self::need($receipt['payout_after']===$payout && $receipt['turn_after']===$g['balance'] && $receipt['nominal']===$g['nominal'] && $receipt['granted']===$g['granted'] && $receipt['discarded']===$g['discarded'],'receipt arithmetic');
+            }
+            ksort($wanted); ksort($changes);
+            self::need($wanted===$changes,'asset delta mismatch');
+            $previousKind=$kind; $previousTime=$now;
+        }
+        ksort($stock); ksort($expected);
+        self::need($deltas===[] && $receipts===[] && $stock===$expected,'orphan ledger/inventory');
+        self::need($state['revision']===count($events)-1 && $state['cash_cents']===$amounts['RES-001'] && $state['turns']===$amounts['RES-002'] && $state['turn_boundary']===$boundary && $state['payout_percent']===$payout,'snapshot mismatch');
+        self::need($state['city_id']==='CITY-001' && $state['crew_morale']===100 && $state['enforcer_morale']===100,'fixture identity');
+    }
+
+    private static function need(bool $condition,string $reason): void
+    {
+        if (!$condition) { throw new \DomainException('Empire ledger rejected: '.$reason); }
+    }
+}

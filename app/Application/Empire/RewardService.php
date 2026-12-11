@@ -46,6 +46,7 @@ final class RewardService
             if (!$account || !DB::table('round_registrations')->where('round_id',$round)->where('account_id',$account->id)->exists()) { return null; }
             $e=DB::table('empires')->where('round_id',$round)->where('account_id',$account->id)->lockForUpdate()->first();
             if (!$e) { return null; }
+            LedgerReader::verify($r,$e);
             $prior=DB::table('empire_reward_receipts')->where('round_id',$round)->where('empire_id',$e->id)->where('request_id',$request)->first();
             if ($prior) {
                 return $prior->kind===$kind && $prior->payload===$payload && (int)$prior->requested_revision===$revision
@@ -94,6 +95,7 @@ final class RewardService
             ]);
             if (DB::table('empires')->where('round_id',$round)->where('id',$e->id)->where('revision',$e->revision)
                 ->update(['turns'=>$g['balance'],'payout_percent'=>$newPayout,'revision'=>$next])!==1) { throw new \LogicException('Stale reward revision.'); }
+            LedgerReader::verify($r,DB::table('empires')->where('round_id',$round)->where('id',$e->id)->first());
             return (array)DB::table('empire_reward_receipts')->where('id',$receipt)->first();
         },1);
     }

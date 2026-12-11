@@ -1,0 +1,45 @@
+<?php
+declare(strict_types=1);
+namespace App\Application\Empire;
+
+use App\Domain\Empire\LedgerAudit;
+use App\Domain\Empire\RewardFixture;
+use App\Domain\Empire\RewardPolicy;
+use Illuminate\Support\Facades\DB;
+
+/** Must be called under round/account/empire transaction locks. Synthetic only. */
+final class LedgerReader
+{
+    public static function verify(object $round,object $empire): void
+    {
+        if (DB::transactionLevel()<1 || (int)$empire->round_id!==(int)$round->id) { throw new \LogicException('Ledger scope or transaction mismatch.'); }
+        $scope=fn(string $table)=>DB::table($table)->where('round_id',$round->id)->where('empire_id',$empire->id);
+        $stock=[]; $events=[]; $deltas=[]; $receipts=[];
+        foreach ($scope('empire_inventory')->get() as $r) { $stock[$r->resource_id]=(int)$r->quantity; }
+        foreach ($scope('empire_events')->orderBy('revision')->get() as $r) {
+            $events[]=self::numbers((array)$r,['id','revision','occurred_epoch','boundary_before','boundary_after','intervals','discarded_turns']);
+        }
+        foreach ($scope('empire_asset_deltas')->get() as $r) {
+            $deltas[(int)$r->event_id][$r->asset_id]=[(int)$r->before_amount,(int)$r->after_amount,(int)$r->delta];
+        }
+        foreach ($scope('empire_reward_receipts')->get() as $r) {
+            $q=self::numbers((array)$r,['requested_revision','result_revision','occurred_epoch','eligible_epoch','login_event_id','turn_before','turn_after','nominal','granted','discarded','payout_before','payout_after']);
+            if ($q['kind']==='inactivity') {
+                $login=DB::table('synthetic_login_events')->where('id',$q['login_event_id'])->where('account_id',$empire->account_id)->first();
+                if (!$login || (int)$login->login_epoch!==$q['eligible_epoch'] || !RewardPolicy::inactive($login->previous_login_epoch===null?null:(int)$login->previous_login_epoch,(int)$login->login_epoch,$q['occurred_epoch'],(int)$round->starts,(int)$round->ends)) {
+                    throw new \DomainException('Invalid historical login evidence.');
+                }
+            }
+            $receipts[(int)$r->event_id]=$q;
+        }
+        $state=self::numbers((array)$empire,['revision','cash_cents','turns','turn_boundary','payout_percent','crew_morale','enforcer_morale']);
+        $rewards=DB::table('rulesets')->where('id',$round->ruleset_id)->value('revision')===RewardFixture::REVISION;
+        LedgerAudit::verify((int)$round->starts,(int)$round->ends,$state,$stock,$events,$deltas,$receipts,$rewards);
+    }
+
+    private static function numbers(array $row,array $keys): array
+    {
+        foreach ($keys as $key) { if ($row[$key]!==null) { $row[$key]=(int)$row[$key]; } }
+        return $row;
+    }
+}

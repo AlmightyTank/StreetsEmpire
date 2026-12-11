@@ -82,7 +82,21 @@ final class RewardFoundationTest extends TestCase
         self::assertSame(3,DB::table('empire_reward_receipts')->where('empire_id',$id)->count());
         $this->denied(fn()=>DB::table('empire_reward_receipts')->where('id',$v['id'])->delete());
         $this->denied(fn()=>DB::table('empires')->where('id',$id)->update(['turns'=>99,'revision'=>4]));
+        // Force a database failure after the reward event and receipt have been inserted.
+        DB::unprepared("CREATE FUNCTION se_test_reward_failure() RETURNS trigger LANGUAGE plpgsql AS \$\$ BEGIN RAISE EXCEPTION 'Injected rollback'; END; \$\$; CREATE TRIGGER zz_test_reward_failure BEFORE UPDATE ON empires FOR EACH ROW EXECUTE FUNCTION se_test_reward_failure()");
+        $this->denied(fn()=>$rewards->payout($round,3,'rollback-request-01',50));
+        self::assertSame(3,DB::table('empire_reward_receipts')->where('empire_id',$id)->count());
+        self::assertSame(4,DB::table('empire_events')->where('empire_id',$id)->count());
+        self::assertSame(40,(int)DB::table('empires')->where('id',$id)->value('payout_percent'));
+        DB::unprepared('DROP TRIGGER zz_test_reward_failure ON empires; DROP FUNCTION se_test_reward_failure()');
+        $retry=$rewards->payout($round,3,'rollback-request-01',50);
+        self::assertNotNull($retry);
+        self::assertSame(50,(int)$retry['payout_after']);
+        self::assertEquals($retry,$rewards->payout($round,3,'rollback-request-01',50));
+        // Another round with the same account has no reservation/empire.
+        $other=$rounds->scheduleSynthetic($now-30,$start,$start,$start+3600,2,false,true);
+        self::assertNull($rewards->payout($other,4,'rollback-request-01',50));
         $auth->logout();
-        self::assertNull($rewards->payout($round,3,'payout-request-002',50));
+        self::assertNull($rewards->payout($round,4,'payout-request-002',50));
     }
 }

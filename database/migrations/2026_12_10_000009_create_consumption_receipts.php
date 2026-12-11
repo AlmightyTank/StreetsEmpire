@@ -52,7 +52,7 @@ BEGIN
  FOREACH asset IN ARRAY ARRAY['RES-005','RES-006','RES-007'] LOOP
   f:=v->'flows'->asset; pop:=CASE WHEN asset='RES-007' THEN nenf ELSE ncrew END;
   cb:=coalesce((prior->'flows'->asset->>'carry_after')::numeric,0);
-  total:=pop*spent*10+cb; demand:=floor(total/100); ca:=mod(total,100);
+  total:=pop*spent*10+cb; demand:=div(total,100); ca:=mod(total,100);
   SELECT * INTO d FROM empire_asset_deltas WHERE round_id=rid AND empire_id=eid AND event_id=ev.id AND asset_id=asset;
   IF NOT FOUND THEN RAISE EXCEPTION 'Consumption delta missing'; END IF;
   stock_before:=d.before_amount; stock_after:=d.after_amount; used:=least(stock_before,demand);
@@ -71,9 +71,9 @@ BEGIN
  SELECT quantity INTO beverages FROM empire_inventory WHERE round_id=rid AND empire_id=eid AND resource_id='RES-007';
  SELECT sum(quantity::numeric) INTO eq FROM empire_inventory WHERE round_id=rid AND empire_id=eid AND resource_id IN ('RES-010','RES-011','RES-012','RES-013');
  IF postc IS NULL OR poste IS NULL OR supplies IS NULL OR goods IS NULL OR beverages IS NULL OR eq IS NULL THEN RAISE EXCEPTION 'Coverage stock missing'; END IF;
- comp:=least(100,floor(pay::numeric*100/35));
- cov_s:=CASE WHEN postc=0 THEN 100 ELSE least(100,floor(supplies*10/postc)) END;
- cov_g:=CASE WHEN postc=0 THEN 100 ELSE least(100,floor(goods*100/postc)) END;
+ comp:=least(100,div(pay::numeric*100,35));
+ cov_s:=CASE WHEN postc=0 THEN 100 ELSE least(100,div(supplies*10,postc)) END;
+ cov_g:=CASE WHEN postc=0 THEN 100 ELSE least(100,div(goods*100,postc)) END;
  IF new_c<>least(comp,cov_s,cov_g) OR new_e<>greatest(0,100-greatest(0,poste-beverages)-greatest(0,poste-eq))
     OR (v->'scores'->>'compensation')::numeric IS DISTINCT FROM comp
     OR (v->'scores'->>'supplies')::numeric IS DISTINCT FROM cov_s OR (v->'scores'->>'goods')::numeric IS DISTINCT FROM cov_g

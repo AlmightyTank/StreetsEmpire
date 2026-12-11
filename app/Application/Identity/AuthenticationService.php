@@ -64,6 +64,17 @@ final class AuthenticationService
                     'session_hash'=>$this->sessionHash($guard),'account_id'=>$account->id,
                     'credential_version'=>$account->credential_version,'issued_at'=>$now,'last_seen_at'=>$now,
                 ]);
+                // Successful login evidence, never the session inactivity timestamp.
+                // Only the disposable test stack records synthetic reward eligibility.
+                if (app()->environment('testing') && config('database.connections.pgsql.host')==='test-db'
+                    && DB::selectOne('select current_database() as name')->name==='streetsempire_test') {
+                    $prior=DB::table('synthetic_login_events')->where('account_id',$account->id)->orderByDesc('id')->first();
+                    if ($prior && (int)$prior->login_epoch>$now) { throw new \LogicException('Login clock regressed.'); }
+                    DB::table('synthetic_login_events')->insert([
+                        'account_id'=>$account->id,'session_hash'=>$this->sessionHash($guard),
+                        'login_epoch'=>$now,'previous_login_epoch'=>$prior ? (int)$prior->login_epoch : null,
+                    ]);
+                }
                 return true;
             },1);
         } catch (\Throwable $e) {

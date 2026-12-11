@@ -17,7 +17,8 @@ final class ReadinessController
                 && Schema::hasTable('rulesets') && Schema::hasTable('rule_approvals')
                 && Schema::hasTable('rounds') && Schema::hasTable('round_registrations')
                 && Schema::hasTable('empires') && Schema::hasTable('empire_inventory')
-                && Schema::hasTable('empire_events') && Schema::hasTable('empire_asset_deltas');
+                && Schema::hasTable('empire_events') && Schema::hasTable('empire_asset_deltas')
+                && Schema::hasTable('synthetic_login_events') && Schema::hasTable('empire_reward_receipts');
         } catch (Throwable) {
             $ready = false;
         }

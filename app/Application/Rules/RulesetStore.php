@@ -4,6 +4,7 @@ namespace App\Application\Rules;
 use App\Domain\Rules\CanonicalJson as C;
 use App\Domain\Rules\RulesetRevision as R;
 use App\Domain\Empire\EmpireFixture;
+use App\Domain\Empire\RewardFixture;
 use Illuminate\Support\Facades\DB;
 
 final class RulesetStore
@@ -30,10 +31,12 @@ final class RulesetStore
         },1);
     }
 
-    public function synthetic(bool $empireFixture=false): int
+    public function synthetic(bool $empireFixture=false,bool $rewardFixture=false): int
     {
         $this->requireTestDatabase();
-        return DB::transaction(fn()=>$this->persist($empireFixture ? EmpireFixture::manifest() : R::synthetic(),'synthetic'),1);
+        if ($empireFixture && $rewardFixture) { throw new \InvalidArgumentException('Choose one fixture revision.'); }
+        $manifest=$rewardFixture ? RewardFixture::manifest() : ($empireFixture ? EmpireFixture::manifest() : R::synthetic());
+        return DB::transaction(fn()=>$this->persist($manifest,'synthetic'),1);
     }
 
     public function verifiedSynthetic(int $id): string
@@ -42,6 +45,7 @@ final class RulesetStore
         $row=DB::table('rulesets')->where('id',$id)->first();
         $manifest=match($row?->revision) {
             EmpireFixture::REVISION=>EmpireFixture::manifest(),
+            RewardFixture::REVISION=>RewardFixture::manifest(),
             R::synthetic()->revision=>R::synthetic(),
             default=>throw new \LogicException('Unknown synthetic revision.'),
         };

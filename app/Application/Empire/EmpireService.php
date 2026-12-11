@@ -5,6 +5,7 @@ namespace App\Application\Empire;
 use App\Application\Rules\RulesetStore;
 use App\Domain\Empire\CheckedAmount as A;
 use App\Domain\Empire\EmpireFixture as F;
+use App\Domain\Empire\RewardFixture;
 use App\Domain\Empire\OrdinaryTurns as T;
 use App\Domain\Rounds\RoundPolicy as P;
 use Illuminate\Support\Facades\DB;
@@ -72,7 +73,7 @@ final class EmpireService
         $r=DB::table('rounds')->where('id',$id)->selectRaw('rounds.*, extract(epoch from starts_at)::bigint as starts, extract(epoch from ends_at)::bigint as ends')->sharedLock()->first();
         if (!$r) { return null; }
         $rule=DB::table('rulesets')->where('id',$r->ruleset_id)->first();
-        if (!$rule || $rule->revision!==F::REVISION || $r->ruleset_kind!=='synthetic'
+        if (!$rule || !in_array($rule->revision,[F::REVISION,RewardFixture::REVISION],true) || $r->ruleset_kind!=='synthetic'
             || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) {
             return null;
         }

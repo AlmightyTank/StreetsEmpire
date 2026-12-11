@@ -20,6 +20,7 @@ docker compose run --rm --no-deps app composer audit --locked
 docker compose run --rm --no-deps app php -r 'require "vendor/autoload.php"; if (PHP_VERSION !== "8.5.13" || PHP_INT_SIZE !== 8 || Illuminate\Foundation\Application::VERSION !== "13.46.0") {fwrite(STDERR, "Runtime version mismatch\n"); exit(1);} echo "Target PHP and Laravel verified\n";'
 docker compose run --rm --no-deps app php scripts/offline-check.php
 docker compose run --rm --no-deps app php scripts/offline-identity-check.php
+docker compose run --rm --no-deps app php scripts/offline-round-check.php
 docker compose run --rm --no-deps app php -l artisan
 docker compose run --rm --no-deps app sh -c 'find app bootstrap config database routes tests scripts public -type f -name "*.php" ! -name "*.blade.php" -exec php -l {} +'
 docker compose --profile test up -d --wait test-db

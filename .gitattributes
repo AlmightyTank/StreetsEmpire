@@ -3,3 +3,6 @@
 Dockerfile text eol=lf
 compose.yaml text eol=lf
 .env.example text eol=lf
+# Preserve exact pinned historical evidence bytes.
+docs/pw5-reconstruction/*.md text eol=lf
+docs/pw5-reconstruction/*.json text eol=lf

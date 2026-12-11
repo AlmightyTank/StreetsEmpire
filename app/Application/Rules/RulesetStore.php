@@ -1,0 +1,76 @@
+<?php
+declare(strict_types=1);
+namespace App\Application\Rules;
+use App\Domain\Rules\CanonicalJson as C;
+use App\Domain\Rules\RulesetRevision as R;
+use Illuminate\Support\Facades\DB;
+
+final class RulesetStore
+{
+    public function importReference(): int
+    {
+        if (PHP_SAPI !== 'cli' || !in_array(app()->environment(),['local','testing'],true)) {
+            throw new \LogicException('Reference import is closed development only.');
+        }
+        [$manifest,$approval]=R::reference(base_path());
+        return DB::transaction(function () use ($manifest,$approval): int {
+            $id=$this->persist($manifest,'reference');
+            $bytes=C::encode($approval);
+            DB::table('rule_approvals')->insertOrIgnore([
+                'ruleset_id'=>$id,'record_id'=>$approval->recordId,
+                'record_hash'=>hash('sha256',$bytes),'canonical_record'=>$bytes,
+            ]);
+            $row=DB::table('rule_approvals')->where('ruleset_id',$id)->first();
+            if (!$row || $row->record_id!==$approval->recordId || $row->canonical_record!==$bytes
+                || !hash_equals(hash('sha256',$bytes),$row->record_hash)) {
+                throw new \LogicException('Stored approval differs from pinned record.');
+            }
+            return $id;
+        },1);
+    }
+
+    public function synthetic(): int
+    {
+        $this->requireTestDatabase();
+        return DB::transaction(fn()=>$this->persist(R::synthetic(),'synthetic'),1);
+    }
+
+    public function verifiedSynthetic(int $id): string
+    {
+        $this->requireTestDatabase();
+        $row=DB::table('rulesets')->where('id',$id)->first();
+        $expected=C::encode(R::synthetic());
+        if (!$row || $row->kind!=='synthetic' || $row->edition!=='synthetic-only'
+            || $row->revision!==R::synthetic()->revision || $row->canonical_manifest!==$expected
+            || !hash_equals(hash('sha256',$expected),$row->manifest_hash)) {
+            throw new \LogicException('Untrusted synthetic revision.');
+        }
+        return $row->manifest_hash;
+    }
+
+    public function requireTestDatabase(): void
+    {
+        if (PHP_SAPI!=='cli' || !app()->environment('testing')
+            || config('database.default')!=='pgsql'
+            || config('database.connections.pgsql.host')!=='test-db'
+            || DB::selectOne('select current_database() as name')->name!=='streetsempire_test') {
+            throw new \LogicException('Synthetic rounds require dedicated disposable test DB.');
+        }
+    }
+
+    private function persist(\stdClass $manifest,string $kind): int
+    {
+        $bytes=C::encode($manifest);
+        $hash=hash('sha256',$bytes);
+        DB::table('rulesets')->insertOrIgnore([
+            'revision'=>$manifest->revision,'edition'=>$manifest->targetEdition,'kind'=>$kind,
+            'manifest_hash'=>$hash,'canonical_manifest'=>$bytes,
+        ]);
+        $row=DB::table('rulesets')->where('revision',$manifest->revision)->first();
+        if (!$row || $row->edition!==$manifest->targetEdition || $row->kind!==$kind
+            || $row->canonical_manifest!==$bytes || !hash_equals($hash,$row->manifest_hash)) {
+            throw new \LogicException('Immutable revision conflict.');
+        }
+        return (int)$row->id;
+    }
+}

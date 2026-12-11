@@ -3,6 +3,8 @@ declare(strict_types=1);
 namespace App\Application\Empire;
 
 use App\Domain\Empire\LedgerAudit;
+use App\Domain\Competition\SkirmishFixture;
+use App\Domain\Competition\EncounterFixture;
 use App\Domain\Empire\RewardFixture;
 use App\Domain\Empire\RewardPolicy;
 use App\Domain\Empire\ScoutFixture;
@@ -21,7 +23,7 @@ final class LedgerReader
     {
         if (DB::transactionLevel()<1 || (int)$empire->round_id!==(int)$round->id) { throw new \LogicException('Ledger scope or transaction mismatch.'); }
         $scope=fn(string $table)=>DB::table($table)->where('round_id',$round->id)->where('empire_id',$empire->id);
-        $stock=[]; $events=[]; $deltas=[]; $receipts=[]; $scouts=[]; $incomes=[]; $productions=[]; $consumptions=[]; $departures=[]; $purchases=[]; $sales=[];
+        $stock=[]; $events=[]; $deltas=[]; $receipts=[]; $scouts=[]; $incomes=[]; $productions=[]; $consumptions=[]; $departures=[]; $purchases=[]; $sales=[]; $skirmishes=[];
         foreach ($scope('empire_inventory')->get() as $r) { $stock[$r->resource_id]=(int)$r->quantity; }
         foreach ($scope('empire_events')->orderBy('revision')->get() as $r) {
             $events[]=self::numbers((array)$r,['id','revision','occurred_epoch','boundary_before','boundary_after','intervals','discarded_turns']);
@@ -60,10 +62,23 @@ final class LedgerReader
         foreach ($scope('empire_sale_receipts')->get() as $r) {
             $sales[(int)$r->event_id]=self::numbers((array)$r,['requested_revision','result_revision','occurred_epoch','quantity','unit_cents','proceeds_cents','cash_before','cash_after','stock_before','stock_after','turn_cost','crew_morale_before','enforcer_morale_before','crew_morale_after','enforcer_morale_after']);
         }
+        foreach ($scope('empire_skirmish_receipts')->get() as $r) {
+            $enc=DB::table('synthetic_encounters')->where('id',$r->encounter_id)->where('round_id',$round->id)->where('actor_empire_id',$empire->id)->first();
+            $rule=DB::table('rulesets')->where('id',$r->resolution_ruleset_id)->first();
+            $preflight=$enc?DB::table('rulesets')->where('id',$enc->competition_ruleset_id)->first():null;
+            if (!$enc || !$rule || !$preflight || $enc->economy_hash!==$round->manifest_hash
+                || $preflight->revision!==EncounterFixture::REVISION || $preflight->kind!=='synthetic' || $preflight->edition!=='synthetic-only'
+                || $preflight->canonical_manifest!==\App\Domain\Rules\CanonicalJson::encode(EncounterFixture::manifest()) || $preflight->manifest_hash!==EncounterFixture::hash()
+                || $rule->revision!==SkirmishFixture::REVISION || $rule->kind!=='synthetic' || $rule->edition!=='synthetic-only'
+                || $rule->canonical_manifest!==\App\Domain\Rules\CanonicalJson::encode(SkirmishFixture::manifest()) || $rule->manifest_hash!==$r->resolution_hash
+                || !hash_equals(SkirmishFixture::hash(),$r->resolution_hash)) { throw new \DomainException('Invalid skirmish receipt scope or fixture.'); }
+            $skirmishes[(int)$r->event_id]=self::numbers((array)$r,['encounter_id','target_empire_id','target_revision','requested_revision','result_revision','occurred_epoch','turn_cost','turn_before','turn_after'])
+                +['encounter'=>self::numbers((array)$enc,['id','target_empire_id','actor_revision','target_revision','occurred_epoch','turn_cost_reference','turns_charged'])];
+        }
         $state=self::numbers((array)$empire,['revision','cash_cents','turns','turn_boundary','payout_percent','crew_morale','enforcer_morale']);
         $revision=DB::table('rulesets')->where('id',$round->ruleset_id)->value('revision');
         $rewards=in_array($revision,[RewardFixture::REVISION,ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true);
-        LedgerAudit::verify((int)$round->starts,(int)$round->ends,$state,$stock,$events,$deltas,$receipts,$rewards,$scouts,in_array($revision,[ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$incomes,in_array($revision,[IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$productions,in_array($revision,[ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$consumptions,in_array($revision,[ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$departures,in_array($revision,[RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$purchases,in_array($revision,[PurchaseFixture::REVISION,SaleFixture::REVISION],true),$sales,$revision===SaleFixture::REVISION);
+        LedgerAudit::verify((int)$round->starts,(int)$round->ends,$state,$stock,$events,$deltas,$receipts,$rewards,$scouts,in_array($revision,[ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$incomes,in_array($revision,[IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$productions,in_array($revision,[ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$consumptions,in_array($revision,[ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$departures,in_array($revision,[RetentionFixture::REVISION,PurchaseFixture::REVISION,SaleFixture::REVISION],true),$purchases,in_array($revision,[PurchaseFixture::REVISION,SaleFixture::REVISION],true),$sales,$revision===SaleFixture::REVISION,$skirmishes);
     }
 
     private static function numbers(array $row,array $keys): array

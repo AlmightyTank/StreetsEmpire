@@ -66,6 +66,8 @@ final class EncounterService
             $rows=DB::table('empires')->where('round_id',$round)->whereIn('id',[$q->actor_empire_id,$q->target_empire_id])->orderBy('id')->sharedLock()->get()->keyBy('id');
             $a=$rows->get($q->actor_empire_id);$b=$rows->get($q->target_empire_id);
             if (!$a || !$b) { return null; }
+            $settled=DB::table('empire_skirmish_receipts')->where('round_id',$round)->where('empire_id',$a->id)->where('encounter_id',$id)->first();
+            if ($settled) { return 'TEST_SETTLED'; }
             return EncounterPolicy::lifecycle((int)$q->occurred_epoch,EncounterEligibility::clock(),(int)$r->ends,$r->state,(int)$q->actor_revision,(int)$q->target_revision,(int)$a->revision,(int)$b->revision);
         },1);
     }

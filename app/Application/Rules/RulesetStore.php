@@ -14,6 +14,7 @@ use App\Domain\Store\CatalogFixture;
 use App\Domain\Store\PurchaseFixture;
 use App\Domain\Store\SaleFixture;
 use App\Domain\Competition\EncounterFixture;
+use App\Domain\Competition\SkirmishFixture;
 use Illuminate\Support\Facades\DB;
 
 final class RulesetStore
@@ -81,6 +82,25 @@ final class RulesetStore
             || $row->revision!==EncounterFixture::REVISION || $row->canonical_manifest!==C::encode(EncounterFixture::manifest())
             || !hash_equals(EncounterFixture::hash(),$row->manifest_hash)) {
             throw new \LogicException('Untrusted competition fixture.');
+        }
+        return $row->manifest_hash;
+    }
+
+    /** Test outcome overlay; never a round scheduling fixture. */
+    public function importSyntheticSkirmish(): int
+    {
+        $this->requireTestDatabase();
+        return DB::transaction(fn()=>$this->persist(SkirmishFixture::manifest(),'synthetic'),1);
+    }
+
+    public function verifiedSkirmish(int $id): string
+    {
+        $this->requireTestDatabase();
+        $row=DB::table('rulesets')->where('id',$id)->first();
+        if (!$row || $row->kind!=='synthetic' || $row->edition!=='synthetic-only'
+            || $row->revision!==SkirmishFixture::REVISION || $row->canonical_manifest!==C::encode(SkirmishFixture::manifest())
+            || !hash_equals(SkirmishFixture::hash(),$row->manifest_hash)) {
+            throw new \LogicException('Untrusted synthetic resolution fixture.');
         }
         return $row->manifest_hash;
     }

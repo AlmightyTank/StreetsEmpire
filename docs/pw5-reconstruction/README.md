@@ -43,4 +43,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.2C trade goods production](v0.2C-trade-goods-production.md)
 - [v0.2D happiness and resource consumption](v0.2D-happiness-consumption.md)
 - [v0.2E voluntary retention and recovery](v0.2E-retention-recovery.md)
-Next: v0.2F economy integration and acceptance; runtime acceptance remains mandatory before merge or release.
+- [v0.2F economy integration and acceptance](v0.2F-economy-integration.md)
+Next: v0.3A store and catalog foundation; runtime acceptance remains mandatory before merge or release.

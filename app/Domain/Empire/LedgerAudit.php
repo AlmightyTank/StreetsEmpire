@@ -7,15 +7,17 @@ final class LedgerAudit
 {
     public static function verify(int $start,int $end,array $state,array $stock,array $events,array $deltas,array $receipts,bool $rewards,array $scouts=[],bool $scouting=false,array $incomes=[],bool $incomeEnabled=false,array $productions=[],bool $productionEnabled=false,array $consumptions=[],bool $consumptionEnabled=false,array $departures=[],bool $retentionEnabled=false): void
     {
-        self::need($start>=0 && $start<$end && $end<=OrdinaryTurns::MAX_EPOCH && count($events)>0,'schedule/events');
+        self::need($start>=0 && $start<$end && $end<=OrdinaryTurns::MAX_EPOCH && count($events)>0 && array_is_list($events),'schedule/events');
         $expected=EmpireFixture::STOCK;
         $amounts=['RES-001'=>10000,'RES-002'=>0]+$expected;
         $boundary=$start; $payout=35; $previousTime=$start; $previousKind='';
         $crewMorale=100; $enforcerMorale=100; $carry=['RES-005'=>0,'RES-006'=>0,'RES-007'=>0]; $pending=null;
-        $usedSlots=[]; $lastActivity=null;
+        $usedSlots=[]; $lastActivity=null; $seenEvents=[];
         $usedRequests=[]; $usedLogins=[]; $poll=false;
         foreach ($events as $revision=>$event) {
             $id=$event['id']; $kind=$event['kind']; $now=$event['occurred_epoch'];
+            self::need(is_int($id) && $id>0 && !isset($seenEvents[$id]),'event identity');
+            $seenEvents[$id]=true;
             self::need($event['revision']===$revision && $now>=$previousTime && $now<$end && $event['boundary_before']===$boundary,'event order/time');
             $changes=$deltas[$id]??[]; $receipt=$receipts[$id]??null;
             unset($deltas[$id],$receipts[$id]);

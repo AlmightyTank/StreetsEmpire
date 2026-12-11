@@ -49,4 +49,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.3C resource selling](v0.3C-resource-selling.md)
 - [v0.3D equipment and vehicle inventory](v0.3D-equipment-vehicle-inventory.md)
 - [v0.3E partial net worth and asset valuation](v0.3E-partial-valuation.md)
-Next: v0.3F store integration and economic balance; runtime acceptance remains mandatory before merge or release.
+- [v0.3F store integration and economic balance](v0.3F-store-integration.md)
+Next: v0.4A closed-development fictional competition foundation; runtime acceptance remains mandatory before merge or release.

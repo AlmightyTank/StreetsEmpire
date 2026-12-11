@@ -18,7 +18,7 @@ final class LedgerAudit
             $id=$event['id']; $kind=$event['kind']; $now=$event['occurred_epoch'];
             self::need(is_int($id) && $id>0 && !isset($seenEvents[$id]),'event identity');
             $seenEvents[$id]=true;
-            self::need($event['revision']===$revision && $now>=$previousTime && $now<$end && $event['boundary_before']===$boundary,'event order/time');
+            self::need(is_int($now) && $event['revision']===$revision && $now>=$previousTime && $now<$end && $event['boundary_before']===$boundary,'event order/time');
             $changes=$deltas[$id]??[]; $receipt=$receipts[$id]??null;
             unset($deltas[$id],$receipts[$id]);
             $wanted=[];

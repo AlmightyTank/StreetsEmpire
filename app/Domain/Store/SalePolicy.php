@@ -11,7 +11,7 @@ final class SalePolicy
     public const MAX_QUANTITY=1000000;
     public const TURN_COST=0;
 
-    public static function catalogHash(): string { return CanonicalJson::hash(CatalogFixture::manifest()); }
+    public static function catalogHash(): string { static $hash=null; return $hash??=CanonicalJson::hash(CatalogFixture::manifest()); }
 
     public static function settle(int $cash,array $stock,int $payout,int $crewMorale,int $enforcerMorale,string $catalogHash,string $store,string $resource,mixed $quantity): array
     {

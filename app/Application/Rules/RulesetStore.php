@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace App\Application\Rules;
 use App\Domain\Rules\CanonicalJson as C;
 use App\Domain\Rules\RulesetRevision as R;
+use App\Domain\Empire\EmpireFixture;
 use Illuminate\Support\Facades\DB;
 
 final class RulesetStore
@@ -29,19 +30,24 @@ final class RulesetStore
         },1);
     }
 
-    public function synthetic(): int
+    public function synthetic(bool $empireFixture=false): int
     {
         $this->requireTestDatabase();
-        return DB::transaction(fn()=>$this->persist(R::synthetic(),'synthetic'),1);
+        return DB::transaction(fn()=>$this->persist($empireFixture ? EmpireFixture::manifest() : R::synthetic(),'synthetic'),1);
     }
 
     public function verifiedSynthetic(int $id): string
     {
         $this->requireTestDatabase();
         $row=DB::table('rulesets')->where('id',$id)->first();
-        $expected=C::encode(R::synthetic());
+        $manifest=match($row?->revision) {
+            EmpireFixture::REVISION=>EmpireFixture::manifest(),
+            R::synthetic()->revision=>R::synthetic(),
+            default=>throw new \LogicException('Unknown synthetic revision.'),
+        };
+        $expected=C::encode($manifest);
         if (!$row || $row->kind!=='synthetic' || $row->edition!=='synthetic-only'
-            || $row->revision!==R::synthetic()->revision || $row->canonical_manifest!==$expected
+            || $row->revision!==$manifest->revision || $row->canonical_manifest!==$expected
             || !hash_equals(hash('sha256',$expected),$row->manifest_hash)) {
             throw new \LogicException('Untrusted synthetic revision.');
         }

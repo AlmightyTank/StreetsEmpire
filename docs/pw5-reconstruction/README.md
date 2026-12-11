@@ -35,4 +35,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.0J development continuation exception](v0.0J-development-exception.md)
 - [v0.1A account identity](v0.1A-account-identity.md)
 - [v0.1B ruleset and round lifecycle](v0.1B-ruleset-round-lifecycle.md)
-Next: v0.1C empire state, inventory and turns; runtime acceptance deferred, required before merge or release; no live activation.
+- [v0.1C empire state, inventory and turns](v0.1C-empire-turns.md)
+Next: v0.1D bonus, poll and payout policy foundation; runtime acceptance deferred, required before merge or release; no live activation.

@@ -15,7 +15,9 @@ final class ReadinessController
                 && Schema::hasTable('cache_locks') && Schema::hasTable('jobs') && Schema::hasTable('failed_jobs')
                 && Schema::hasTable('accounts') && Schema::hasTable('account_sessions') && Schema::hasTable('account_login_buckets')
                 && Schema::hasTable('rulesets') && Schema::hasTable('rule_approvals')
-                && Schema::hasTable('rounds') && Schema::hasTable('round_registrations');
+                && Schema::hasTable('rounds') && Schema::hasTable('round_registrations')
+                && Schema::hasTable('empires') && Schema::hasTable('empire_inventory')
+                && Schema::hasTable('empire_events') && Schema::hasTable('empire_asset_deltas');
         } catch (Throwable) {
             $ready = false;
         }

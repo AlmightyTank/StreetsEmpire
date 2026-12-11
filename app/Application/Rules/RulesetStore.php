@@ -12,6 +12,7 @@ use App\Domain\Empire\ConsumptionFixture;
 use App\Domain\Empire\RetentionFixture;
 use App\Domain\Store\CatalogFixture;
 use App\Domain\Store\PurchaseFixture;
+use App\Domain\Store\SaleFixture;
 use Illuminate\Support\Facades\DB;
 
 final class RulesetStore
@@ -38,11 +39,11 @@ final class RulesetStore
         },1);
     }
 
-    public function synthetic(bool $empireFixture=false,bool $rewardFixture=false,bool $scoutFixture=false,bool $incomeFixture=false,bool $productionFixture=false,bool $consumptionFixture=false,bool $retentionFixture=false,bool $purchaseFixture=false): int
+    public function synthetic(bool $empireFixture=false,bool $rewardFixture=false,bool $scoutFixture=false,bool $incomeFixture=false,bool $productionFixture=false,bool $consumptionFixture=false,bool $retentionFixture=false,bool $purchaseFixture=false,bool $saleFixture=false): int
     {
         $this->requireTestDatabase();
-        if ((int)$empireFixture+(int)$rewardFixture+(int)$scoutFixture+(int)$incomeFixture+(int)$productionFixture+(int)$consumptionFixture+(int)$retentionFixture+(int)$purchaseFixture>1) { throw new \InvalidArgumentException('Choose one fixture revision.'); }
-        $manifest=$purchaseFixture ? PurchaseFixture::manifest() : ($retentionFixture ? RetentionFixture::manifest() : ($consumptionFixture ? ConsumptionFixture::manifest() : ($productionFixture ? ProductionFixture::manifest() : ($incomeFixture ? IncomeFixture::manifest() : ($scoutFixture ? ScoutFixture::manifest() : ($rewardFixture ? RewardFixture::manifest() : ($empireFixture ? EmpireFixture::manifest() : R::synthetic())))))));
+        if ((int)$empireFixture+(int)$rewardFixture+(int)$scoutFixture+(int)$incomeFixture+(int)$productionFixture+(int)$consumptionFixture+(int)$retentionFixture+(int)$purchaseFixture+(int)$saleFixture>1) { throw new \InvalidArgumentException('Choose one fixture revision.'); }
+        $manifest=$saleFixture ? SaleFixture::manifest() : ($purchaseFixture ? PurchaseFixture::manifest() : ($retentionFixture ? RetentionFixture::manifest() : ($consumptionFixture ? ConsumptionFixture::manifest() : ($productionFixture ? ProductionFixture::manifest() : ($incomeFixture ? IncomeFixture::manifest() : ($scoutFixture ? ScoutFixture::manifest() : ($rewardFixture ? RewardFixture::manifest() : ($empireFixture ? EmpireFixture::manifest() : R::synthetic()))))))));
         return DB::transaction(fn()=>$this->persist($manifest,'synthetic'),1);
     }
 
@@ -77,6 +78,7 @@ final class RulesetStore
             ConsumptionFixture::REVISION=>ConsumptionFixture::manifest(),
             RetentionFixture::REVISION=>RetentionFixture::manifest(),
             PurchaseFixture::REVISION=>PurchaseFixture::manifest(),
+            SaleFixture::REVISION=>SaleFixture::manifest(),
             R::synthetic()->revision=>R::synthetic(),
             default=>throw new \LogicException('Unknown synthetic revision.'),
         };

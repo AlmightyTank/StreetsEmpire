@@ -8,6 +8,7 @@ use App\Domain\Empire\CheckedAmount;
 use App\Domain\Empire\RewardPolicy;
 use App\Domain\Rounds\RoundPolicy;
 use App\Domain\Store\PurchaseFixture;
+use App\Domain\Store\SaleFixture;
 use App\Domain\Store\PurchasePolicy;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +24,7 @@ final class PurchaseService
             $r=DB::table('rounds')->where('id',$round)->selectRaw('rounds.*, extract(epoch from starts_at)::bigint as starts, extract(epoch from ends_at)::bigint as ends')->sharedLock()->first();
             if (!$r || $r->ruleset_kind!=='synthetic') { return null; }
             $rule=DB::table('rulesets')->where('id',$r->ruleset_id)->first();
-            if (!$rule || $rule->revision!==PurchaseFixture::REVISION || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
+            if (!$rule || !in_array($rule->revision,[PurchaseFixture::REVISION,SaleFixture::REVISION],true) || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
             $account=$this->auth->currentAccount();
             if (!$account || !DB::table('round_registrations')->where('round_id',$round)->where('account_id',$account->id)->exists()) { return null; }
             $e=DB::table('empires')->where('round_id',$round)->where('account_id',$account->id)->lockForUpdate()->first();
@@ -34,7 +35,7 @@ final class PurchaseService
             if ($prior) {
                 return (int)$prior->requested_revision===$revision && $prior->catalog_hash===$catalogHash && $prior->store_id===$store && $prior->resource_id===$resource && (int)$prior->quantity===$quantity ? (array)$prior : null;
             }
-            foreach (['empire_reward_receipts','empire_scout_receipts','empire_production_receipts'] as $table) {
+            foreach (['empire_reward_receipts','empire_scout_receipts','empire_production_receipts','empire_sale_receipts'] as $table) {
                 if ($scope($table)->where('request_id',$request)->exists()) { return null; }
             }
             $now=(int)DB::selectOne('select floor(extract(epoch from clock_timestamp()))::bigint as n')->n;

@@ -46,4 +46,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.2F economy integration and acceptance](v0.2F-economy-integration.md)
 - [v0.3A resource catalog and store foundation](v0.3A-resource-catalog.md)
 - [v0.3B resource purchasing](v0.3B-resource-purchasing.md)
-Next: v0.3C synthetic resource selling; runtime acceptance remains mandatory before merge or release.
+- [v0.3C resource selling](v0.3C-resource-selling.md)
+Next: v0.3D equipment and vehicle inventory; runtime acceptance remains mandatory before merge or release.

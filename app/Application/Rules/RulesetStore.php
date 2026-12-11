@@ -10,6 +10,7 @@ use App\Domain\Empire\IncomeFixture;
 use App\Domain\Empire\ProductionFixture;
 use App\Domain\Empire\ConsumptionFixture;
 use App\Domain\Empire\RetentionFixture;
+use App\Domain\Store\CatalogFixture;
 use Illuminate\Support\Facades\DB;
 
 final class RulesetStore
@@ -42,6 +43,24 @@ final class RulesetStore
         if ((int)$empireFixture+(int)$rewardFixture+(int)$scoutFixture+(int)$incomeFixture+(int)$productionFixture+(int)$consumptionFixture+(int)$retentionFixture>1) { throw new \InvalidArgumentException('Choose one fixture revision.'); }
         $manifest=$retentionFixture ? RetentionFixture::manifest() : ($consumptionFixture ? ConsumptionFixture::manifest() : ($productionFixture ? ProductionFixture::manifest() : ($incomeFixture ? IncomeFixture::manifest() : ($scoutFixture ? ScoutFixture::manifest() : ($rewardFixture ? RewardFixture::manifest() : ($empireFixture ? EmpireFixture::manifest() : R::synthetic()))))));
         return DB::transaction(fn()=>$this->persist($manifest,'synthetic'),1);
+    }
+
+    /** Catalog-only import; deliberately excluded from round fixture verification. */
+    public function importSyntheticCatalog(): int
+    {
+        $this->requireTestDatabase();
+        return DB::transaction(fn()=>$this->persist(CatalogFixture::manifest(),'synthetic'),1);
+    }
+
+    public function verifiedCatalog(int $id): string
+    {
+        $this->requireTestDatabase();
+        $row=DB::table('rulesets')->where('id',$id)->first();
+        if (!$row || $row->kind!=='synthetic' || $row->edition!=='synthetic-only' || $row->revision!==CatalogFixture::REVISION) {
+            throw new \LogicException('Catalog revision unavailable.');
+        }
+        CatalogFixture::verify($row->canonical_manifest,$row->manifest_hash);
+        return $row->manifest_hash;
     }
 
     public function verifiedSynthetic(int $id): string

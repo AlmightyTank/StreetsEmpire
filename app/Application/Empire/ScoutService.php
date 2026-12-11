@@ -12,6 +12,7 @@ use App\Domain\Empire\IncomeFixture;
 use App\Domain\Empire\ProductionFixture;
 use App\Domain\Empire\ConsumptionFixture;
 use App\Domain\Empire\RetentionFixture;
+use App\Domain\Store\PurchaseFixture;
 use App\Domain\Empire\IncomePolicy;
 use App\Domain\Empire\ScoutPolicy;
 use App\Domain\Rounds\RoundPolicy;
@@ -29,9 +30,9 @@ final class ScoutService
             $r=DB::table('rounds')->where('id',$round)->selectRaw('rounds.*, extract(epoch from starts_at)::bigint as starts, extract(epoch from ends_at)::bigint as ends')->sharedLock()->first();
             if (!$r || $r->ruleset_kind!=='synthetic') { return null; }
             $rule=DB::table('rulesets')->where('id',$r->ruleset_id)->first();
-            if (!$rule || !in_array($rule->revision,[ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION],true) || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
-            $consumptionEnabled=in_array($rule->revision,[ConsumptionFixture::REVISION,RetentionFixture::REVISION],true);
-            $incomeEnabled=in_array($rule->revision,[IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION],true);
+            if (!$rule || !in_array($rule->revision,[ScoutFixture::REVISION,IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION],true) || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
+            $consumptionEnabled=in_array($rule->revision,[ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION],true);
+            $incomeEnabled=in_array($rule->revision,[IncomeFixture::REVISION,ProductionFixture::REVISION,ConsumptionFixture::REVISION,RetentionFixture::REVISION,PurchaseFixture::REVISION],true);
             $account=$this->auth->currentAccount();
             if (!$account || !DB::table('round_registrations')->where('round_id',$round)->where('account_id',$account->id)->exists()) { return null; }
             $e=DB::table('empires')->where('round_id',$round)->where('account_id',$account->id)->lockForUpdate()->first();
@@ -44,6 +45,7 @@ final class ScoutService
             }
             if ($scope('empire_reward_receipts')->where('request_id',$request)->exists()) { return null; }
             if ($scope('empire_production_receipts')->where('request_id',$request)->exists()) { return null; }
+            if ($scope('empire_purchase_receipts')->where('request_id',$request)->exists()) { return null; }
             $now=$this->clock();
             if ((int)$e->revision!==$revision || !RoundPolicy::actionWindow($r->state,$now,(int)$r->starts,(int)$r->ends) || $now<(int)$e->turn_boundary) { return null; }
             // Reject insufficient funds before writing accrual or invoking RNG.

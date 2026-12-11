@@ -45,4 +45,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.2E voluntary retention and recovery](v0.2E-retention-recovery.md)
 - [v0.2F economy integration and acceptance](v0.2F-economy-integration.md)
 - [v0.3A resource catalog and store foundation](v0.3A-resource-catalog.md)
-Next: v0.3B synthetic resource purchasing; runtime acceptance remains mandatory before merge or release.
+- [v0.3B resource purchasing](v0.3B-resource-purchasing.md)
+Next: v0.3C synthetic resource selling; runtime acceptance remains mandatory before merge or release.

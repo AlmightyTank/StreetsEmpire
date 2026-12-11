@@ -1,5 +1,5 @@
 # StreetsEmpire
-**PW5 reconstruction — official reboot.** Current milestone: v0.3A read-only resource catalog implemented; full runtime acceptance pending.
+**PW5 reconstruction — official reboot.** Current milestone: v0.3B synthetic resource purchasing implemented; full runtime acceptance pending.
 A clean, independently implemented browser-based strategy game modeled on classic PimpWar.com PW5 (July 2001), with original branding and abstract crew/trade mechanics. The old StreetsEmpire project is retired; it is preserved on [archive/legacy-streetsempire](https://github.com/AlmightyTank/StreetsEmpire/tree/archive/legacy-streetsempire). No legacy runtime, tests, build, deployment or CI configuration is part of this new main tree. Prior history remains reachable; external deployments are not modified by this repository change.
 ## Planning specifications
 - [Master specification](docs/pw5-reconstruction/v0.0A-master-specification.md)
@@ -46,5 +46,6 @@ A clean, independently implemented browser-based strategy game modeled on classi
 - [Voluntary retention and recovery](docs/pw5-reconstruction/v0.2E-retention-recovery.md)
 - [Economy integration and acceptance](docs/pw5-reconstruction/v0.2F-economy-integration.md)
 - [Resource catalog and store foundation](docs/pw5-reconstruction/v0.3A-resource-catalog.md)
+- [Resource purchasing](docs/pw5-reconstruction/v0.3B-resource-purchasing.md)
 - [Local development setup](docs/development/LOCAL-SETUP.md)
-Earlier drafts are retained as history; this reboot decision supersedes any suggestion to reuse or audit the legacy application for implementation. Proposed architecture: PHP 8.5, Laravel 13, PostgreSQL 18, Blade and Docker Compose; exact pins and validation deferred to v0.0J. No unsupported formulas presented as original; version-specific evidence and approval required for deviations. Next: v0.3B synthetic resource purchasing under the development exception; no public gameplay or release until core runtime acceptance. Full v0.0J runtime acceptance remains mandatory before merge or release. RC1 owner approval is recorded; unresolved rules and live activation remain disabled.
+Earlier drafts are retained as history; this reboot decision supersedes any suggestion to reuse or audit the legacy application for implementation. Proposed architecture: PHP 8.5, Laravel 13, PostgreSQL 18, Blade and Docker Compose; exact pins and validation deferred to v0.0J. No unsupported formulas presented as original; version-specific evidence and approval required for deviations. Next: v0.3C synthetic resource selling under the development exception; no public gameplay or release until core runtime acceptance. Full v0.0J runtime acceptance remains mandatory before merge or release. RC1 owner approval is recorded; unresolved rules and live activation remain disabled.

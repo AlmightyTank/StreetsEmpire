@@ -7,6 +7,7 @@ use App\Application\Rules\RulesetStore;
 use App\Domain\Empire\CheckedAmount as A;
 use App\Domain\Empire\RewardFixture as F;
 use App\Domain\Empire\ScoutFixture;
+use App\Domain\Empire\IncomeFixture;
 use App\Domain\Empire\RewardPolicy as P;
 use App\Domain\Rounds\RoundPolicy;
 use Illuminate\Support\Facades\Auth;
@@ -42,7 +43,7 @@ final class RewardService
             $r=DB::table('rounds')->where('id',$round)->selectRaw('rounds.*, extract(epoch from starts_at)::bigint as starts, extract(epoch from ends_at)::bigint as ends')->sharedLock()->first();
             if (!$r || $r->ruleset_kind!=='synthetic') { return null; }
             $rule=DB::table('rulesets')->where('id',$r->ruleset_id)->first();
-            if (!$rule || !in_array($rule->revision,[F::REVISION,ScoutFixture::REVISION],true) || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
+            if (!$rule || !in_array($rule->revision,[F::REVISION,ScoutFixture::REVISION,IncomeFixture::REVISION],true) || !hash_equals($r->manifest_hash,$this->rules->verifiedSynthetic((int)$r->ruleset_id))) { return null; }
             $account=$this->auth->currentAccount();
             if (!$account || !DB::table('round_registrations')->where('round_id',$round)->where('account_id',$account->id)->exists()) { return null; }
             $e=DB::table('empires')->where('round_id',$round)->where('account_id',$account->id)->lockForUpdate()->first();

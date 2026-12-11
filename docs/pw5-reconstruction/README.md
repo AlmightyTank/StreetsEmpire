@@ -39,4 +39,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.1D rewards and payout](v0.1D-rewards-payout.md)
 - [v0.1E core integration](v0.1E-core-integration.md)
 - [v0.2A scouting and recruitment](v0.2A-scouting-recruitment.md)
-Next: v0.2B income and payout accounting; runtime acceptance remains mandatory before merge or release.
+- [v0.2B income and payout accounting](v0.2B-income-payout.md)
+Next: v0.2C trade goods production; runtime acceptance remains mandatory before merge or release.

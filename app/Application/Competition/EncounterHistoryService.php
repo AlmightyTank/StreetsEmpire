@@ -33,6 +33,23 @@ final class EncounterHistoryService
         },1);
     }
 
+    /** Preserve the older actor-only status API, but use the verified projection. */
+    public function outgoingStatus(int $round,int $encounter): ?string
+    {
+        $this->rules->requireTestDatabase();
+        if (min($round,$encounter)<=0) { return null; }
+        return DB::transaction(function () use ($round,$encounter): ?string {
+            $context=$this->context($round);
+            if (!$context) { return null; }
+            [$r,$viewer]=$context;
+            $enc=$this->scope($round,(int)$viewer->id,'outgoing')->where('id',$encounter)->first();
+            if (!$enc) { return null; }
+            $verified=[];
+            [$item]=$this->project($r,(int)$viewer->id,$enc,EncounterEligibility::clock(),$verified);
+            return $item['status'];
+        },1);
+    }
+
     public function counterReference(int $round,int $encounter,int $viewerRevision,int $opponentRevision): ?array
     {
         $this->rules->requireTestDatabase();

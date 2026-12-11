@@ -53,6 +53,7 @@ final class EncounterHistoryTest extends TestCase
             $page=$h->page($round,0,1,'outgoing');
             self::assertNotNull($page);self::assertSame(1,count($page['items']));
             self::assertSame('outgoing',$page['items'][0]['direction']);
+            self::assertSame($page['items'][0]['status'],$h->outgoingStatus($round,$r['id']));
             self::assertSame($target,$page['items'][0]['opponent_empire_id']);
             self::assertNull($page['items'][0]['outcome_reference']);self::assertFalse($page['items'][0]['counterattack_allowed']);
             self::assertArrayNotHasKey('request_id',$page['items'][0]);
@@ -72,6 +73,7 @@ final class EncounterHistoryTest extends TestCase
             $auth->logout();
             self::assertTrue($auth->login('EncounterTarget','another local passphrase','127.0.0.16'));
             self::assertNull($s->status($round,$r['id']));
+            self::assertNull($h->outgoingStatus($round,$r['id']));
             $incoming=$h->page($round,0,25,'incoming');
             self::assertNotNull($incoming);self::assertSame(1,count($incoming['items']));
             self::assertSame('incoming',$incoming['items'][0]['direction']);

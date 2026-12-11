@@ -22,10 +22,10 @@ final class EncounterHistoryPolicy
             if (!is_int($enc[$key]??null)) { throw new \DomainException('Invalid encounter history identity.'); }
         }
         if ($round<=0 || $viewer<=0 || $enc['id']<=0 || $enc['round_id']!==$round || min($enc['actor_empire_id'],$enc['target_empire_id'])<=0 || $enc['actor_empire_id']===$enc['target_empire_id']
-            || !in_array($viewer,[$enc['actor_empire_id'],$enc['target_empire_id']],true) || !isset(EncounterPolicy::CATEGORIES[$enc['category']??''])
+            || !in_array($viewer,[$enc['actor_empire_id'],$enc['target_empire_id']],true) || !is_string($enc['category']??null) || !isset(EncounterPolicy::CATEGORIES[$enc['category']])
             || ($enc['competition_hash']??null)!==EncounterFixture::hash() || ($enc['economy_hash']??null)!==EncounterFixture::manifest()->economyHash
             || ($enc['record_status']??null)!=='UNSETTLED' || $enc['turn_cost_reference']!==EncounterPolicy::COST || $enc['turns_charged']!==0
-            || $start<0 || $start>=$end || $enc['occurred_epoch']<$start || $now>RoundPolicy::MAX_EPOCH) { throw new \DomainException('Invalid encounter history scope.'); }
+            || !in_array($state,['ACTIVE','CLOSING','FINALIZED','ARCHIVED'],true) || $start<0 || $start>=$end || $enc['occurred_epoch']<$start || $now>RoundPolicy::MAX_EPOCH) { throw new \DomainException('Invalid encounter history scope.'); }
         $status=EncounterPolicy::lifecycle($enc['occurred_epoch'],$now,$end,$state,$enc['actor_revision'],$enc['target_revision'],$actorRevision,$targetRevision);
         $ref=null;
         if ($out!==null) {
@@ -61,7 +61,11 @@ final class EncounterHistoryPolicy
     public static function counterReference(array $item,int $viewerRevision,int $opponentRevision,int $expectedViewer,int $expectedOpponent,bool $active): ?array
     {
         if (!$active || min($viewerRevision,$opponentRevision,$expectedViewer,$expectedOpponent)<0 || $viewerRevision!==$expectedViewer || $opponentRevision!==$expectedOpponent
-            || $item['direction']!=='incoming' || $item['status']!=='TEST_SETTLED' || $item['outcome_reference']===null) { return null; }
+            || ($item['direction']??null)!=='incoming' || ($item['status']??null)!=='TEST_SETTLED' || ($item['category']??null)!=='PVP-001'
+            || ($item['settlement_allowed']??null)!==false || ($item['counterattack_allowed']??null)!==false
+            || !is_int($item['encounter_id']??null) || $item['encounter_id']<=0 || !is_int($item['opponent_empire_id']??null) || $item['opponent_empire_id']<=0
+            || !is_array($item['outcome_reference']??null) || !is_int($item['outcome_reference']['event_id']??null) || $item['outcome_reference']['event_id']<=0
+            || ($item['outcome_reference']['outcome']??null)!=='TEST_NO_EFFECT' || ($item['outcome_reference']['resolution_hash']??null)!==SkirmishFixture::hash()) { return null; }
         return ['encounter_id'=>$item['encounter_id'],'outcome_event_id'=>$item['outcome_reference']['event_id'],'opponent_empire_id'=>$item['opponent_empire_id'],
             'viewer_revision'=>$viewerRevision,'opponent_revision'=>$opponentRevision,'historical_reset_approx_seconds'=>EncounterFixture::manifest()->counterResetApproxSeconds,
             'exact_reset_seconds'=>null,'eligibility'=>null,'limit'=>null,'protection'=>null,'combat_effects'=>null,'reference_valid'=>true,'counterattack_allowed'=>false];

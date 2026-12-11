@@ -52,24 +52,7 @@ final class EncounterService
     /** Derived state, not a mutable record or permission to settle. Actor-only. */
     public function status(int $round,int $id): ?string
     {
-        $this->rules->requireTestDatabase();
-        if (min($round,$id)<=0) { return null; }
-        return DB::transaction(function () use ($round,$id): ?string {
-            $r=DB::table('rounds')->where('id',$round)->selectRaw('rounds.*, extract(epoch from ends_at)::bigint as ends')->sharedLock()->first();
-            if (!$r || !EncounterEligibility::validRound($this->rules,$r)) { return null; }
-            $account=$this->auth->currentAccount();
-            if (!$account) { return null; }
-            $a=DB::table('empires')->where('round_id',$round)->where('account_id',$account->id)->first();
-            if (!$a) { return null; }
-            $q=DB::table('synthetic_encounters')->where('round_id',$round)->where('id',$id)->where('actor_empire_id',$a->id)->first();
-            if (!$q || !hash_equals($q->competition_hash,$this->rules->verifiedEncounter((int)$q->competition_ruleset_id))) { return null; }
-            $rows=DB::table('empires')->where('round_id',$round)->whereIn('id',[$q->actor_empire_id,$q->target_empire_id])->orderBy('id')->sharedLock()->get()->keyBy('id');
-            $a=$rows->get($q->actor_empire_id);$b=$rows->get($q->target_empire_id);
-            if (!$a || !$b) { return null; }
-            $settled=DB::table('empire_skirmish_receipts')->where('round_id',$round)->where('empire_id',$a->id)->where('encounter_id',$id)->first();
-            if ($settled) { return 'TEST_SETTLED'; }
-            return EncounterPolicy::lifecycle((int)$q->occurred_epoch,EncounterEligibility::clock(),(int)$r->ends,$r->state,(int)$q->actor_revision,(int)$q->target_revision,(int)$a->revision,(int)$b->revision);
-        },1);
+        return (new EncounterHistoryService($this->rules,$this->auth))->outgoingStatus($round,$id);
     }
 
     private static function receipt(object $row): array

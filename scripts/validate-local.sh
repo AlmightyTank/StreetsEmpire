@@ -48,6 +48,7 @@ docker compose run --rm --no-deps app php scripts/offline-competition-integratio
 docker compose run --rm --no-deps app php scripts/offline-alliance-check.php
 docker compose run --rm --no-deps app php scripts/offline-invitation-check.php
 docker compose run --rm --no-deps app php scripts/offline-administration-check.php
+docker compose run --rm --no-deps app php scripts/offline-visibility-check.php
 docker compose run --rm --no-deps app php -l artisan
 docker compose run --rm --no-deps app sh -c 'find app bootstrap config database routes tests scripts public -type f -name "*.php" ! -name "*.blade.php" -exec php -l {} +'
 docker compose --profile test up -d --wait test-db

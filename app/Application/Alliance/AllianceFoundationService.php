@@ -62,7 +62,7 @@ final class AllianceFoundationService
             [$r,$viewer]=$context;$id=(int)$viewer->id;
             if (!DB::table('synthetic_alliance_memberships')->where('round_id',$round)->where('alliance_id',$alliance)->where('empire_id',$id)->exists()) { return null; }
             $state=$this->verifiedRound($r);
-            return isset($state['alliances'][$alliance]) && Administration::allows('view_roster',Administration::role($id,$state['alliances'][$alliance]['founder_empire_id'],($state['active_memberships'][$id]??null)===$alliance)) ? $state['alliances'][$alliance] : null;
+            return isset($state['alliances'][$alliance]) && \App\Domain\Alliance\VisibilityPolicy::allows('roster',Administration::role($id,$state['alliances'][$alliance]['founder_empire_id'],($state['active_memberships'][$id]??null)===$alliance)) ? $state['alliances'][$alliance] : null;
         },1);
     }
 

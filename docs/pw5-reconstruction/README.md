@@ -56,4 +56,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.4D equipment and vehicle participation](v0.4D-participation.md)
 - [v0.4E counterattack and encounter history](v0.4E-encounter-history.md)
 - [v0.4F competition integration and acceptance](v0.4F-competition-integration.md)
-Next: v0.5A alliance foundation; runtime acceptance remains mandatory before merge or release.
+- [v0.5A alliance foundation](v0.5A-alliance-foundation.md)
+Next: v0.5B subject to review; full regression and runtime acceptance remain outstanding and mandatory before merge or release.

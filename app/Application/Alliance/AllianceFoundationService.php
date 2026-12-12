@@ -7,6 +7,7 @@ use App\Application\Empire\LedgerReader;
 use App\Application\Identity\AuthenticationService;
 use App\Application\Rules\RulesetStore;
 use App\Domain\Alliance\AlliancePolicy as Policy;
+use App\Domain\Alliance\AdministrationPolicy as Administration;
 use App\Domain\Rounds\RoundPolicy;
 use Illuminate\Support\Facades\DB;
 
@@ -19,7 +20,7 @@ final class AllianceFoundationService
     {
         $this->rules->requireTestDatabase();
         $next=Policy::nextRevision($kind,$alliance,$expectedAlliance);
-        if ($round<=0 || min($expectedRound,$expectedEmpire)<0 || $next===null || !Policy::validRequest($request)) { return null; }
+        if ($round<=0 || min($expectedRound,$expectedEmpire)<0 || $next===null || $kind==='fixture_remove' || !Policy::validRequest($request) || preg_match('/\A(?:invite-accept-(?:event-)?|admin-removal-event-)[0-9]+\z/D',$request)===1) { return null; }
         return DB::transaction(function () use ($round,$alliance,$kind,$expectedAlliance,$expectedRound,$expectedEmpire,$request,$next): ?array {
             $context=$this->context($round);
             if (!$context) { return null; }
@@ -35,7 +36,7 @@ final class AllianceFoundationService
             } else {
                 if ($state===null || $state['revision']!==$expectedAlliance) { return null; }
                 if ($kind==='fixture_join' && ($membership!==null || count($state['members'])>=Policy::CAP)) { return null; }
-                if ($kind==='fixture_leave' && ($membership!==$alliance || $state['founder_empire_id']===$id)) { return null; }
+                if ($kind==='fixture_leave' && !Administration::allows('leave',Administration::role($id,$state['founder_empire_id'],$membership===$alliance))) { return null; }
             }
             $event=(int)DB::table('synthetic_alliance_events')->insertGetId([
                 'round_id'=>$round,'alliance_id'=>$alliance,'revision'=>$next,'round_revision'=>$expectedRound,
@@ -61,7 +62,7 @@ final class AllianceFoundationService
             [$r,$viewer]=$context;$id=(int)$viewer->id;
             if (!DB::table('synthetic_alliance_memberships')->where('round_id',$round)->where('alliance_id',$alliance)->where('empire_id',$id)->exists()) { return null; }
             $state=$this->verifiedRound($r);
-            return ($state['active_memberships'][$id]??null)===$alliance ? $state['alliances'][$alliance] : null;
+            return isset($state['alliances'][$alliance]) && Administration::allows('view_roster',Administration::role($id,$state['alliances'][$alliance]['founder_empire_id'],($state['active_memberships'][$id]??null)===$alliance)) ? $state['alliances'][$alliance] : null;
         },1);
     }
 
@@ -89,7 +90,7 @@ final class AllianceFoundationService
             $e=(array)$row;
             foreach (['id','round_id','alliance_id','revision','round_sequence','round_revision','empire_id','empire_revision','occurred_epoch'] as $key) { $e[$key]=(int)$e[$key]; }
             if ($e['round_revision']>(int)$r->revision || $e['occurred_epoch']>$now || (int)$row->participant_epoch>$e['occurred_epoch']) { throw new \DomainException('Alliance event chronology mismatch.'); }
-            if ($e['kind']==='fixture_leave') { unset($joins[$e['empire_id']]); }
+            if (in_array($e['kind'],['fixture_leave','fixture_remove'],true)) { unset($joins[$e['empire_id']]); }
             else { $joins[$e['empire_id']]=[$e['alliance_id'],$e['id']]; }
             $events[]=$e;
         }

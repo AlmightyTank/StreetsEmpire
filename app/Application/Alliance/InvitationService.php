@@ -7,6 +7,7 @@ use App\Application\Empire\LedgerReader;
 use App\Application\Identity\AuthenticationService;
 use App\Application\Rules\RulesetStore;
 use App\Domain\Alliance\AlliancePolicy;
+use App\Domain\Alliance\AdministrationPolicy as Administration;
 use App\Domain\Alliance\InvitationPolicy;
 use App\Domain\Rounds\RoundPolicy;
 use Illuminate\Support\Facades\DB;
@@ -47,6 +48,9 @@ final class InvitationService
             }
             $state=DB::table('synthetic_alliances')->where('round_id',$round)->where('alliance_id',$alliance)->first();
             if (!$state || (int)$state->founder_empire_id!==$issuer || (int)$state->revision!==$allianceRevision) { return null; }
+            $issuerMember=DB::table('synthetic_alliance_memberships')->where('round_id',$round)->where('alliance_id',$alliance)->where('empire_id',$issuer)->exists();
+            $role=Administration::role($issuer,(int)$state->founder_empire_id,$issuerMember);
+            if (!Administration::allows($action==='cancel'?'cancel_invitation':'issue_invitation',$role)) { return null; }
             $count=DB::table('synthetic_alliance_memberships')->where('round_id',$round)->where('alliance_id',$alliance)->count();
             $member=DB::table('synthetic_alliance_memberships')->where('round_id',$round)->where('empire_id',$recipient)->exists();
             if (!InvitationPolicy::allowed($action,$viewer,$issuer,$recipient,$prior['status']??null,$count,$member)
@@ -138,7 +142,7 @@ final class InvitationService
                     || $e['alliance_revision']===PHP_INT_MAX || (int)$join->revision!==$e['alliance_revision']+1
                     || (int)$join->empire_revision!==$e['actor_revision'] || (int)$join->round_revision!==$e['round_revision']
                     || (int)$join->occurred_epoch<$e['occurred_epoch'] || (int)$join->occurred_epoch>$now
-                    || $join->kind!=='fixture_join' || $join->request_id!=='invite-accept-'.$e['id']) { throw new \DomainException('Invitation join reference mismatch'); }
+                    || $join->kind!=='fixture_join' || !in_array($join->request_id,['invite-accept-'.$e['id'],'invite-accept-event-'.$e['id']],true)) { throw new \DomainException('Invitation join reference mismatch'); }
             }
             $events[]=$e;
         }

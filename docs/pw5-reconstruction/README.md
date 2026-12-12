@@ -58,4 +58,5 @@ Official StreetsEmpire reboot, planning only. v0.0A–A.3 drafts, v0.0B mechanic
 - [v0.4F competition integration and acceptance](v0.4F-competition-integration.md)
 - [v0.5A alliance foundation](v0.5A-alliance-foundation.md)
 - [v0.5B invitations and membership](v0.5B-invitations-membership.md)
-Next: v0.5C subject to review; full regression and runtime acceptance remain outstanding and mandatory before merge or release.
+- [v0.5C leadership and administration](v0.5C-leadership-administration.md)
+Next: v0.5D subject to review; full regression and runtime acceptance remain outstanding and mandatory before merge or release.

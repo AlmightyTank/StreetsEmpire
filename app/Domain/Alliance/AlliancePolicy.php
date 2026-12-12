@@ -7,7 +7,7 @@ final class AlliancePolicy
 {
     public const CAP=20;
     public const MAX_EPOCH=253402300799;
-    public const KINDS=['fixture_create','fixture_join','fixture_leave'];
+    public const KINDS=['fixture_create','fixture_join','fixture_leave','fixture_remove'];
 
     public static function validRequest(string $request): bool
     {
@@ -57,7 +57,7 @@ final class AlliancePolicy
                 $founder=$id;$members[$id]=true;
             } elseif ($revision>0 && $kind==='fixture_join' && !isset($members[$id]) && count($members)<self::CAP) {
                 $members[$id]=true;
-            } elseif ($revision>0 && $kind==='fixture_leave' && $id!==$founder && isset($members[$id])) {
+            } elseif ($revision>0 && in_array($kind,['fixture_leave','fixture_remove'],true) && $id!==$founder && isset($members[$id])) {
                 unset($members[$id]);
             } else { throw new \DomainException('Invalid synthetic transition'); }
             $ids[$e['id']]=true;$requests[$e['request_id']]=true;$empireRevs[$id]=$e['empire_revision'];
@@ -79,7 +79,7 @@ final class AlliancePolicy
                 || $e['round_revision']<$roundRev || $e['empire_revision']<($empireRevs[$id]??0)) {
                 throw new \DomainException('Invalid round sequence');
             }
-            if ($e['kind']==='fixture_leave') {
+            if (in_array($e['kind'],['fixture_leave','fixture_remove'],true)) {
                 if (($active[$id]??null)!==$alliance) { throw new \DomainException('Membership scope mismatch'); }
                 unset($active[$id]);
             } else {

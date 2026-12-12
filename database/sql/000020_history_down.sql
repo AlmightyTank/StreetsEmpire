@@ -1,0 +1,3 @@
+DROP VIEW synthetic_alliance_membership_intervals;
+DROP VIEW synthetic_alliance_lifecycle;
+DROP INDEX synthetic_membership_interval_idx;

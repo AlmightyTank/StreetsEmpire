@@ -1,7 +1,7 @@
 name: streetsempire-reboot
 services:
   db:
-    image: postgres:18.7-trixie
+    image: postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
     environment:
       POSTGRES_DB: streetsempire
       POSTGRES_USER: streetsempire
@@ -22,7 +22,7 @@ services:
       db:
         condition: service_healthy
   web:
-    image: nginx:stable-alpine
+    image: nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849
     ports:
       - "127.0.0.1:8080:80"
     volumes:
@@ -32,7 +32,7 @@ services:
       - app
   test-db:
     profiles: ["test"]
-    image: postgres:18.7-trixie
+    image: postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
     environment:
       POSTGRES_DB: streetsempire_test
       POSTGRES_USER: streetsempire

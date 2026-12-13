@@ -1,6 +1,7 @@
 {
   "name": "almightytank/streetsempire",
   "description": "Independent classic browser strategy game reconstruction.",
+  "license": "proprietary",
   "type": "project",
   "require": {
     "php": "~8.5.0",

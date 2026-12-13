@@ -54,7 +54,7 @@ docker compose run --rm --no-deps app php scripts/offline-alliance-integration-c
 docker compose run --rm --no-deps app php -l artisan
 docker compose run --rm --no-deps app sh -c 'find app bootstrap config database routes tests scripts public -type f -name "*.php" ! -name "*.blade.php" -exec php -l {} +'
 docker compose --profile test up -d --wait test-db
-docker compose --profile test run --rm --no-deps -e DB_HOST=test-db -e DB_DATABASE=streetsempire_test app vendor/bin/phpunit
+docker compose --profile test run --rm --no-deps -e APP_ENV=testing -e DB_HOST=test-db -e DB_DATABASE=streetsempire_test app vendor/bin/phpunit
 # Only inspect the local dev service; no automatic migrations against an arbitrary existing database.
 # Start and migrate the documented fresh development environment before this step.
 base=http://127.0.0.1:8080

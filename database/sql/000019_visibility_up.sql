@@ -15,7 +15,7 @@ CREATE TABLE synthetic_alliance_visibility_events (
  body varchar(500),
  CHECK((action='enemy_add' AND target_id IS NOT NULL AND relationship_id IS NOT NULL AND relationship_id=id AND relationship_revision IS NOT DISTINCT FROM 0::smallint AND body IS NULL)
  OR (action='enemy_remove' AND target_id IS NOT NULL AND relationship_id IS NOT NULL AND relationship_id<>id AND relationship_revision IS NOT DISTINCT FROM 1::smallint AND body IS NULL)
- OR (action='message_send' AND target_id IS NULL AND relationship_id IS NULL AND relationship_revision IS NULL AND body IS NOT NULL AND body COLLATE "C" ~ '^[ -~]{1,500}$' AND btrim(body)<>'') ),
+ OR (action='message_send' AND target_id IS NULL AND relationship_id IS NULL AND relationship_revision IS NULL AND body IS NOT NULL AND body COLLATE "C" ~ '^[ -~]+$' AND btrim(body)<>'') ),
  UNIQUE(round_id,id), UNIQUE(round_id,alliance_id,stream_revision), UNIQUE(round_id,request_id), UNIQUE(round_id,relationship_id,relationship_revision),
  FOREIGN KEY(round_id,relationship_id) REFERENCES synthetic_alliance_visibility_events(round_id,id),
  FOREIGN KEY(round_id,alliance_id,alliance_revision) REFERENCES synthetic_alliance_events(round_id,alliance_id,revision),
@@ -77,7 +77,7 @@ BEGIN
  NEW.occurred_epoch:=now_epoch;
  IF NEW.action='message_send' THEN
   IF NEW.relationship_id IS NOT NULL OR NEW.relationship_revision IS NOT NULL OR NEW.target_id IS NOT NULL
-  OR NEW.body IS NULL OR NEW.body COLLATE "C" !~ '^[ -~]{1,500}$' OR btrim(NEW.body)=''
+  OR NEW.body IS NULL OR NEW.body COLLATE "C" !~ '^[ -~]+$' OR btrim(NEW.body)=''
   THEN RAISE EXCEPTION 'Invalid fixture message'; END IF;
  ELSE
   IF NEW.target_id IS NULL OR NEW.target_id=NEW.actor_id OR NEW.body IS NOT NULL

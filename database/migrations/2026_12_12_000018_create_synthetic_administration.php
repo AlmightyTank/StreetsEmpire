@@ -14,6 +14,7 @@ return new class extends Migration {
     {
         $path=__DIR__.'/../sql/'.$file;
         $sql=is_file($path)?file_get_contents($path):false;
+        if ($sql!==false) { $sql=str_replace("\r\n","\n",$sql); }
         if ($sql===false || !hash_equals($hash,hash('sha256',$sql))) {
             throw new \LogicException('Administration migration checksum mismatch.');
         }

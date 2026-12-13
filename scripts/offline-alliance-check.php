@@ -60,7 +60,8 @@ class_alias(AllianceMigrationStub::class,'Illuminate\\Database\\Migrations\\Migr
 class_alias(AllianceMigrationDbStub::class,'Illuminate\\Support\\Facades\\DB');
 $migration=require __DIR__.'/../database/migrations/2026_12_12_000016_create_synthetic_alliances.php';
 $migration->up();$migration->down();
-acheck(AllianceMigrationDbStub::$sql===[file_get_contents(__DIR__.'/../database/sql/000016_alliance_up.sql'),file_get_contents(__DIR__.'/../database/sql/000016_alliance_down.sql')]);
+$migrationSql=static fn(string $file): string => str_replace("\r\n","\n",(string) file_get_contents(__DIR__.'/../database/sql/'.$file));
+acheck(AllianceMigrationDbStub::$sql===[$migrationSql('000016_alliance_up.sql'),$migrationSql('000016_alliance_down.sql')]);
 $method=new ReflectionMethod($migration,'applySql');
 try { $method->invoke($migration,'000016_alliance_up.sql',str_repeat('0',64)); acheck(false); }
 catch (LogicException $e) { acheck($e->getMessage()==='Alliance migration checksum mismatch.'); }

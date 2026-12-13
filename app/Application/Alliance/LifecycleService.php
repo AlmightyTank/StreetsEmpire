@@ -71,7 +71,7 @@ final class LifecycleService
         $out=[];foreach (DB::table($table)->where('round_id',$round)->orderBy($order)->get() as $row) {
             $e=(array)$row;
             foreach ($e as $k=>$v) {
-                if ($v!==null && (in_array($k,['id','round_sequence','revision','occurred_epoch'],true) || preg_match('/_(id|revision|epoch)$/D',$k)===1)) { $e[$k]=(int)$v; }
+                if ($v!==null && (in_array($k,['id','round_sequence','revision','occurred_epoch'],true) || ($k!=='request_id' && preg_match('/_(id|revision|epoch)$/D',$k)===1))) { $e[$k]=(int)$v; }
             }
             $out[]=$e;
         }

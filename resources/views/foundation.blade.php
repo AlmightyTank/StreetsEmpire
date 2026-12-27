@@ -11,5 +11,5 @@
 <p class="subtitle">Classic multiplayer strategy</p>
 <section aria-labelledby="status"><h2 id="status">Development foundation</h2>
 <p>The PW5 reconstruction is in development. Gameplay, account registration and competitive rounds are not available.</p>
-<p>Version v0.0J</p></section>
+<p>Version v{{ $version }}</p></section>
 </main></body></html>

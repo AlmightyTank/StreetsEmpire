@@ -94,6 +94,14 @@ SQL);
 
     public function down(): void
     {
+        // Never drop player data. Lock first so no row can arrive between the check and the drop.
+        DB::unprepared(<<<'SQL'
+LOCK TABLE rulesets, rule_approvals, rounds, round_registrations IN ACCESS EXCLUSIVE MODE;
+DO $$ BEGIN
+ IF EXISTS(SELECT 1 FROM rulesets) OR EXISTS(SELECT 1 FROM rule_approvals) OR EXISTS(SELECT 1 FROM rounds) OR EXISTS(SELECT 1 FROM round_registrations)
+ THEN RAISE EXCEPTION 'Round data exists; forward migration required'; END IF;
+END; $$;
+SQL);
         DB::unprepared('DROP TABLE round_registrations; DROP TABLE rounds; DROP TABLE rule_approvals; DROP TABLE rulesets; DROP FUNCTION se_reservation_guard(); DROP FUNCTION se_round_guard(); DROP FUNCTION se_immutable_row();');
     }
 };

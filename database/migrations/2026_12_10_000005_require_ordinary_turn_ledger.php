@@ -30,6 +30,14 @@ SQL);
 
     public function down(): void
     {
+        // Never drop player data. Lock first so no row can arrive between the check and the drop.
+        DB::unprepared(<<<'SQL'
+LOCK TABLE empires IN ACCESS EXCLUSIVE MODE;
+DO $$ BEGIN
+ IF EXISTS(SELECT 1 FROM empires)
+ THEN RAISE EXCEPTION 'Empire data exists; forward migration required'; END IF;
+END; $$;
+SQL);
         DB::unprepared('DROP TRIGGER ordinary_ledger_guard ON empires; DROP FUNCTION se_ordinary_ledger_guard();');
     }
 };

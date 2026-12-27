@@ -57,11 +57,11 @@ The previous game is far more complete than the reboot. It has working combat, t
 
 Not run: container image vulnerability scan (Trivy is not installed here), rollback of migrations on a populated database, load tests, and concurrency tests for anything except purchases and logins.
 
-## Decisions needed from the owner
+## Decisions
 
-The brief and the existing documents disagree. The roadmap assumes the recommended answers; changing D-01 or D-02 would change it substantially.
+The brief and the older documents disagreed. **The owner confirmed D-01, D-02 and D-04 on 2026-12-27.** D-03 follows from D-02. D-05 and D-06 are working assumptions the owner has not yet confirmed; nothing is merged into `main` without approval.
 
-| ID | Question | Recommendation |
+| ID | Question | Answer |
 |---|---|---|
 | D-01 | The existing specification demands a faithful 1:1 recreation and forbids banks, properties and invented formulas. The brief asks for original formulas and includes both. Which rules? | **The brief.** Keep the historical research as reference. This also unblocks most of the 79 rule values now held empty for lack of historical evidence |
 | D-02 | Continue the PHP reboot, or return to the previous game? | **Continue the reboot.** It is the owner's recorded decision, suits server-rendered pages and has stronger data integrity. The cost is rebuilding features the old game already had |
@@ -92,6 +92,8 @@ Weights reflect my judgement of the relative work in each milestone. "Done" mean
 | **Total** | **100** | | **22.0** |
 
 ## Recommended next slice
+
+> Completed on 2026-12-27: see [v0.0L results](../development/v0.0L-baseline-repair.md). The findings above describe the code before that slice.
 
 **v0.0L, baseline repair.** It is small, adds no gameplay, and leaves a codebase that is safe to merge into `main`:
 

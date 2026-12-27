@@ -2,6 +2,7 @@
 declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
@@ -32,6 +33,14 @@ return new class extends Migration {
     }
     public function down(): void
     {
+        // Never drop player data. Lock first so no row can arrive between the check and the drop.
+        DB::unprepared(<<<'SQL'
+LOCK TABLE jobs, failed_jobs IN ACCESS EXCLUSIVE MODE;
+DO $$ BEGIN
+ IF EXISTS(SELECT 1 FROM jobs) OR EXISTS(SELECT 1 FROM failed_jobs)
+ THEN RAISE EXCEPTION 'Queue data exists; forward migration required'; END IF;
+END; $$;
+SQL);
         foreach (['failed_jobs','jobs','cache_locks','cache','sessions'] as $name) {
             Schema::dropIfExists($name);
         }

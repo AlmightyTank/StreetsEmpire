@@ -27,21 +27,16 @@ final class AuthenticationService
         $key = Policy::login($login);
         $accountBucket = hash_hmac('sha256','account:'.($key ?? '!invalid'),$secret);
         $ipBucket = hash_hmac('sha256','ip:'.bin2hex(inet_pton($address)),$secret);
+        // Charged and committed first, so one address never holds its counter locked while hashing.
+        if (!$this->chargeAddress($ipBucket)) { return false; }
         $started = false;
         try {
-            return DB::transaction(function () use ($guard,$key,$password,$accountBucket,$ipBucket,&$started): bool {
-                // Closed-development throttle: serialize hash attempts via a nonblocking transaction lock.
-                // A busy slot denies this attempt; never hold a waiting hash queue.
-                $lock = DB::selectOne('select case when pg_try_advisory_xact_lock(826101,1) then 1 else 0 end as acquired');
-                if ((int)$lock->acquired !== 1) { return false; }
-                $window = Policy::window($this->clock());
-                DB::delete('delete from account_login_buckets where bucket_key in (select bucket_key from account_login_buckets where window_start < ? order by window_start limit 100)', [$window-Policy::LOGIN_WINDOW]);
-                $ip = $this->bucket($ipBucket,$window);
-                $failures = $this->bucket($accountBucket,$window);
-                if ($ip === null || $failures === null || $ip >= Policy::IP_ATTEMPT_LIMIT) { return false; }
-                // Count bounded attempts even if the account is already throttled.
-                $this->setBucket($ipBucket,$window,$ip+1);
-                if ($failures >= Policy::ACCOUNT_FAILURE_LIMIT) { return false; }
+            return DB::transaction(function () use ($guard,$key,$password,$accountBucket,&$started): bool {
+                // Attempts on one account take turns, so the failure limit is exact and at most one hash
+                // runs per account. Other accounts are not delayed. PHP-FPM's worker count bounds the total.
+                DB::statement("set local lock_timeout = '5s'");
+                [$window,$failures] = $this->lockBucket($accountBucket);
+                if ($failures === null || $failures >= Policy::ACCOUNT_FAILURE_LIMIT) { return false; }
                 $account = $key === null ? null : Account::query()->where('login_key',$key)->lockForUpdate()->first();
                 $valid = Policy::verify($password,$account?->password ?? self::DUMMY_HASH);
                 if (!$valid || $account === null || $account->status !== 'active') {
@@ -151,12 +146,33 @@ final class AuthenticationService
         return (int) DB::selectOne('select floor(extract(epoch from clock_timestamp()))::bigint as now_epoch')->now_epoch;
     }
 
-    private function bucket(string $key, int $window): ?int
+    /** Counts one attempt against the address, including attempts on throttled accounts. */
+    private function chargeAddress(string $key): bool
     {
-        $row = DB::table('account_login_buckets')->where('bucket_key',$key)->first();
-        if ($row === null || (int)$row->window_start < $window) { return 0; }
-        if ((int)$row->window_start > $window) { return null; }
-        return (int)$row->attempts;
+        return DB::transaction(function () use ($key): bool {
+            [$window,$attempts] = $this->lockBucket($key);
+            if ($attempts === null || $attempts >= Policy::IP_ATTEMPT_LIMIT) { return false; }
+            $this->setBucket($key,$window,$attempts+1);
+            // Skipping locked rows means this cleanup can never wait, so it cannot deadlock.
+            DB::delete('delete from account_login_buckets where bucket_key in (select bucket_key from account_login_buckets where window_start < ? order by window_start limit 100 for update skip locked)', [$window-Policy::LOGIN_WINDOW]);
+            return true;
+        },1);
+    }
+
+    /**
+     * Creates or resets the counter for the current window and holds its row lock until commit.
+     * @return array{int,?int} window and attempts; null attempts means the database clock went backwards.
+     */
+    private function lockBucket(string $key): array
+    {
+        $row = DB::selectOne('insert into account_login_buckets as b (bucket_key,window_start,attempts) values (?,?,0)
+            on conflict (bucket_key) do update set
+                attempts = case when b.window_start < excluded.window_start then 0 else b.attempts end,
+                window_start = greatest(b.window_start,excluded.window_start)
+            returning window_start, attempts', [$key,Policy::window($this->clock())]);
+        $window = (int)$row->window_start;
+        // Read the clock again: the window may have rolled over while waiting for the lock.
+        return [$window,$window > Policy::window($this->clock()) ? null : (int)$row->attempts];
     }
 
     private function setBucket(string $key,int $window,int $attempts): void

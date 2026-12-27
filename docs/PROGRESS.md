@@ -3,13 +3,13 @@
 Update this file with every slice. Criteria are in the [roadmap](ROADMAP.md).
 
 - **Current version:** v0.5F.1, rules engine only. Not playable.
-- **Next slice:** v0.0L, baseline repair
+- **Next slice:** v0.0M, container images, then v0.1F
 - **Estimated completion:** 22% ([method](audit/README.md#completion-estimate))
-- **Waiting on the owner:** decisions D-01 to D-06 in the [audit](audit/README.md#decisions-needed-from-the-owner)
+- **Waiting on the owner:** confirmation of D-05 and D-06 in the [audit](audit/README.md#decisions)
 
 | Milestone | Finished, rules only | Remaining | Complete |
 |---|---|---|---:|
-| v0.0 Planning and architecture | A to K, audit | L | 90% |
+| v0.0 Planning and architecture | A to L, audit | M | 95% |
 | v0.1 Accounts and player foundation | A to E | F to I | 45% |
 | v0.2 Turns and economy | A to F | G to K | 40% |
 | v0.3 Store, equipment and valuation | A to F | G to I | 40% |
@@ -30,20 +30,20 @@ Update this file with every slice. Criteria are in the [roadmap](ROADMAP.md).
 | ID | Problem | Fixed in |
 |---|---|---|
 | B-01 | Gameplay limited to the test database | v0.1F |
-| B-02 | 31 dependency advisories | v0.0L |
-| B-03 | Simultaneous logins refused | v0.0L |
 | B-04 | Rounds with players cannot finish | v0.7C |
 | B-05 | Actions slow down as history grows | v0.2G |
 | B-06 | Departures are optional | v0.2I |
 | B-07 | Lower payout has no cost | v0.2I |
 | B-08 | Balance values fixed in triggers | v0.1F, v0.2G |
 | B-09 | Strangers can lock an account | v0.1F |
-| B-10 | Concurrency mostly untested | v0.0L |
-| B-11 | Version labels disagree | v0.0L |
+| B-12 | Container images fail the vulnerability scan | v0.0M |
+
+Fixed in v0.0L: B-02 (dependencies), B-03 (logins), B-10 (concurrency tests), B-11 (version labels).
 
 ## Log
 
 | Date | Entry |
 |---|---|
+| 2026-12-27 | v0.0L baseline repair: [results](development/v0.0L-baseline-repair.md). 41 tests pass. Image scan run, fails |
 | 2026-12-27 | Repository audit, revised roadmap and interface mockup. No code changed |
 | 2026-12-12 | v0.5F.1 local acceptance run, blocked on concurrency tests and image scan |

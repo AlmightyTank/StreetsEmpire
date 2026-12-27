@@ -8,7 +8,7 @@ Completed slices keep their names. New work continues the lettering inside each 
 
 The milestone numbers group related features; they are not a strict build order. The first goal is a small game that works from end to end:
 
-1. **Playable core**: v0.0L, v0.1F to v0.1H, v0.2G to v0.2H, v0.3G, v0.8A. A player can register, spend turns, shop and see their empire.
+1. **Playable core**: v0.0L, v0.0M, v0.1F to v0.1H, v0.2G to v0.2H, v0.3G, v0.8A. A player can register, spend turns, shop and see their empire.
 2. **Competition**: v0.7A, v0.4G to v0.4J. Rankings and real combat.
 3. **Depth**: the rest of v0.2 to v0.5.
 4. **Community and seasons**: v0.6, the rest of v0.7.
@@ -33,11 +33,12 @@ A slice is done only when all of these are true:
 
 ## v0.0 Planning and architecture
 
-**Done:** A to K, and this audit.
+**Done:** A to L, and the audit. Evidence for L: [baseline repair](development/v0.0L-baseline-repair.md).
 
 | Slice | Work | Acceptance criteria |
 |---|---|---|
 | **L** Baseline repair | Dependencies, login, concurrency harness | No dependency advisories. 8 simultaneous correct logins all succeed. A repository test races purchases, sales, scouting, registration, invitations and removals on separate connections. Rollback is refused on populated tables. Image scan has been run and recorded. D-01 to D-06 are recorded |
+| **M** Container images | Replace or rebuild base images that fail the scan | `scripts/validate-local.sh` passes from start to finish, scan included. Compilers and headers are absent from the runtime image. PHP, PostgreSQL and Laravel versions stay the same, or a change is approved |
 
 **Milestone complete when** the foundation branch is merged into `main` with every local check passing.
 

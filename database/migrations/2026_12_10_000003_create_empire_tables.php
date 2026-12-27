@@ -89,6 +89,14 @@ SQL);
 
     public function down(): void
     {
+        // Never drop player data. Lock first so no row can arrive between the check and the drop.
+        DB::unprepared(<<<'SQL'
+LOCK TABLE empires, empire_events, empire_inventory, empire_asset_deltas IN ACCESS EXCLUSIVE MODE;
+DO $$ BEGIN
+ IF EXISTS(SELECT 1 FROM empires) OR EXISTS(SELECT 1 FROM empire_events) OR EXISTS(SELECT 1 FROM empire_inventory) OR EXISTS(SELECT 1 FROM empire_asset_deltas)
+ THEN RAISE EXCEPTION 'Empire data exists; forward migration required'; END IF;
+END; $$;
+SQL);
         DB::unprepared('DROP TABLE empire_asset_deltas; DROP TABLE empire_events; DROP TABLE empire_inventory; DROP TABLE empires; DROP FUNCTION se_empire_guard();');
     }
 };

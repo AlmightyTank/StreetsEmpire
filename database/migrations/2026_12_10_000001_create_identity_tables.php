@@ -44,6 +44,14 @@ SQL);
     }
     public function down(): void
     {
+        // Never drop player data. Lock first so no row can arrive between the check and the drop.
+        DB::unprepared(<<<'SQL'
+LOCK TABLE accounts IN ACCESS EXCLUSIVE MODE;
+DO $$ BEGIN
+ IF EXISTS(SELECT 1 FROM accounts)
+ THEN RAISE EXCEPTION 'Account data exists; forward migration required'; END IF;
+END; $$;
+SQL);
         Schema::dropIfExists('account_login_buckets');
         Schema::dropIfExists('account_sessions');
         Schema::dropIfExists('accounts');

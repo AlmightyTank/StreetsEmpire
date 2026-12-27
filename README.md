@@ -1,10 +1,11 @@
 # StreetsEmpire
 **PW5 reconstruction — official reboot.** Current version: v0.5F.1, a tested rules engine. **It is not playable yet:** there are no game pages.
-A clean, independently implemented browser-based strategy game modeled on classic PimpWar.com PW5 (July 2001), with original branding and abstract crew/trade mechanics. The old StreetsEmpire project is retired; it is preserved on [archive/legacy-streetsempire](https://github.com/AlmightyTank/StreetsEmpire/tree/archive/legacy-streetsempire). No legacy runtime, tests, build, deployment or CI configuration is part of this new main tree. Prior history remains reachable; external deployments are not modified by this repository change.
+A clean, independently implemented browser-based strategy game inspired by classic PimpWar.com PW5 (July 2001), with original formulas, branding and abstract crew/trade mechanics. The old StreetsEmpire project is retired; it is preserved on [archive/legacy-streetsempire](https://github.com/AlmightyTank/StreetsEmpire/tree/archive/legacy-streetsempire). No legacy runtime, tests, build, deployment or CI configuration is part of this new main tree. Prior history remains reachable; external deployments are not modified by this repository change.
 ## Project status
 - [Repository audit, 2026-12-27](docs/audit/README.md)
 - [Roadmap and acceptance criteria](docs/ROADMAP.md)
 - [Progress tracker](docs/PROGRESS.md)
+- [v0.0L baseline repair results](docs/development/v0.0L-baseline-repair.md)
 
 ## Planning specifications
 - [Master specification](docs/pw5-reconstruction/v0.0A-master-specification.md)

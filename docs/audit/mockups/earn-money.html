@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreetsEmpire - interface mockup (not a working page)</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#1b1b1b;color:#dcdcdc;font:12px/1.4 Verdana,Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:#9fc0e8} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.mock{background:#5a1f1f;color:#fff;padding:3px 8px;text-align:center}
+.wrap{max-width:1000px;margin:0 auto;padding:6px}
+header{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;border:1px solid #555;background:#262626;padding:4px 8px}
+header b{color:#fff;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin:0;border:1px solid #555;border-top:0;gap:1px;background:#444}
+.stats div{background:#222;padding:3px 6px} dt{color:#a5a5a5;font-size:11px} dd{margin:0}
+.i{width:8px;height:8px;fill:#c9a640;margin-right:4px}
+.gold{color:#e6c04a} .up{color:#6fcf6f} .down{color:#ff8080} .dim{color:#a5a5a5}
+.cols{display:grid;grid-template-columns:140px 1fr;gap:6px;margin-top:6px}
+nav{border:1px solid #555;background:#222} nav h2{font-size:11px;margin:0;padding:2px 6px;background:#383838;color:#e6c04a}
+nav ul{list-style:none;margin:0;padding:2px 0} nav a{display:block;padding:2px 8px;text-decoration:none} nav a:hover{text-decoration:underline} nav a[aria-current]{background:#3a3a3a;color:#fff;font-weight:bold}
+summary{display:none;padding:12px 8px;font-size:14px;background:#383838;border:1px solid #555;cursor:pointer}
+.box{border:1px solid #555;background:#222;margin:0 0 6px} .box>h1,.box>h2{font-size:12px;margin:0;padding:3px 6px;background:#383838;color:#fff} .box>p,.box>form{margin:0;padding:6px}
+table{width:100%;border-collapse:collapse} th,td{border:1px solid #444;padding:2px 6px;text-align:left} th{background:#2c2c2c;color:#bbb;font-weight:normal} td.n,th.n{text-align:right} tr:nth-child(even) td{background:#262626}
+select,input,button{font:inherit;background:#111;color:#eee;border:1px solid #888;padding:2px 4px} button{background:#3a3a3a;padding:2px 10px;cursor:pointer} input{width:5em}
+.scroll{overflow-x:auto}
+footer{color:#a5a5a5;padding:6px;text-align:center}
+@media(max-width:640px){body{font-size:14px}.stats{grid-template-columns:repeat(2,1fr)}.stats div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}dt{font-size:12px}.cols{grid-template-columns:1fr}summary{display:block}nav a{padding:11px 10px}select,input,button{font-size:16px;min-height:44px}}
+</style></head><body>
+<div class="mock">MOCKUP - sample data, nothing here works. Offence, defence and rank values are illustrative.</div>
+<div class="wrap">
+<header><b>STREETSEMPIRE</b><span>Viper_Lane &middot; Round 3, day 11 of 28</span></header>
+<dl class="stats"><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z"/></svg>Turns</dt><dd class=""><b>142</b>/200 <span class=dim>+2 in 06:41</span></dd></div><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z"/></svg>Cash</dt><dd class="gold">$48,210</dd></div><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v1h-1zM4 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z"/></svg>Bank</dt><dd class="gold">$100,000</dd></div><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M6 0h1v1h-1zM7 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z"/></svg>Net worth</dt><dd class="gold">$468,100</dd></div><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/></svg>Crew</dt><dd class="">180</dd></div><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M6 0h1v1h-1zM7 0h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1z"/></svg>Offence</dt><dd class="">412</dd></div><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1z"/></svg>Defence</dt><dd class="">388</dd></div><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M6 0h1v1h-1zM7 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z"/></svg>Rank</dt><dd class="">#27 <span class=up>+4</span></dd></div><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1z"/></svg>Messages</dt><dd class=""><a href="#">3 unread</a></dd></div><div><dt><svg class="i" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M6 0h1v1h-1zM7 0h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1z"/></svg>Alerts</dt><dd class=""><a href="#" class=down>1 attack</a></dd></div></dl>
+<div class="cols">
+<details open id="menu"><summary>Menu</summary><nav aria-label="Game"><h2>Empire</h2><ul><li><a href="#">Headquarters</a></li><li><a href="#">Organization</a></li><li><a href="#" aria-current=page>Earn Money</a></li><li><a href="#">Recruit</a></li><li><a href="#">Bank</a></li></ul><h2>Trade</h2><ul><li><a href="#">Store</a></li><li><a href="#">Equipment</a></li><li><a href="#">Properties</a></li></ul><h2>Conflict</h2><ul><li><a href="#">Attack</a></li><li><a href="#">Intelligence</a></li><li><a href="#">Alliances</a></li></ul><h2>Community</h2><ul><li><a href="#">Rankings</a></li><li><a href="#">Messages (3)</a></li><li><a href="#">Forums</a></li><li><a href="#">News</a></li></ul><h2>Account</h2><ul><li><a href="#">Statistics</a></li><li><a href="#">Help</a></li><li><a href="#">Settings</a></li><li><a href="#">Logout</a></li></ul></nav></details>
+<main>
+<section class="box"><h1>Earn Money</h1><p>Send your crew out to work a district. Every turn earns cash, uses supplies and may bring in recruits.</p>
+<form><label>District <select><option>Casino District</option><option>Low Rent District</option></select></label> <label>Turns <input value="30" inputmode="numeric"></label> <button type="button">Work</button> <button type="button">Use all 142</button></form></section>
+<section class="box"><h2>Last result: 30 turns, Casino District</h2><div class="scroll"><table>
+<tr><th>Item<th class=n>Change<th class=n>Now<th>Why
+<tr><td>Gross income<td class="n gold">$9,000<td class=n>-<td>120 crew x 30 turns x $2.50
+<tr><td>Crew payout<td class="n down">-$3,150<td class=n>-<td>35% payout
+<tr><td>Cash<td class="n up">+$5,850<td class="n gold">$48,210<td>kept by you
+<tr><td>Supplies<td class="n down">-360<td class=n>1,400<td>0.10 per crew-turn
+<tr><td>Trade goods<td class="n down">-360<td class=n>900<td>0.10 per crew-turn
+<tr><td>Beverages<td class="n down">-120<td class=n>260<td>0.10 per enforcer-turn
+<tr><td>Crew<td class="n up">+16<td class=n>136<td>recruited
+<tr><td>Enforcers<td class="n up">+4<td class=n>44<td>recruited
+</table></div></section>
+<section class="box"><h2>Recent events</h2><div class="scroll"><table>
+<tr><th>Time (UTC)<th>Event<th class=n>Cash
+<tr><td>14:02<td><a href="#">Rook99</a> raided you and failed. <a href="#">Report</a><td class=n>$0
+<tr><td>13:40<td>Bought 500 supplies<td class="n down">-$500
+<tr><td>13:12<td>Sold 400 trade goods<td class="n up">+$1,200
+</table></div></section>
+</main></div><footer>Server time 14:09:18 UTC &middot; Rules &middot; Support</footer></div>
+<script>if(matchMedia('(max-width:640px)').matches)document.getElementById('menu').open=false</script>
+</body></html>

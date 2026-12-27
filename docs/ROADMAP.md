@@ -33,7 +33,7 @@ A slice is done only when all of these are true:
 
 ## v0.0 Planning and architecture
 
-**Done:** A to L, and the audit. Evidence for L: [baseline repair](development/v0.0L-baseline-repair.md).
+**Done:** A to M, and the audit. Evidence: [L](development/v0.0L-baseline-repair.md), [M](development/v0.0M-container-images.md). Only the merge into `main` remains.
 
 | Slice | Work | Acceptance criteria |
 |---|---|---|
@@ -45,6 +45,8 @@ A slice is done only when all of these are true:
 ## v0.1 Accounts and player foundation
 
 **Done, rules only:** A identity, B rounds, C empire and turns, D rewards, E integration.
+
+**Done, usable by visitors:** F. Evidence: [live accounts](development/v0.1F-live-accounts.md).
 
 | Slice | Work | Acceptance criteria |
 |---|---|---|

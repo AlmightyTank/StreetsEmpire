@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Application\Identity\AccountService;
 use App\Application\Identity\AuthenticationService;
+use App\Domain\Identity\AccountPolicy;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -30,10 +31,20 @@ final class IdentityFoundationTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_closed_registration_and_normalized_unique_accounts(): void
+    public function test_registration_switch_and_normalized_unique_accounts(): void
     {
         $s = new AccountService();
-        self::assertNull($s->register('NewPlayer','a long local passphrase'));
+        config(['game.registration_open'=>false]);
+        self::assertSame('closed',$s->register('NewPlayer','a long local passphrase','127.0.0.9'));
+        self::assertFalse(DB::table('accounts')->where('login_key','newplayer')->exists());
+        config(['game.registration_open'=>true]);
+        self::assertSame('created',$s->register('NewPlayer','a long local passphrase','127.0.0.9'));
+        self::assertSame('taken',$s->register('NEWPLAYER','a long local passphrase','127.0.0.9'));
+        self::assertSame('invalid',$s->register('AdminPlayer','a long local passphrase','127.0.0.9'));
+        self::assertSame('invalid',$s->register('OtherPlayer','too short','127.0.0.9'));
+        for ($i=2;$i<AccountPolicy::ADDRESS_REGISTRATION_LIMIT;$i++) { self::assertSame('taken',$s->register('NewPlayer','a long local passphrase','127.0.0.9')); }
+        self::assertSame('limited',$s->register('LatePlayer','a long local passphrase','127.0.0.9'));
+        self::assertSame('created',$s->register('LatePlayer','a long local passphrase','127.0.0.10'));
         self::assertNull($s->provisionLocal('AdminPlayer','a long local passphrase'));
         $a = $s->provisionLocal('TestPlayer','  a long local passphrase  ');
         self::assertNotNull($a);
@@ -65,27 +76,45 @@ final class IdentityFoundationTest extends TestCase
         self::assertNull($s->currentAccount());
     }
 
-    public function test_failure_budget_is_normalized_and_denies_correct_password_after_limit(): void
+    public function test_wrong_passwords_block_the_guesser_but_not_the_owner(): void
     {
         (new AccountService())->provisionLocal('LimitPlayer','a long local passphrase');
         $s = new AuthenticationService();
-        for ($i=0;$i<5;$i++) {
+        for ($i=0;$i<AccountPolicy::PAIR_FAILURE_LIMIT;$i++) {
             self::assertFalse($s->login($i%2?'LIMITPLAYER':'LimitPlayer','wrong password','127.0.0.2'));
         }
-        self::assertFalse($s->login('limitplayer','a long local passphrase','127.0.0.3'));
+        self::assertFalse($s->login('limitplayer','a long local passphrase','127.0.0.2'));
+        self::assertTrue($s->login('limitplayer','a long local passphrase','127.0.0.3'));
     }
 
-    public function test_throttled_account_still_consumes_ip_attempt_budget(): void
+    public function test_address_limit_counts_failures_across_accounts_and_never_successes(): void
     {
         $accounts = new AccountService();
-        $accounts->provisionLocal('BlockedPlayer','a long local passphrase');
         $accounts->provisionLocal('OtherPlayer','a long local passphrase');
         $s = new AuthenticationService();
-        for ($i=0;$i<30;$i++) {
-            self::assertFalse($s->login('BlockedPlayer','wrong password','127.0.0.5'));
+        for ($i=0;$i<AccountPolicy::ADDRESS_FAILURE_LIMIT+2;$i++) {
+            self::assertTrue($s->login('OtherPlayer','a long local passphrase','127.0.0.5'));
+            $s->logout();
+            Auth::forgetGuards();
+        }
+        for ($i=0;$i<AccountPolicy::ADDRESS_FAILURE_LIMIT;$i++) {
+            self::assertFalse($s->login('Nobody'.intdiv($i,3),'wrong password','127.0.0.5'));
         }
         self::assertFalse($s->login('OtherPlayer','a long local passphrase','127.0.0.5'));
         self::assertTrue($s->login('OtherPlayer','a long local passphrase','127.0.0.6'));
+    }
+
+    public function test_ipv6_guesses_are_counted_per_network(): void
+    {
+        (new AccountService())->provisionLocal('SixPlayer','a long local passphrase');
+        $s = new AuthenticationService();
+        for ($i=1;$i<=AccountPolicy::PAIR_FAILURE_LIMIT;$i++) {
+            self::assertFalse($s->login('SixPlayer','wrong password',"2001:db8:0:1::$i"));
+        }
+        self::assertFalse($s->login('SixPlayer','a long local passphrase','2001:db8:0:1:ffff::9'));
+        self::assertTrue($s->login('SixPlayer','a long local passphrase','2001:db8:0:2::1'));
+        self::assertSame(AccountPolicy::network('192.0.2.1'),AccountPolicy::network('::ffff:192.0.2.1'));
+        self::assertNull(AccountPolicy::network('not an address'));
     }
 
     public function test_idle_expiry_and_suspension_revoke_authoritative_grants(): void

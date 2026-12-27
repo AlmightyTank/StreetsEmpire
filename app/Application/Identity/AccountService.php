@@ -6,13 +6,27 @@ use App\Domain\Identity\AccountPolicy as Policy;
 use App\Models\Account;
 use Illuminate\Support\Facades\DB;
 
-/** Trusted internal development API. Never bind these methods to public routes. */
+/** Only register() may be reached from a public route; the rest are development tools. */
 final class AccountService
 {
-    public function register(string $login, string $password): ?Account
+    /** @return 'created'|'closed'|'invalid'|'limited'|'taken' */
+    public function register(string $login, string $password, string $trustedIp): string
     {
-        // No configuration switch or caller-supplied flag can open public admission.
-        return null;
+        if (config('game.registration_open') !== true) { return 'closed'; }
+        $key = Policy::login($login);
+        $network = Policy::network($trustedIp);
+        if ($key === null || $network === null || !Policy::validPassword($password)) { return 'invalid'; }
+        // Counted and committed before hashing, whatever the outcome.
+        $allowed = DB::transaction(function () use ($network): bool {
+            $buckets = new LoginBuckets();
+            $bucket = LoginBuckets::key("register:$network");
+            if ($buckets->lock($bucket) >= Policy::ADDRESS_REGISTRATION_LIMIT) { return false; }
+            $buckets->add($bucket);
+            $buckets->prune();
+            return true;
+        }, 1);
+        if (!$allowed) { return 'limited'; }
+        return $this->insert($login, $key, $password) === null ? 'taken' : 'created';
     }
 
     public function provisionLocal(string $login, string $password): ?Account
@@ -22,6 +36,11 @@ final class AccountService
         if ($key === null || !Policy::validPassword($password)) {
             return null;
         }
+        return $this->insert($login, $key, $password);
+    }
+
+    private function insert(string $login, string $key, string $password): ?Account
+    {
         $hash = Policy::hash($password);
         return DB::transaction(function () use ($login, $key, $hash): ?Account {
             $now = now();

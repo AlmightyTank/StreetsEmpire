@@ -30,13 +30,19 @@ base=http://127.0.0.1:8080
 # Capture the full response first so a failed or truncated transfer cannot pass grep.
 home=$(curl --fail --silent --show-error --max-time 10 "$base/")
 case "$home" in
-    *'Gameplay, account registration and competitive rounds are not available.'*) ;;
-    *) echo 'Unexpected foundation landing page.' >&2; exit 1 ;;
+    *'there is nothing to play yet.'*) ;;
+    *) echo 'Unexpected landing page.' >&2; exit 1 ;;
 esac
 curl --fail --silent --show-error --max-time 10 "$base/up" >/dev/null
 ready=$(curl --fail --silent --show-error --max-time 10 "$base/ready")
 printf '%s' "$ready" | docker compose run --rm -T --no-deps app php -r '$r=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR); exit(($r["status"]??null)==="ready" && ($r["gameplay"]??null)==="disabled" ? 0 : 1);'
-for route in /register /login /logout /forgot-password /reset-password /account /attack /rounds; do
+for route in /register /login; do
+    curl --fail --silent --show-error --max-time 10 -o /dev/null "$base$route"
+done
+# A form without its token is refused, even when the browser claims to be on the same site.
+code=$(curl --silent --show-error --max-time 10 -o /dev/null -w '%{http_code}' -H 'Sec-Fetch-Site: same-origin' -d 'name=nobody&password=nothing' "$base/login")
+[ "$code" = 419 ] || { echo "Tokenless form was not refused: $code" >&2; exit 1; }
+for route in /forgot-password /reset-password /attack /rounds /bank; do
     code=$(curl --silent --show-error --max-time 10 -o /dev/null -w '%{http_code}' "$base$route")
     [ "$code" = 404 ] || { echo "Unexpected route status: $route $code" >&2; exit 1; }
 done

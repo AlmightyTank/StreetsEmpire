@@ -1,4 +1,18 @@
 <?php
 declare(strict_types=1);
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\HomeController;
+use App\Http\Middleware\RequirePlayer;
 use Illuminate\Support\Facades\Route;
-Route::view('/', 'foundation', ['version' => trim((string) file_get_contents(base_path('VERSION')))])->name('foundation');
+
+Route::get('/', HomeController::class)->name('home');
+Route::controller(AccountController::class)->group(function (): void {
+    Route::get('/register', 'registerForm')->name('register');
+    Route::post('/register', 'register');
+    Route::get('/login', 'loginForm')->name('login');
+    Route::post('/login', 'login');
+    Route::middleware(RequirePlayer::class)->group(function (): void {
+        Route::get('/account', 'show')->name('account');
+        Route::post('/logout', 'logout')->name('logout');
+    });
+});

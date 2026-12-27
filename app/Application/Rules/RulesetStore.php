@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 namespace App\Application\Rules;
+use App\Domain\Rules\ActivationGate;
 use App\Domain\Rules\CanonicalJson as C;
+use App\Domain\Rules\LiveRules;
 use App\Domain\Rules\RulesetRevision as R;
 use App\Domain\Empire\EmpireFixture;
 use App\Domain\Empire\RewardFixture;
@@ -129,6 +131,30 @@ final class RulesetStore
             throw new \LogicException('Untrusted synthetic revision.');
         }
         return $row->manifest_hash;
+    }
+
+    /** Stores live rules once; the same revision can never be published with different values. */
+    public function publishLive(string $json): int
+    {
+        if (PHP_SAPI!=='cli') { throw new \LogicException('Rules are published from the command line only.'); }
+        $manifest=LiveRules::parse($json);
+        if (!(new ActivationGate())->allowsLiveRound(json_decode($json,true,16,JSON_THROW_ON_ERROR),app()->environment())) {
+            throw new \LogicException('Provisional rules cannot be published here; they must be approved first.');
+        }
+        return DB::transaction(fn()=>$this->persist($manifest,'live'),1);
+    }
+
+    /** @return array{hash:string,rules:\stdClass} */
+    public function verifiedLive(int $id,?string $pinnedHash=null): array
+    {
+        $row=DB::table('rulesets')->where('id',$id)->first();
+        if (!$row || $row->kind!=='live' || !hash_equals(hash('sha256',$row->canonical_manifest),$row->manifest_hash)
+            || ($pinnedHash!==null && !hash_equals($pinnedHash,$row->manifest_hash))) {
+            throw new \LogicException('Untrusted live rules.');
+        }
+        $rules=LiveRules::parse($row->canonical_manifest);
+        if ($rules->revision!==$row->revision) { throw new \LogicException('Untrusted live rules.'); }
+        return ['hash'=>$row->manifest_hash,'rules'=>$rules];
     }
 
     public function requireTestDatabase(): void

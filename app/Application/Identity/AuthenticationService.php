@@ -9,38 +9,43 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Internal session contract. No HTTP routes expose login, registration or account access.
- * Future private routes MUST use currentAccount(), never Auth::check() alone.
+ * Session contract. Private routes MUST use currentAccount() (the RequirePlayer middleware), never Auth::check() alone.
  */
 final class AuthenticationService
 {
     // Fixed dummy Argon2id digest of an undisclosed random value, not a usable account credential.
     private const DUMMY_HASH = '$argon2id$v=19$m=19456,t=2,p=1$aVVsVzc5d3M1R3hveWRBTg$OcJ03WaWXPHTs2EQdKIBzdRywF6srEnBZo8APKjHQ6o';
 
+    public function __construct(private readonly LoginBuckets $buckets = new LoginBuckets()) {}
+
     public function login(string $login, string $password, string $trustedIp): bool
     {
         $guard = $this->guard();
         if ($guard->check() || !Policy::boundedPassword($password)) { return false; }
-        $address = filter_var($trustedIp, FILTER_VALIDATE_IP);
-        $secret = config('app.key');
-        if ($address === false || !is_string($secret) || $secret === '') { return false; }
+        $network = Policy::network($trustedIp);
+        if ($network === null) { return false; }
         $key = Policy::login($login);
-        $accountBucket = hash_hmac('sha256','account:'.($key ?? '!invalid'),$secret);
-        $ipBucket = hash_hmac('sha256','ip:'.bin2hex(inet_pton($address)),$secret);
-        // Charged and committed first, so one address never holds its counter locked while hashing.
-        if (!$this->chargeAddress($ipBucket)) { return false; }
+        $name = $key ?? '!invalid';
+        $pair = LoginBuckets::key("pair:$name:$network");
+        $byAddress = LoginBuckets::key("address:$network");
+        $byAccount = LoginBuckets::key("account:$name");
         $started = false;
         try {
-            return DB::transaction(function () use ($guard,$key,$password,$accountBucket,&$started): bool {
-                // Attempts on one account take turns, so the failure limit is exact and at most one hash
-                // runs per account. Other accounts are not delayed. PHP-FPM's worker count bounds the total.
+            return DB::transaction(function () use ($guard,$key,$password,$pair,$byAddress,$byAccount,&$started): bool {
+                // Attempts on one account from one network take turns, so that limit is exact. Nobody else waits.
+                // PHP-FPM's worker count bounds how many hashes run at once.
                 DB::statement("set local lock_timeout = '5s'");
-                [$window,$failures] = $this->lockBucket($accountBucket);
-                if ($failures === null || $failures >= Policy::ACCOUNT_FAILURE_LIMIT) { return false; }
-                $account = $key === null ? null : Account::query()->where('login_key',$key)->lockForUpdate()->first();
-                $valid = Policy::verify($password,$account?->password ?? self::DUMMY_HASH);
-                if (!$valid || $account === null || $account->status !== 'active') {
-                    $this->setBucket($accountBucket,$window,$failures+1);
+                if ($this->buckets->lock($pair) >= Policy::PAIR_FAILURE_LIMIT
+                    || $this->buckets->count($byAddress) >= Policy::ADDRESS_FAILURE_LIMIT
+                    || $this->buckets->count($byAccount) >= Policy::ACCOUNT_FAILURE_LIMIT) { return false; }
+                // Hash before locking the account, so strangers' guesses never make its owner wait.
+                $seen = $key === null ? null : Account::query()->where('login_key',$key)->first();
+                $valid = Policy::verify($password,$seen?->password ?? self::DUMMY_HASH);
+                $account = $valid && $seen !== null ? Account::query()->lockForUpdate()->find($seen->id) : null;
+                if ($account === null || $account->status !== 'active' || !hash_equals($seen->password,$account->password)) {
+                    // Always in this order, so two failures can never deadlock.
+                    foreach ([$pair,$byAccount,$byAddress] as $bucket) { $this->buckets->add($bucket); }
+                    $this->buckets->prune();
                     return false;
                 }
                 // Upgrade legacy lower-cost Argon2id hashes only; never downgrade stronger settings.
@@ -144,39 +149,5 @@ final class AuthenticationService
     private function clock(): int
     {
         return (int) DB::selectOne('select floor(extract(epoch from clock_timestamp()))::bigint as now_epoch')->now_epoch;
-    }
-
-    /** Counts one attempt against the address, including attempts on throttled accounts. */
-    private function chargeAddress(string $key): bool
-    {
-        return DB::transaction(function () use ($key): bool {
-            [$window,$attempts] = $this->lockBucket($key);
-            if ($attempts === null || $attempts >= Policy::IP_ATTEMPT_LIMIT) { return false; }
-            $this->setBucket($key,$window,$attempts+1);
-            // Skipping locked rows means this cleanup can never wait, so it cannot deadlock.
-            DB::delete('delete from account_login_buckets where bucket_key in (select bucket_key from account_login_buckets where window_start < ? order by window_start limit 100 for update skip locked)', [$window-Policy::LOGIN_WINDOW]);
-            return true;
-        },1);
-    }
-
-    /**
-     * Creates or resets the counter for the current window and holds its row lock until commit.
-     * @return array{int,?int} window and attempts; null attempts means the database clock went backwards.
-     */
-    private function lockBucket(string $key): array
-    {
-        $row = DB::selectOne('insert into account_login_buckets as b (bucket_key,window_start,attempts) values (?,?,0)
-            on conflict (bucket_key) do update set
-                attempts = case when b.window_start < excluded.window_start then 0 else b.attempts end,
-                window_start = greatest(b.window_start,excluded.window_start)
-            returning window_start, attempts', [$key,Policy::window($this->clock())]);
-        $window = (int)$row->window_start;
-        // Read the clock again: the window may have rolled over while waiting for the lock.
-        return [$window,$window > Policy::window($this->clock()) ? null : (int)$row->attempts];
-    }
-
-    private function setBucket(string $key,int $window,int $attempts): void
-    {
-        DB::table('account_login_buckets')->updateOrInsert(['bucket_key'=>$key],['window_start'=>$window,'attempts'=>$attempts]);
     }
 }

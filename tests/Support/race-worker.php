@@ -30,7 +30,7 @@ $auth=new AuthenticationService();
 if (isset($job['as']) && !$auth->login($job['as'],'a long local passphrase',$job['ip'])) { throw new RuntimeException('Setup login failed.'); }
 $run=match($job['op']) {
     'login'=>fn(...$a)=>$auth->login(...$a),
-    'provision'=>fn(...$a)=>(new AccountService())->provisionLocal(...$a)?->id,
+    'register'=>fn(...$a)=>(new AccountService())->register(...$a),
     'reserve'=>fn(...$a)=>(new RoundService($rules))->reserveSynthetic(...$a),
     'buy'=>fn(...$a)=>(new PurchaseService($rules,$auth))->buy(...$a),
     'sell'=>fn(...$a)=>(new SaleService($rules,$auth))->sell(...$a),

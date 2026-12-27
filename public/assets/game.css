@@ -1,0 +1,37 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#1b1b1b;color:#dcdcdc;font:12px/1.4 Verdana,Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:#9fc0e8}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.wrap{max-width:1000px;margin:0 auto;padding:6px}
+header{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;border:1px solid #555;background:#262626;padding:4px 8px}
+header span{min-width:0;overflow-wrap:anywhere}
+header a{color:#fff;font-weight:bold;letter-spacing:2px;text-decoration:none}
+.cols{display:grid;grid-template-columns:140px minmax(0,1fr);gap:6px;margin-top:6px}
+nav{border:1px solid #555;background:#222;align-self:start}
+nav h2{font-size:11px;margin:0;padding:2px 6px;background:#383838;color:#e6c04a}
+nav a,nav button{display:block;width:100%;padding:3px 8px;border:0;background:none;color:#9fc0e8;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{text-decoration:underline}
+nav a[aria-current]{background:#3a3a3a;color:#fff;font-weight:bold}
+.box{border:1px solid #555;background:#222;margin:0 0 6px;overflow-wrap:anywhere}
+.box>h1,.box>h2{font-size:12px;margin:0;padding:3px 6px;background:#383838;color:#fff}
+.box>p,.box>form{margin:0;padding:6px}
+.notice{border-color:#6fcf6f}
+.error{border-color:#ff8080;color:#ff8080}
+.gold{color:#e6c04a}
+.dim{color:#a5a5a5}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #444;padding:3px 6px;text-align:left}
+th{background:#2c2c2c;color:#bbb;font-weight:normal;width:12em}
+label{display:block;color:#fff}
+.field{margin:0 0 8px}
+.field input{display:block;width:100%;max-width:22em;margin:2px 0;font:inherit;background:#111;color:#eee;border:1px solid #888;padding:3px 4px}
+main form>button{font:inherit;background:#3a3a3a;color:#eee;border:1px solid #888;padding:3px 12px;cursor:pointer}
+footer{color:#a5a5a5;padding:6px;text-align:center}
+@media(max-width:640px){
+body{font-size:14px}
+.cols{grid-template-columns:minmax(0,1fr)}
+nav a,nav button{padding:11px 10px}
+.field input,main form>button{font-size:16px;min-height:44px}
+th{width:8em}
+}

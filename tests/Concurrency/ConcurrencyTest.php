@@ -6,6 +6,7 @@ use App\Application\Alliance\AllianceFoundationService;
 use App\Application\Alliance\InvitationService;
 use App\Application\Empire\LedgerReader;
 use App\Application\Empire\RewardService;
+use App\Application\Identity\LoginBuckets;
 use App\Application\Rounds\RoundService;
 use App\Application\Rules\RulesetStore;
 use App\Domain\Store\SalePolicy;
@@ -47,25 +48,33 @@ final class ConcurrencyTest extends TestCase
         $r=$this->race(array_map(fn($i)=>$login('Racer0','10.0.1.'.$i),range(1,8)));
         self::assertSame(array_fill(0,8,true),$r);
         self::assertSame(32,DB::table('account_sessions')->count());
-        // 24 of the address's 30 attempts are used, so exactly six more get through.
+        // Successes never use up the address's allowance.
         $r=$this->race(array_map(fn($i)=>$login('Racer'.$i,'10.0.0.1'),range(0,7)));
-        self::assertCount(AccountPolicy::IP_ATTEMPT_LIMIT-24,array_filter($r));
-        // Parallel guessing cannot exceed the failure limit or lose a count.
-        $r=$this->race(array_map(fn($i)=>$login('Racer1','10.0.2.'.$i,'a wrong passphrase'),range(1,8)));
+        self::assertSame(array_fill(0,8,true),$r);
+        $attempts=fn(string $bucket)=>(int)DB::table('account_login_buckets')->where('bucket_key',LoginBuckets::key($bucket))->value('attempts');
+        // Parallel guessing from one address cannot exceed the limit or lose a count, and locks out only itself.
+        $r=$this->race(array_map(fn($i)=>$login('Racer1','10.0.2.1','a wrong passphrase'),range(1,8)));
         self::assertSame(array_fill(0,8,false),$r);
-        $bucket=hash_hmac('sha256','account:racer1',config('app.key'));
-        self::assertSame(AccountPolicy::ACCOUNT_FAILURE_LIMIT,(int)DB::table('account_login_buckets')->where('bucket_key',$bucket)->value('attempts'));
-        self::assertSame([false],$this->race([$login('Racer1','10.0.3.1')]));
+        self::assertSame(AccountPolicy::PAIR_FAILURE_LIMIT,$attempts('pair:racer1:'.AccountPolicy::network('10.0.2.1')));
+        self::assertSame(AccountPolicy::PAIR_FAILURE_LIMIT,$attempts('address:'.AccountPolicy::network('10.0.2.1')));
+        self::assertSame([false,true],$this->race([$login('Racer1','10.0.2.1'),$login('Racer1','10.0.3.1')]));
+        // Guesses from eight addresses at once are all counted against the account.
+        $r=$this->race(array_map(fn($i)=>$login('Racer2','10.0.4.'.$i,'a wrong passphrase'),range(1,8)));
+        self::assertSame(array_fill(0,8,false),$r);
+        self::assertSame(8,$attempts('account:racer2'));
         self::assertTrue($this->overlapped,'No two contenders ever overlapped; the races prove nothing.');
     }
 
     public function test_simultaneous_registration_is_unique_and_respects_capacity(): void
     {
         for ($trial=0;$trial<3;$trial++) {
-            $r=$this->race(array_map(fn($i)=>['op'=>'provision','args'=>[$i%2?"Unique$trial":"UNIQUE$trial",self::PASSWORD]],range(0,5)));
-            self::assertCount(1,array_filter($r));
+            $r=$this->race(array_map(fn($i)=>['op'=>'register','args'=>[$i%2?"Unique$trial":"UNIQUE$trial",self::PASSWORD,"10.1.$trial.1"]],range(0,5)));
+            self::assertEquals(['created'=>1,'taken'=>5],array_count_values($r));
             self::assertSame(1,DB::table('accounts')->where('login_key',"unique$trial")->count());
         }
+        // Ten places per address, twelve different names at once: exactly ten get in.
+        $r=$this->race(array_map(fn($i)=>['op'=>'register','args'=>["Crowd$i",self::PASSWORD,'10.1.9.1']],range(1,12)));
+        self::assertSame(AccountPolicy::ADDRESS_REGISTRATION_LIMIT,array_count_values($r)['created']);
         $ids=$this->accounts('Entrant',8);$rounds=new RoundService(new RulesetStore());$now=$this->clock();
         for ($trial=0;$trial<3;$trial++) {
             $round=$rounds->scheduleSynthetic($now-30,$now+600,$now+600,$now+3600,3);

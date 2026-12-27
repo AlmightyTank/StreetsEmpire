@@ -13,6 +13,7 @@ use App\Application\Empire\RetentionService;
 use App\Application\Empire\RewardService;
 use App\Application\Empire\SaleService;
 use App\Application\Empire\ScoutService;
+use App\Application\Rounds\LiveRoundService;
 use App\Application\Rules\RulesetStore;
 use App\Domain\Competition\EncounterFixture;
 use App\Domain\Competition\SkirmishFixture;
@@ -78,7 +79,7 @@ final class MigrationRollbackTest extends TestCase
             }
             self::assertSame($counts,$this->counts(),basename($file));
         }
-        $this->assertRollbackRefused('Visibility history exists');
+        $this->assertRollbackRefused('Live round data exists');
         self::assertSame($counts,array_replace($this->counts(),['migrations'=>$counts['migrations']]));
         $this->migrateSchema();
         self::assertSame($counts,$this->counts());
@@ -105,7 +106,9 @@ final class MigrationRollbackTest extends TestCase
     {
         DB::table('jobs')->insert(['queue'=>'default','payload'=>'{}','attempts'=>0,'available_at'=>0,'created_at'=>0]);
         [$round,$e]=$this->activeRound('Holder',3);
-        $rules=new RulesetStore();$catalog=SalePolicy::catalogHash();
+        $rules=new RulesetStore();$now=$this->clock();
+        (new LiveRoundService($rules))->schedule(file_get_contents(base_path('rules/live/SE-LIVE-0001.json')),$now+60,$now+600,$now+3600,10);
+        $catalog=SalePolicy::catalogHash();
         $this->as('Holder0',function ($auth) use ($rules,$round,$e,$catalog): void {
             $rev=fn()=>$this->revision($e[0]);
             self::assertNotNull((new RewardService($rules,$auth))->vote($round,$rev(),'fill-vote-000001','A'));

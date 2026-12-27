@@ -1,10 +1,12 @@
 name: streetsempire-reboot
+# provenance: false keeps an unchanged image's ID the same, so validate-local.sh can compare it.
 services:
   db:
     image: streetsempire-reboot-db
     build:
       context: .
       target: db
+      provenance: false
     environment:
       POSTGRES_DB: streetsempire
       POSTGRES_USER: streetsempire
@@ -21,6 +23,7 @@ services:
     build:
       context: .
       target: app
+      provenance: false
     env_file: .env
     volumes:
       - .:/app
@@ -32,6 +35,7 @@ services:
     build:
       context: .
       target: web
+      provenance: false
     ports:
       - "127.0.0.1:8080:80"
     volumes:
@@ -41,10 +45,9 @@ services:
       - app
   test-db:
     profiles: ["test"]
+    # Built by the db service above.
     image: streetsempire-reboot-db
-    build:
-      context: .
-      target: db
+    pull_policy: never
     environment:
       POSTGRES_DB: streetsempire_test
       POSTGRES_USER: streetsempire

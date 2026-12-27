@@ -10,7 +10,7 @@ done
 [ "$(grep -Ec '^FROM [^ ]+@sha256:[0-9a-f]{64} AS [a-z]+$' Dockerfile)" = "$(grep -c '^FROM ' Dockerfile)" ]
 [ "$(grep -Ec '^    image: streetsempire-reboot-(app|db|web)$' compose.yaml)" = "$(grep -c '^    image: ' compose.yaml)" ]
 docker compose config --quiet
-docker compose --profile test build
+docker compose build
 # Compilers and headers belong in the build stage only.
 docker compose run --rm --no-deps app sh -c '! command -v gcc && ! command -v cc && ! command -v make && [ ! -e /usr/local/include/php ] && [ ! -e /usr/include/libpq-fe.h ]' || { echo 'Build tools found in the app image.' >&2; exit 1; }
 docker compose run --rm --no-deps app composer validate --strict --no-check-all --no-check-publish

@@ -47,7 +47,7 @@ final class AccountController
     {
         if ($this->auth->currentAccount()) { return redirect()->route('account'); }
         $name = $this->field($request, 'name');
-        if ($this->auth->login($name, $this->field($request, 'password'), (string) $request->ip())) { return redirect()->route('account'); }
+        if ($this->auth->login($name, $this->field($request, 'password'), (string) $request->ip())) { return redirect()->route('headquarters'); }
         // One message for every cause, so it never reveals whether a name exists or is suspended.
         return redirect()->route('login')->withInput(['name' => $name])
             ->withErrors('Wrong name or password. After 5 wrong tries, wait 15 minutes.');
@@ -59,9 +59,9 @@ final class AccountController
         return redirect()->route('home')->with('notice', 'You are logged out.');
     }
 
-    public function show(LiveRoundService $rounds): View
+    public function show(Request $request, LiveRoundService $rounds): View
     {
-        return view('account.show', ['round' => $rounds->current()]);
+        return view('account.show', ['summary' => $rounds->summary((int) $request->attributes->get('account')->id)]);
     }
 
     private function field(Request $request, string $name): string

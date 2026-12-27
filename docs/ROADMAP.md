@@ -1,6 +1,6 @@
 # Development roadmap
 
-Revised 2026-12-27 from the [repository audit](audit/README.md). It assumes the recommended answers to decisions D-01 to D-06 and replaces the milestone list in the v0.0A master specification.
+Revised 2026-12-27 from the [repository audit](audit/README.md). It follows the owner's decisions D-01 to D-06 and replaces the milestone list in the v0.0A master specification.
 
 Completed slices keep their names. New work continues the lettering inside each milestone. Current status is in the [progress tracker](PROGRESS.md).
 
@@ -33,7 +33,7 @@ A slice is done only when all of these are true:
 
 ## v0.0 Planning and architecture
 
-**Done:** A to M, and the audit. Evidence: [L](development/v0.0L-baseline-repair.md), [M](development/v0.0M-container-images.md). Only the merge into `main` remains.
+**Done:** A to M, and the audit. Evidence: [L](development/v0.0L-baseline-repair.md), [M](development/v0.0M-container-images.md). Merged into `main` on 2026-12-27, which completes the milestone.
 
 | Slice | Work | Acceptance criteria |
 |---|---|---|
@@ -46,7 +46,7 @@ A slice is done only when all of these are true:
 
 **Done, rules only:** A identity, B rounds, C empire and turns, D rewards, E integration.
 
-**Done, usable by visitors:** F. Evidence: [live accounts](development/v0.1F-live-accounts.md).
+**Done, usable by visitors:** F, G. Evidence: [F](development/v0.1F-live-accounts.md), [G](development/v0.1G-join-round.md).
 
 | Slice | Work | Acceptance criteria |
 |---|---|---|

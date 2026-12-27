@@ -2,15 +2,15 @@
 
 Update this file with every slice. Criteria are in the [roadmap](ROADMAP.md).
 
-- **Current version:** v0.5F.1 rules engine, plus live accounts from v0.1F. Visitors can register and log in; there is nothing to play yet.
-- **Next slice:** v0.1G, join a round
-- **Estimated completion:** 23% ([method](audit/README.md#completion-estimate))
-- **Waiting on the owner:** confirmation of D-05 and D-06 in the [audit](audit/README.md#decisions), and the [starting values](development/v0.1F-live-accounts.md#starting-values-need-a-decision)
+- **Current version:** v0.5F.1 rules engine, plus live accounts and rounds. Visitors can register, join a round and see their empire; there are no actions yet.
+- **Next slice:** v0.1H, characters
+- **Estimated completion:** 24% ([method](audit/README.md#completion-estimate))
+- **Waiting on the owner:** nothing
 
 | Milestone | Finished, rules only | Remaining | Complete |
 |---|---|---|---:|
-| v0.0 Planning and architecture | A to M, audit | Merge into `main` | 98% |
-| v0.1 Accounts and player foundation | A to E; F is live | G to I | 60% |
+| v0.0 Planning and architecture | All | None | 100% |
+| v0.1 Accounts and player foundation | A to E; F and G are live | H, I | 70% |
 | v0.2 Turns and economy | A to F | G to K | 40% |
 | v0.3 Store, equipment and valuation | A to F | G to I | 40% |
 | v0.4 Combat and competition | A to F, no combat results | G to M | 15% |
@@ -29,12 +29,12 @@ Update this file with every slice. Criteria are in the [roadmap](ROADMAP.md).
 
 | ID | Problem | Fixed in |
 |---|---|---|
-| B-01 | Gameplay limited to the test database. Accounts and rounds are now live; empires and actions are not | v0.1G, v0.2G |
+| B-01 | Gameplay limited to the test database. Accounts, rounds and empires are now live; actions are not | v0.2G |
 | B-04 | Rounds with players cannot finish | v0.7C |
 | B-05 | Actions slow down as history grows | v0.2G |
 | B-06 | Departures are optional | v0.2I |
 | B-07 | Lower payout has no cost | v0.2I |
-| B-08 | Balance values fixed in triggers. Live rules now hold turn and starting values; prices do not | v0.1G, v0.2G |
+| B-08 | Balance values fixed in triggers. Live rules now hold turn and starting values; prices do not | v0.2G |
 
 Fixed in v0.0L: B-02 (dependencies), B-03 (logins), B-10 (concurrency tests), B-11 (version labels). Fixed in v0.0M: B-12 (container image scan). Fixed in v0.1F: B-09 (one stranger locking an account).
 
@@ -42,6 +42,8 @@ Fixed in v0.0L: B-02 (dependencies), B-03 (logins), B-10 (concurrency tests), B-
 
 | Date | Entry |
 |---|---|
+| 2026-12-27 | v0.1G join a round: [results](development/v0.1G-join-round.md). First player-owned empires. 62 tests pass |
+| 2026-12-27 | Foundation, v0.0M and v0.1F merged into `main` with every check passing |
 | 2026-12-27 | v0.1F live accounts: [results](development/v0.1F-live-accounts.md). First usable pages. 51 tests pass |
 | 2026-12-27 | v0.0M container images: [results](development/v0.0M-container-images.md) |
 | 2026-12-27 | v0.0L baseline repair: [results](development/v0.0L-baseline-repair.md). 41 tests pass. Image scan run, fails |

@@ -7,6 +7,8 @@ final class LiveRules
 {
     public const EDITION = 'streetsempire';
     private const STOCK = ['RES-003','RES-004','RES-005','RES-006','RES-007','RES-008','RES-009','RES-010','RES-011','RES-012','RES-013'];
+    /** The only city that exists until v0.4L. */
+    private const CITY = 'CITY-001';
     private const MAX_STOCK = 1000000;
 
     public static function parse(string $json): \stdClass
@@ -27,7 +29,7 @@ final class LiveRules
             || !self::between($t->cap, 1, 10000) || !self::between($t->grant, 1, $t->cap) || !self::between($t->intervalSeconds, 60, 86400)) { return false; }
         if (!self::keys($i, ['cashCents','turns','city','payoutPercent','crewMorale','enforcerMorale','stock'])
             || !self::between($i->cashCents, 0, 1000000000) || !self::between($i->turns, 0, $t->cap)
-            || !is_string($i->city) || preg_match('/\ACITY-[0-9]{3}\z/D', $i->city) !== 1
+            || $i->city !== self::CITY
             || !self::between($i->payoutPercent, 0, 100) || !self::between($i->crewMorale, 0, 100) || !self::between($i->enforcerMorale, 0, 100)
             || !self::keys($i->stock, self::STOCK)) { return false; }
         foreach ((array)$i->stock as $n) { if (!self::between($n, 0, self::MAX_STOCK)) { return false; } }

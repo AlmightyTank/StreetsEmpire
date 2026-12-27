@@ -30,7 +30,7 @@ base=http://127.0.0.1:8080
 # Capture the full response first so a failed or truncated transfer cannot pass grep.
 home=$(curl --fail --silent --show-error --max-time 10 "$base/")
 case "$home" in
-    *'there is nothing to play yet.'*) ;;
+    *'there are no actions to take yet.'*) ;;
     *) echo 'Unexpected landing page.' >&2; exit 1 ;;
 esac
 curl --fail --silent --show-error --max-time 10 "$base/up" >/dev/null

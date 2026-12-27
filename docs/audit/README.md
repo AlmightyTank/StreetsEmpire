@@ -59,7 +59,7 @@ Not run: container image vulnerability scan (Trivy is not installed here), rollb
 
 ## Decisions
 
-The brief and the older documents disagreed. **The owner confirmed D-01, D-02 and D-04 on 2026-12-27.** D-03 follows from D-02. D-05 and D-06 are working assumptions the owner has not yet confirmed; nothing is merged into `main` without approval.
+The brief and the older documents disagreed. **The owner confirmed D-01, D-02 and D-04 on 2026-12-27.** D-03 follows from D-02. The owner confirmed D-05 and approved the first merge into `main` (D-06) later the same day. Later merges into `main` still need approval.
 
 | ID | Question | Answer |
 |---|---|---|

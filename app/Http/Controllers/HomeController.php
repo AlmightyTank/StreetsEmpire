@@ -9,6 +9,6 @@ final class HomeController
 {
     public function __invoke(LiveRoundService $rounds): View
     {
-        return view('home', ['round' => $rounds->current(), 'version' => trim((string) file_get_contents(base_path('VERSION')))]);
+        return view('home', ['summary' => $rounds->summary(null), 'version' => trim((string) file_get_contents(base_path('VERSION')))]);
     }
 }

@@ -18,6 +18,18 @@ final class RoundPolicy
         return $state === 'REGISTRATION' && $now >= $opens && $now < $closes && $count >= 0 && $count < $capacity;
     }
 
+    /** Live rounds may accept players until they end. */
+    public static function validLiveSchedule(int $opens, int $closes, int $starts, int $ends, int $capacity): bool
+    {
+        return $opens >= 0 && $opens < $starts && $opens < $closes && $closes <= $ends && $starts < $ends
+            && $ends <= self::MAX_EPOCH && $capacity >= 1 && $capacity <= 2147483647;
+    }
+
+    public static function canJoin(string $state, int $now, int $opens, int $closes): bool
+    {
+        return in_array($state, ['REGISTRATION','ACTIVE'], true) && $now >= $opens && $now < $closes;
+    }
+
     public static function next(string $state, int $now, int $opens, int $starts, int $ends, bool $finalSnapshotVerified): ?string
     {
         return match ($state) {

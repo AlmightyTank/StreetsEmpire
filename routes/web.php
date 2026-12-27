@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\HeadquartersController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\RequirePlayer;
 use Illuminate\Support\Facades\Route;
@@ -13,6 +14,8 @@ Route::controller(AccountController::class)->group(function (): void {
     Route::post('/login', 'login');
     Route::middleware(RequirePlayer::class)->group(function (): void {
         Route::get('/account', 'show')->name('account');
+        Route::get('/headquarters', [HeadquartersController::class, 'show'])->name('headquarters');
+        Route::post('/join', [HeadquartersController::class, 'join'])->name('join');
         Route::post('/logout', 'logout')->name('logout');
     });
 });

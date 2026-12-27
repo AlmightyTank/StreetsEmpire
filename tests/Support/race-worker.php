@@ -12,6 +12,7 @@ use App\Application\Empire\SaleService;
 use App\Application\Empire\ScoutService;
 use App\Application\Identity\AccountService;
 use App\Application\Identity\AuthenticationService;
+use App\Application\Rounds\JoinService;
 use App\Application\Rounds\RoundService;
 use App\Application\Rules\RulesetStore;
 use Illuminate\Support\Facades\DB;
@@ -31,6 +32,7 @@ if (isset($job['as']) && !$auth->login($job['as'],'a long local passphrase',$job
 $run=match($job['op']) {
     'login'=>fn(...$a)=>$auth->login(...$a),
     'register'=>fn(...$a)=>(new AccountService())->register(...$a),
+    'join'=>fn(...$a)=>(new JoinService($rules))->join(...$a),
     'reserve'=>fn(...$a)=>(new RoundService($rules))->reserveSynthetic(...$a),
     'buy'=>fn(...$a)=>(new PurchaseService($rules,$auth))->buy(...$a),
     'sell'=>fn(...$a)=>(new SaleService($rules,$auth))->sell(...$a),

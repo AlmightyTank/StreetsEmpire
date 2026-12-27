@@ -2,23 +2,23 @@
 declare(strict_types=1);
 namespace Tests\Concurrency;
 
+use App\Application\Rounds\JoinService;
 use App\Application\Rounds\LiveRoundService;
 use App\Application\Rounds\RoundService;
 use App\Application\Rules\RulesetStore;
 use Illuminate\Database\QueryException;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
+use Tests\Support\Browser;
 use Tests\Support\IsolatedSchema;
 use Tests\TestCase;
 
 /** Pages as a browser sees them, with form tokens enforced, and live rounds beside test-only ones. */
 final class LiveAccountsTest extends TestCase
 {
-    use IsolatedSchema;
+    use IsolatedSchema, Browser;
 
     private const PASS='correct horse battery staple';
-    private string $address='192.0.2.10';
 
     protected function setUp(): void
     {
@@ -53,12 +53,12 @@ final class LiveAccountsTest extends TestCase
         $this->page('get','/account')->assertRedirect('/login');
         $this->send('/login',['name'=>'newplayer','password'=>'not the password'])->assertRedirect('/login');
         $this->page('get','/login')->assertSee('Wrong name or password.')->assertSee('value="newplayer"',false)->assertDontSee('not the password');
-        $this->send('/login',['name'=>'newplayer','password'=>self::PASS])->assertRedirect('/account');
+        $this->send('/login',['name'=>'newplayer','password'=>self::PASS])->assertRedirect('/headquarters');
         $this->page('get','/account')->assertOk()->assertSee('NewPlayer');
         // An expired login must not get in the way of a new one.
         DB::table('account_sessions')->update(['issued_at'=>1,'last_seen_at'=>1]);
         $this->page('get','/login')->assertOk()->assertSee('Password');
-        $this->send('/login',['name'=>'newplayer','password'=>self::PASS])->assertRedirect('/account');
+        $this->send('/login',['name'=>'newplayer','password'=>self::PASS])->assertRedirect('/headquarters');
     }
 
     public function test_registration_explains_refusals_and_can_be_closed(): void
@@ -91,7 +91,7 @@ final class LiveAccountsTest extends TestCase
         }
         self::assertSame(0,DB::table('account_sessions')->count());
         self::assertSame(1,DB::table('accounts')->count());
-        $this->send('/login',$form)->assertRedirect('/account');
+        $this->send('/login',$form)->assertRedirect('/headquarters');
         $this->page('post','/logout')->assertStatus(419);
         $this->page('get','/logout')->assertStatus(405);
         $this->page('get','/account')->assertOk();
@@ -104,7 +104,7 @@ final class LiveAccountsTest extends TestCase
         for ($i=0;$i<8;$i++) { $this->send('/login',['name'=>'Owner0','password'=>'a wrong passphrase'])->assertRedirect('/login'); }
         $this->send('/login',['name'=>'Owner0','password'=>self::PASSWORD])->assertRedirect('/login');
         $this->address='192.0.2.10';
-        $this->send('/login',['name'=>'Owner0','password'=>self::PASSWORD])->assertRedirect('/account');
+        $this->send('/login',['name'=>'Owner0','password'=>self::PASSWORD])->assertRedirect('/headquarters');
     }
 
     public function test_live_round_is_scheduled_shown_and_advanced_by_time(): void
@@ -112,7 +112,7 @@ final class LiveAccountsTest extends TestCase
         $this->artisan('rounds:schedule',['rules'=>'../../composer.json'])->assertExitCode(1);
         $this->artisan('rounds:schedule',['rules'=>'SE-LIVE-0001.json','--starts'=>'yesterday'])->assertExitCode(1);
         $this->artisan('rounds:schedule',['rules'=>'SE-LIVE-0001.json','--starts'=>'2030-01-02 03:04','--ends'=>'2030-02-02'])->assertExitCode(0);
-        $this->page('get','/')->assertOk()->assertSee('2 Jan 2030, 03:04')->assertSee('Joining a round is not built yet.');
+        $this->page('get','/')->assertOk()->assertSee('2 Jan 2030, 03:04')->assertSee('Log in to join.');
         self::assertSame('REGISTRATION',DB::table('rounds')->value('state'));
         $this->artisan('rounds:schedule',['rules'=>'SE-LIVE-0001.json'])->expectsOutput('Another live round has not finished yet.')->assertExitCode(1);
         self::assertSame(1,DB::table('rounds')->count());
@@ -158,6 +158,7 @@ final class LiveAccountsTest extends TestCase
             $id=(new LiveRoundService(new RulesetStore()))->schedule(file_get_contents(base_path('rules/live/SE-LIVE-0001.json')),$now-1,$now+600,$now+3600,10);
             self::assertSame(1,(new LiveRoundService(new RulesetStore()))->advanceDue());
             self::assertFalse(DB::selectOne('select se_storage_denied(?) as denied',[$id])->denied);
+            self::assertSame('joined',(new JoinService(new RulesetStore()))->join($id,$this->accounts('Settler',1)[0]));
             self::assertTrue(DB::selectOne('select se_storage_denied(?) as denied',[$id+1])->denied);
             // The services refuse first...
             $this->app->instance('env','testing');
@@ -176,28 +177,5 @@ final class LiveAccountsTest extends TestCase
             config(['database.connections.pgsql.database'=>$home,'database.connections.pgsql.search_path'=>$path]);DB::purge('pgsql');
             DB::statement("DROP DATABASE IF EXISTS $other WITH (FORCE)");
         }
-    }
-
-    /** Loads the form's page, then submits it with that page's token, as a browser would. */
-    private function send(string $url,array $data,?string $from=null): TestResponse
-    {
-        $html=$this->page('get',$from??$url)->getContent();
-        $token=preg_match('/name="_token" value="([^"]+)"/',$html,$m)===1?$m[1]:csrf_token();
-        return $this->page('post',$url,$data+['_token'=>$token]);
-    }
-
-    private function page(string $method,string $url,array $data=[],array $server=[]): TestResponse
-    {
-        Auth::forgetGuards();
-        view()->share('player',null);
-        $response=$this->call($method,$url,$data,$this->prepareCookiesForRequest(),[],$server+['REMOTE_ADDR'=>$this->address]);
-        $cookie=$response->getCookie(config('session.cookie'));
-        if ($cookie!==null) { $this->withCookie($cookie->getName(),$cookie->getValue()); }
-        return $response;
-    }
-
-    private function cookie(): string
-    {
-        return $this->defaultCookies[config('session.cookie')]??'';
     }
 }

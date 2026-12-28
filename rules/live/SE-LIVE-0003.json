@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "revision": "SE-LIVE-0003",
+  "targetEdition": "streetsempire",
+  "kind": "live",
+  "status": "provisional",
+  "ordinaryTurns": {"grant": 2, "intervalSeconds": 600, "cap": 200},
+  "initial": {
+    "cashCents": 500000,
+    "turns": 200,
+    "city": "CITY-001",
+    "payoutPercent": 35,
+    "crewMorale": 100,
+    "enforcerMorale": 100,
+    "stock": {
+      "RES-003": 1, "RES-004": 1, "RES-005": 10, "RES-006": 1, "RES-007": 1, "RES-008": 0,
+      "RES-009": 0, "RES-010": 1, "RES-011": 0, "RES-012": 0, "RES-013": 0
+    }
+  },
+  "characters": {
+    "TYPE-01": {"name": "Hustler", "summary": "Makes the most money and is easy to rob.",
+      "percent": {"income": 8, "recruiting": 0, "attack": -8, "defence": -8, "spying": 0}},
+    "TYPE-02": {"name": "Bruiser", "summary": "Hits hardest but earns less.",
+      "percent": {"income": -4, "recruiting": 0, "attack": 15, "defence": -5, "spying": 0}},
+    "TYPE-03": {"name": "Warden", "summary": "Very hard to beat at home, weak away from it.",
+      "percent": {"income": -3, "recruiting": 0, "attack": -10, "defence": 20, "spying": 0}},
+    "TYPE-04": {"name": "Organizer", "summary": "Builds the biggest crew on a smaller share of the money.",
+      "percent": {"income": -6, "recruiting": 8, "attack": 0, "defence": -5, "spying": 0}},
+    "TYPE-05": {"name": "Shadow", "summary": "Knows what rivals are hiding, but grows slowly.",
+      "percent": {"income": 0, "recruiting": -5, "attack": -8, "defence": 0, "spying": 25}},
+    "TYPE-06": {"name": "Kingpin", "summary": "A little better at most things but a poor spy.",
+      "percent": {"income": 2, "recruiting": 2, "attack": 4, "defence": 4, "spying": -12}}
+  }
+}

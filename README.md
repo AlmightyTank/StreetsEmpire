@@ -5,7 +5,7 @@ A clean, independently implemented browser-based strategy game inspired by class
 - [Repository audit, 2026-12-27](docs/audit/README.md)
 - [Roadmap and acceptance criteria](docs/ROADMAP.md)
 - [Progress tracker](docs/PROGRESS.md)
-- Results: [v0.0L baseline repair](docs/development/v0.0L-baseline-repair.md), [v0.0M container images](docs/development/v0.0M-container-images.md), [v0.1F live accounts](docs/development/v0.1F-live-accounts.md), [v0.1G join a round](docs/development/v0.1G-join-round.md)
+- Results: [v0.0L baseline repair](docs/development/v0.0L-baseline-repair.md), [v0.0M container images](docs/development/v0.0M-container-images.md), [v0.1F live accounts](docs/development/v0.1F-live-accounts.md), [v0.1G join a round](docs/development/v0.1G-join-round.md), [v0.1H characters](docs/development/v0.1H-characters.md)
 
 ## Planning specifications
 - [Master specification](docs/pw5-reconstruction/v0.0A-master-specification.md)

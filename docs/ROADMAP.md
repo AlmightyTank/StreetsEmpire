@@ -46,7 +46,7 @@ A slice is done only when all of these are true:
 
 **Done, rules only:** A identity, B rounds, C empire and turns, D rewards, E integration.
 
-**Done, usable by visitors:** F, G. Evidence: [F](development/v0.1F-live-accounts.md), [G](development/v0.1G-join-round.md).
+**Done, usable by visitors:** F, G, H. Evidence: [F](development/v0.1F-live-accounts.md), [G](development/v0.1G-join-round.md), [H](development/v0.1H-characters.md). H uses draft types until the owner approves them.
 
 | Slice | Work | Acceptance criteria |
 |---|---|---|

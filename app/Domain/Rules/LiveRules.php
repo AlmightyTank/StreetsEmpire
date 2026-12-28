@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace App\Domain\Rules;
 
+use App\Domain\Empire\CharacterTypes;
+
 /** Shape and range checks for rules a real round may use. Values live in rules/live/*.json, never here. */
 final class LiveRules
 {
@@ -20,8 +22,10 @@ final class LiveRules
 
     public static function valid(\stdClass $m): bool
     {
-        if (!self::keys($m, ['schemaVersion','revision','targetEdition','kind','status','ordinaryTurns','initial'])
-            || $m->schemaVersion !== 1 || $m->targetEdition !== self::EDITION || $m->kind !== 'live'
+        // Version 2 added character types. Rounds already running on version 1 rules stay valid.
+        $v2 = ($m->schemaVersion ?? null) === 2;
+        if (!self::keys($m, ['schemaVersion','revision','targetEdition','kind','status','ordinaryTurns','initial', ...($v2 ? ['characters'] : [])])
+            || !in_array($m->schemaVersion, [1, 2], true) || ($v2 && !CharacterTypes::valid($m->characters)) || $m->targetEdition !== self::EDITION || $m->kind !== 'live'
             || !in_array($m->status, ['provisional','approved'], true)
             || !is_string($m->revision) || preg_match('/\ASE-LIVE-[0-9]{4}\z/D', $m->revision) !== 1) { return false; }
         $t = $m->ordinaryTurns; $i = $m->initial;

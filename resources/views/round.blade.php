@@ -18,7 +18,7 @@
 @elseif($summary['full'])
 <p class="dim">This round is full.</p>
 @elseif(isset($player))
-<form method="post" action="/join">@csrf<input type="hidden" name="round" value="{{ $r->id }}"><button>Join this round</button></form>
+<p><a href="/join">Join this round</a></p>
 @else
 <p class="dim">Log in to join.</p>
 @endif

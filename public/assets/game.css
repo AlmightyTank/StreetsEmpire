@@ -35,3 +35,14 @@ nav a,nav button{padding:11px 10px}
 .field input,main form>button{font-size:16px;min-height:44px}
 th{width:8em}
 }
+.up{color:#6fcf6f}
+.down{color:#ff8080}
+caption{text-align:left;color:#fff;padding:0 0 2px}
+.types{margin:0 0 6px}
+.types th{width:auto}
+.types td{vertical-align:top}
+.types label{cursor:pointer}
+.types input{margin:0 4px 0 0;vertical-align:middle}
+form>p{margin:0 0 8px}
+.types .up,.types .down{white-space:nowrap}
+@media(max-width:640px){.types{table-layout:fixed;font-size:12px}.types th,.types td{padding:3px 4px}.types label{padding:10px 0}.types input{width:20px;height:20px}}

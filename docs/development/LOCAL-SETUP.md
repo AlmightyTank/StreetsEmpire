@@ -12,7 +12,7 @@ No production deployment and no GitHub Actions. Players can register, join a rou
 ## Accounts and rounds
 
 - Registration is off unless `.env` contains `REGISTRATION_OPEN=true`. New `.env` files have it; add the line to an older one and run `docker compose up -d app`. Keep it off anywhere outside players could reach until v0.9A.
-- Schedule a round: `docker compose exec app php artisan rounds:schedule SE-LIVE-0002.json --starts="+1 day" --ends="+29 days"`. Only one live round can be open or running at a time. Players can join until it ends, or until `--closes` if given.
+- Schedule a round: `docker compose exec app php artisan rounds:schedule SE-LIVE-0003.json --starts="+1 day" --ends="+29 days"`. Only one live round can be open or running at a time. Players can join until it ends, or until `--closes` if given.
 - Rounds open, start and close on time only while the scheduler runs: `docker compose exec app php artisan schedule:work`. `rounds:advance` does the same once.
 - Rules live in `rules/live`. Published rules never change; copy the file to a new revision number to alter them. Provisional rules work in local and testing environments only.
 - Attempt limits use the address PHP sees. Behind a proxy or load balancer, set Laravel's trusted proxies first, or all players will share one limit.

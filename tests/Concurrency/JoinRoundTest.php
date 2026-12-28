@@ -40,16 +40,16 @@ final class JoinRoundTest extends TestCase
         // Tokenless, missing, wrong and malformed requests change nothing.
         $this->page('post','/join',['round'=>$id])->assertStatus(419);
         foreach ([[],['round'=>$id+1],['round'=>'x'],['round'=>[$id]],['round'=>-1]] as $bad) {
-            $this->send('/join',$bad,'/account')->assertRedirect('/account');
+            $this->send('/join',$bad+['name'=>'Night Owls'],'/account')->assertRedirect('/account');
             $this->page('get','/account')->assertSee('This round is not open for joining.');
         }
         self::assertSame(0,DB::table('round_registrations')->count()+DB::table('empires')->count());
         // Extra fields a cheater might add are ignored.
-        $this->send('/join',['round'=>$id,'account_id'=>2,'cash_cents'=>999999999,'turns'=>9999],'/account')->assertRedirect('/headquarters');
-        $this->page('get','/headquarters')->assertOk()->assertSee('Your empire is ready.')->assertSee('$5,000.00')->assertSee('200 of 200')
+        $this->send('/join',['round'=>$id,'name'=>'Night Owls','account_id'=>2,'cash_cents'=>999999999,'turns'=>9999],'/account')->assertRedirect('/headquarters');
+        $this->page('get','/headquarters')->assertOk()->assertSee('Your empire is ready.')->assertSee('Night Owls')->assertSee('$5,000.00')->assertSee('200 of 200')
             ->assertSee('Starts '.gmdate('j M Y, H:i',$now+7200))->assertSee('Basic supplies')->assertDontSee('(+2 at');
         $this->page('get','/account')->assertSee('You are in this round.')->assertSee('1 of 10')->assertDontSee('Join this round');
-        $this->send('/join',['round'=>$id],'/account')->assertRedirect('/headquarters');
+        $this->send('/join',['round'=>$id,'name'=>'Second Try'],'/account')->assertRedirect('/headquarters');
         self::assertSame(1,DB::table('empires')->count());
         self::assertSame(['Player0'],DB::table('empires')->join('accounts','accounts.id','=','account_id')->pluck('display_name')->all());
         self::assertSame($now+7200,(int)DB::table('empires')->value('turn_boundary'));
@@ -67,10 +67,10 @@ final class JoinRoundTest extends TestCase
         $rules=$this->variant('SE-LIVE-9001',fn($m)=>[$m->ordinaryTurns->intervalSeconds=60,$m->ordinaryTurns->grant=3,$m->initial->turns=50,$m->initial->cashCents=123456,$m->initial->stock->{'RES-008'}=7]);
         [$early,$late]=$this->accounts('Timer',2);
         $now=$this->clock();$start=$now+2;$id=$this->round($now-1,$start,$now+90000,$rules);
-        self::assertSame('joined',$this->joins()->join($id,$early));
+        self::assertSame('joined',$this->join($id,$early));
         $this->wait($start);(new LiveRoundService(new RulesetStore()))->advanceDue();
         self::assertSame('ACTIVE',DB::table('rounds')->value('state'));
-        self::assertSame('joined',$this->joins()->join($id,$late));
+        self::assertSame('joined',$this->join($id,$late));
         self::assertSame([$start,$start],DB::table('empires')->orderBy('id')->pluck('turn_boundary')->map(fn($b)=>(int)$b)->all());
         self::assertSame([50,50],DB::table('empires')->pluck('turns')->all());
         $this->signIn('Timer1');
@@ -78,7 +78,7 @@ final class JoinRoundTest extends TestCase
         // Long after the start, the database itself insists on the latest tick.
         DB::unprepared("ALTER TABLE rounds DISABLE TRIGGER rounds_guard; UPDATE rounds SET registration_opens_at=registration_opens_at-interval '1 hour',starts_at=starts_at-interval '1 hour'; ALTER TABLE rounds ENABLE TRIGGER rounds_guard;");
         [$later]=$this->accounts('Later',1);
-        self::assertSame('joined',$this->joins()->join($id,$later));
+        self::assertSame('joined',$this->join($id,$later));
         $boundary=(int)DB::table('empires')->where('account_id',$later)->value('turn_boundary');
         self::assertGreaterThan($this->clock()-65,$boundary);
         self::assertSame(0,($boundary-$start)%60);
@@ -89,9 +89,9 @@ final class JoinRoundTest extends TestCase
         $a=$this->accounts('Edge',4);$now=$this->clock();
         $id=$this->round($now-1,$now+600,$now+900,capacity:2,closes:$now+4);
         DB::table('accounts')->where('id',$a[3])->update(['status'=>'suspended']);
-        self::assertSame(['closed','joined','joined','full','already'],array_map(fn($x)=>$this->joins()->join($id,$x),[$a[3],$a[0],$a[1],$a[2],$a[0]]));
+        self::assertSame(['closed','joined','joined','full','already'],array_map(fn($x)=>$this->join($id,$x),[$a[3],$a[0],$a[1],$a[2],$a[0]]));
         $this->wait($now+4);
-        self::assertSame(['closed','already'],array_map(fn($x)=>$this->joins()->join($id,$x),[$a[2],$a[0]]));
+        self::assertSame(['closed','already'],array_map(fn($x)=>$this->join($id,$x),[$a[2],$a[0]]));
         self::assertSame([2,2],[DB::table('round_registrations')->count(),DB::table('empires')->count()]);
         $this->signIn('Edge2');
         $this->page('get','/account')->assertSee('This round is not open for joining.')->assertDontSee('Join this round');
@@ -100,7 +100,7 @@ final class JoinRoundTest extends TestCase
     public function test_simultaneous_joins_create_one_empire_each_and_never_exceed_capacity(): void
     {
         $a=$this->accounts('Rush',13);$now=$this->clock();$id=$this->round($now-1,$now+600,$now+900,capacity:6);
-        $join=fn(int $x)=>['op'=>'join','args'=>[$id,$x]];
+        $join=fn(int $x)=>['op'=>'join','args'=>[$id,$x,"Rush $x"]];
         // One player pressing the button eight times at once.
         self::assertEquals(['joined'=>1,'already'=>7],array_count_values($this->race(array_fill(0,8,$join($a[0])))));
         // Twelve players for the last five places.
@@ -112,8 +112,8 @@ final class JoinRoundTest extends TestCase
     public function test_database_refuses_empires_that_differ_from_the_rules(): void
     {
         $a=$this->accounts('Forger',2);$now=$this->clock();$id=$this->round($now-1,$now+600,$now+900);
-        self::assertSame('joined',$this->joins()->join($id,$a[0]));
-        $good=(array)DB::table('empires')->first();unset($good['id']);$good['account_id']=$a[1];
+        self::assertSame('joined',$this->join($id,$a[0]));
+        $good=(array)DB::table('empires')->first();unset($good['id'],$good['name_key']);$good['account_id']=$a[1];$good['name']='Forged';
         DB::table('round_registrations')->insert(['round_id'=>$id,'account_id'=>$a[1]]);
         foreach (['cash_cents'=>500001,'turns'=>201,'payout_percent'=>0,'crew_morale'=>99,'revision'=>1] as $field=>$value) {
             $this->refused('differ from the round rules',fn()=>DB::table('empires')->insert([$field=>$value]+$good));
@@ -139,7 +139,7 @@ final class JoinRoundTest extends TestCase
     {
         [$a]=$this->accounts('Veteran',1);$now=$this->clock();$rounds=new LiveRoundService(new RulesetStore());
         $first=$this->round($now-1,$now+2,$now+4);
-        self::assertSame('joined',$this->joins()->join($first,$a));
+        self::assertSame('joined',$this->join($first,$a));
         $this->signIn('Veteran0');
         // The scheduler was off for the whole round, and still catches up.
         $this->wait($now+4);self::assertSame(2,$rounds->advanceDue());
@@ -148,9 +148,9 @@ final class JoinRoundTest extends TestCase
         $this->page('get','/account')->assertSee('Ended')->assertDontSee('Join this round');
         $now=$this->clock();$second=$this->round($now-1,$now+600,$now+900);
         self::assertSame($second,(int)$rounds->current()->id);
-        self::assertSame('joined',$this->joins()->join($second,$a));
+        self::assertSame('joined',$this->join($second,$a));
         self::assertSame(2,DB::table('empires')->where('account_id',$a)->count());
-        self::assertSame('closed',$this->joins()->join($first,$this->accounts('Tardy',1)[0]));
+        self::assertSame('closed',$this->join($first,$this->accounts('Tardy',1)[0]));
     }
 
     public function test_approved_rules_can_be_published_in_production(): void
@@ -159,7 +159,7 @@ final class JoinRoundTest extends TestCase
         self::assertGreaterThan(0,(new RulesetStore())->publishLive($this->approved()));
     }
 
-    private function joins(): JoinService { return new JoinService(new RulesetStore()); }
+    private function join(int $round,int $account): string { return (new JoinService(new RulesetStore()))->join($round,$account,"Empire $account"); }
 
     private function approved(): string { return file_get_contents(base_path('rules/live/SE-LIVE-0002.json')); }
 

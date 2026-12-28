@@ -12,7 +12,7 @@
 <nav aria-label="Main"><h2>Menu</h2>
 @isset($player)
 <a href="/headquarters" @if(request()->is('headquarters')) aria-current="page" @endif>Headquarters</a>
-<a href="/account" @if(request()->is('account')) aria-current="page" @endif>Account</a>
+<a href="/account" @if(request()->is('account', 'join')) aria-current="page" @endif>Account</a>
 <form method="post" action="/logout">@csrf<button>Log out</button></form>
 @else
 <a href="/" @if(request()->is('/')) aria-current="page" @endif>Home</a>

@@ -158,7 +158,7 @@ final class LiveAccountsTest extends TestCase
             $id=(new LiveRoundService(new RulesetStore()))->schedule(file_get_contents(base_path('rules/live/SE-LIVE-0001.json')),$now-1,$now+600,$now+3600,10);
             self::assertSame(1,(new LiveRoundService(new RulesetStore()))->advanceDue());
             self::assertFalse(DB::selectOne('select se_storage_denied(?) as denied',[$id])->denied);
-            self::assertSame('joined',(new JoinService(new RulesetStore()))->join($id,$this->accounts('Settler',1)[0]));
+            self::assertSame('joined',(new JoinService(new RulesetStore()))->join($id,$this->accounts('Settler',1)[0],'Settlers'));
             self::assertTrue(DB::selectOne('select se_storage_denied(?) as denied',[$id+1])->denied);
             // The services refuse first...
             $this->app->instance('env','testing');

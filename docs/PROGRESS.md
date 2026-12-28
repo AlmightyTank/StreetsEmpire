@@ -2,15 +2,15 @@
 
 Update this file with every slice. Criteria are in the [roadmap](ROADMAP.md).
 
-- **Current version:** v0.5F.1 rules engine, plus live accounts and rounds. Visitors can register, join a round and see their empire; there are no actions yet.
-- **Next slice:** v0.1H, characters
-- **Estimated completion:** 24% ([method](audit/README.md#completion-estimate))
-- **Waiting on the owner:** nothing
+- **Current version:** v0.5F.1 rules engine, plus live accounts and rounds. Visitors can register, join a round with a named empire and a character type, and see it; there are no actions yet.
+- **Next slice:** v0.2G, fast ledger, then v0.2H, the first playable actions. v0.1I follows the playable core
+- **Estimated completion:** 25% ([method](audit/README.md#completion-estimate))
+- **Waiting on the owner:** approval of the [character types](development/v0.1H-characters.md#the-types-are-a-draft)
 
 | Milestone | Finished, rules only | Remaining | Complete |
 |---|---|---|---:|
 | v0.0 Planning and architecture | All | None | 100% |
-| v0.1 Accounts and player foundation | A to E; F and G are live | H, I | 70% |
+| v0.1 Accounts and player foundation | A to E; F, G and H are live | I | 85% |
 | v0.2 Turns and economy | A to F | G to K | 40% |
 | v0.3 Store, equipment and valuation | A to F | G to I | 40% |
 | v0.4 Combat and competition | A to F, no combat results | G to M | 15% |
@@ -42,6 +42,7 @@ Fixed in v0.0L: B-02 (dependencies), B-03 (logins), B-10 (concurrency tests), B-
 
 | Date | Entry |
 |---|---|
+| 2026-12-28 | v0.1H characters: [results](development/v0.1H-characters.md). 70 tests pass. v0.1G merged into `main` |
 | 2026-12-27 | v0.1G join a round: [results](development/v0.1G-join-round.md). First player-owned empires. 62 tests pass |
 | 2026-12-27 | Foundation, v0.0M and v0.1F merged into `main` with every check passing |
 | 2026-12-27 | v0.1F live accounts: [results](development/v0.1F-live-accounts.md). First usable pages. 51 tests pass |

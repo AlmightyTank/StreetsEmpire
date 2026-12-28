@@ -4,6 +4,12 @@
 @php($r = $empire['round'])
 <section class="box"><h1>Headquarters</h1>
 <table>
+@if($empire['name'])
+<tr><th scope="row">Empire</th><td><b>{{ $empire['name'] }}</b></td></tr>
+@endif
+@if($empire['type'])
+<tr><th scope="row">Type</th><td>{{ $empire['type']['name'] }}: @include('effects', ['effects' => $empire['type']['good'] + $empire['type']['bad']])</td></tr>
+@endif
 <tr><th scope="row">Cash</th><td class="gold">${{ number_format(intdiv($empire['cash'], 100)) }}.{{ sprintf('%02d', $empire['cash'] % 100) }}</td></tr>
 <tr><th scope="row">Turns</th><td>{{ number_format($empire['turns']) }} of {{ number_format($empire['cap']) }}
 @if($empire['next']) <span class="dim">(+{{ $empire['grant'] }} at {{ gmdate('H:i', $empire['next']) }})</span>@endif</td></tr>
@@ -22,5 +28,5 @@
 <tr><th scope="row">{{ $name }}</th><td>{{ number_format($amount) }}</td></tr>
 @endforeach
 </table>
-<p class="dim">There are no actions to take yet. Earning money and recruiting come next.</p></section>
+<p class="dim">There are no actions to take yet. Your type's effects start working as each action is added.</p></section>
 @endsection

@@ -15,6 +15,7 @@ Route::controller(AccountController::class)->group(function (): void {
     Route::middleware(RequirePlayer::class)->group(function (): void {
         Route::get('/account', 'show')->name('account');
         Route::get('/headquarters', [HeadquartersController::class, 'show'])->name('headquarters');
+        Route::get('/join', [HeadquartersController::class, 'joinForm'])->name('join.form');
         Route::post('/join', [HeadquartersController::class, 'join'])->name('join');
         Route::post('/logout', 'logout')->name('logout');
     });
